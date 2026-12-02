@@ -1,0 +1,18 @@
+{
+  "siteTitle": "YUYU 品牌展示站",
+  "bannerTitle": "欢迎来到我们的官方网站",
+  "bannerSubtitle": "专注高品质定制产品与全球供应",
+  "bannerImage": "/images/pic01.jpg",
+  "items": [
+    {
+      "title": "系列一：定制鞋花与配饰",
+      "description": "支持 3D 立体印刷、夜光、镭射等多种工艺定制。",
+      "image": "/images/pic02.jpg"
+    },
+    {
+      "title": "系列二：户外与休闲用品",
+      "description": "环保材质，支持 OEM/ODM 贴牌与小批量打样。",
+      "image": "/images/pic03.jpg"
+    }
+  ]
+}

@@ -1,12 +1,36 @@
 media:
   input: images
   output: /images
+
 content:
-  - name: home
-    label: 首页源码
+  - name: homeData
+    label: 首页可视化编辑
     type: file
-    path: index.html
+    path: data.json
     fields:
-      - name: body
-        label: HTML 内容
-        type: code
+      - name: siteTitle
+        label: 网站顶部名称
+        type: string
+      - name: bannerTitle
+        label: 首页主标题
+        type: string
+      - name: bannerSubtitle
+        label: 首页副标题
+        type: text
+      - name: bannerImage
+        label: 首页横幅大图
+        type: image
+      - name: items
+        label: 展示卡片列表（可增删/拖拽排序）
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 卡片标题
+            type: string
+          - name: description
+            label: 卡片简介
+            type: text
+          - name: image
+            label: 卡片配图
+            type: image

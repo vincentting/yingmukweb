@@ -1,18 +1,72 @@
 {
-  "siteTitle": "YUYU 品牌展示站",
-  "bannerTitle": "欢迎来到我们的官方网站",
-  "bannerSubtitle": "专注高品质定制产品与全球供应",
+  "siteTitle": "YUYU | Custom Products & Global Supply",
+  "brandName": "YUYU",
+  "brandTagline": "OEM / ODM & Custom Supply",
+  "navItems": [
+    { "label": "About Us", "link": "#about" },
+    { "label": "Product", "link": "#products" },
+    { "label": "News", "link": "#news" },
+    { "label": "Contact Enquiry", "link": "#contact" }
+  ],
+  "bannerTitle": "Custom Products & Global Supply",
+  "bannerSubtitle": "Direct factory manufacturing, flexible customization, and fast sample turnaround for worldwide buyers.",
   "bannerImage": "/images/pic01.jpg",
-  "items": [
+  "bannerPrimaryBtnText": "Contact Enquiry",
+  "bannerPrimaryBtnLink": "#contact",
+  "bannerSecondaryBtnText": "Explore 6 Products",
+  "bannerSecondaryBtnLink": "#products",
+  "aboutTitle": "About Us",
+  "aboutSubtitle": "Factory Direct & Export Experience",
+  "aboutContent": "We specialize in custom product production, mold development, quality inspection, and reliable global shipping for brands, distributors, and online sellers.",
+  "newsTitle": "News",
+  "newsSubtitle": "New Arrivals & Production Updates",
+  "newsContent": "New designs, seasonal editions, and updated lead times are published here so buyers can plan promotions and restocks early.",
+  "productsTitle": "Product Showcase (6 Lines)",
+  "productsSubtitle": "Click any product block in Pages CMS to update photos, titles, and details without touching code.",
+  "products": [
     {
-      "title": "系列一：定制鞋花与配饰",
-      "description": "支持 3D 立体印刷、夜光、镭射等多种工艺定制。",
+      "name": "Product 01 - Custom Shoe Charms",
+      "description": "3D transfer, glitter, holographic, and metallic finishes with custom logo molds.",
+      "badge": "Custom Mold Available",
       "image": "/images/pic02.jpg"
     },
     {
-      "title": "系列二：户外与休闲用品",
-      "description": "环保材质，支持 OEM/ODM 贴牌与小批量打样。",
+      "name": "Product 02 - PVC Figures & Toys",
+      "description": "Detailed sculpting and vibrant color matching for promotional gifts and collections.",
+      "badge": "OEM / ODM",
       "image": "/images/pic03.jpg"
+    },
+    {
+      "name": "Product 03 - EVA & Silicone Bags",
+      "description": "Water-resistant, easy-to-clean bags ideal for beach, outdoor, and daily carry.",
+      "badge": "Multiple Colors",
+      "image": "/images/pic04.jpg"
+    },
+    {
+      "name": "Product 04 - Bag & Ita-Bag Accessories",
+      "description": "Decorative charms, pins, and display accessories tailored for youth and fan markets.",
+      "badge": "Fast Sampling",
+      "image": "/images/pic05.jpg"
+    },
+    {
+      "name": "Product 05 - Outdoor & Plastic Goods",
+      "description": "Durable everyday utility items built for bulk orders and cross-border e-commerce.",
+      "badge": "Bulk Supply",
+      "image": "/images/pic06.jpg"
+    },
+    {
+      "name": "Product 06 - DIY & Craft Sets",
+      "description": "Mix-and-match kits and retail-ready packaging options for gift and hobby channels.",
+      "badge": "Custom Packaging",
+      "image": "/images/pic07.jpg"
     }
-  ]
+  ],
+  "contactTitle": "Contact Enquiry",
+  "contactSubtitle": "Reach out with your target product, order volume, and delivery destination for a fast quotation.",
+  "contacts": [
+    { "label": "Email", "value": "info@yingmuk.com" },
+    { "label": "WhatsApp / WeChat", "value": "Available on Request" },
+    { "label": "Location", "value": "Fujian, China" }
+  ],
+  "copyright": "© YUYU. All rights reserved."
 }

@@ -1,261 +1,322 @@
 <!DOCTYPE HTML>
-<!--
-	Verti by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Verti by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload homepage">
-		<div id="page-wrapper">
+<html lang="en">
+<head>
+  <title>YUYU | Custom Products & Global Supply</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* 适配 6 个产品展示框的 3x2 响应式网格与底部联系方式排版 */
+    .product-grid-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3em 1.5em;
+    }
+    .product-grid-header {
+      margin-bottom: 2em;
+    }
+    .product-grid-header h2 {
+      margin-bottom: 0.4em;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 980px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-card-body {
+      padding: 18px 20px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card-title {
+      margin: 0 0 8px;
+      font-size: 1.15em;
+      color: #222;
+    }
+    .product-card-desc {
+      margin: 0 0 12px;
+      font-size: 0.95em;
+      line-height: 1.6;
+      color: #555;
+    }
+    .product-card-tag {
+      display: inline-block;
+      font-size: 0.82em;
+      color: #0090c5;
+      font-weight: 600;
+    }
+    .contact-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 1.2em;
+    }
+    .contact-item-box {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 16px 18px;
+      border-radius: 6px;
+    }
+    .contact-item-label {
+      font-size: 0.85em;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-size: 1em;
+      font-weight: 600;
+      color: #222;
+      word-break: break-word;
+    }
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="homepage is-preload smooth-scroll">
+  <div id="page-wrapper">
 
-			<!-- Header -->
-				<div id="header-wrapper">
-					<header id="header" class="container">
+    <!-- 1. 顶部导航（About Us, Product, News, Contact Enquiry） -->
+    <div id="header-wrapper">
+      <header id="header" class="container">
+        <div id="logo">
+          <h1><a href="#top" id="brand-logo-text">YUYU</a></h1>
+          <span id="brand-tagline">OEM / ODM & Custom Supply</span>
+        </div>
+        <nav id="nav">
+          <ul id="nav-list">
+            <li class="current"><a href="#about">About Us</a></li>
+            <li><a href="#products">Product</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact Enquiry</a></li>
+          </ul>
+        </nav>
+      </header>
+    </div>
 
-						<!-- Logo -->
-							<div id="logo">
-								<h1><a href="index.html">Verti</a></h1>
-								<span>by HTML5 UP</span>
-							</div>
+    <!-- 2. 大图横幅 -->
+    <div id="banner-wrapper">
+      <div id="banner" class="box container" style="background-size: cover; background-position: center;">
+        <div class="row">
+          <div class="col-7 col-12-medium">
+            <h2 id="banner-title">Custom Products & Reliable Supply</h2>
+            <p id="banner-subtitle">Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.</p>
+          </div>
+          <div class="col-5 col-12-medium">
+            <ul>
+              <li><a href="#contact" id="banner-cta-primary" class="button large icon solid fa-envelope">Contact Enquiry</a></li>
+              <li><a href="#products" id="banner-cta-secondary" class="button alt large icon solid fa-box-open">View Products</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
 
-						<!-- Nav -->
-							<nav id="nav">
-								<ul>
-									<li class="current"><a href="index.html">Welcome</a></li>
-									<li>
-										<a href="#">Dropdown</a>
-										<ul>
-											<li><a href="#">Lorem ipsum dolor</a></li>
-											<li><a href="#">Magna phasellus</a></li>
-											<li>
-												<a href="#">Phasellus consequat</a>
-												<ul>
-													<li><a href="#">Lorem ipsum dolor</a></li>
-													<li><a href="#">Phasellus consequat</a></li>
-													<li><a href="#">Magna phasellus</a></li>
-													<li><a href="#">Etiam dolore nisl</a></li>
-												</ul>
-											</li>
-											<li><a href="#">Veroeros feugiat</a></li>
-										</ul>
-									</li>
-									<li><a href="left-sidebar.html">Left Sidebar</a></li>
-									<li><a href="right-sidebar.html">Right Sidebar</a></li>
-									<li><a href="no-sidebar.html">No Sidebar</a></li>
-								</ul>
-							</nav>
+    <!-- About Us & News 简明区块 -->
+    <div id="features-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-6 col-12-medium">
+            <section id="about" class="box feature">
+              <div class="inner">
+                <header>
+                  <h2 id="about-title">About Us</h2>
+                  <p id="about-subtitle">Direct Factory & Global Export</p>
+                </header>
+                <p id="about-content">We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.</p>
+              </div>
+            </section>
+          </div>
+          <div class="col-6 col-12-medium">
+            <section id="news" class="box feature">
+              <div class="inner">
+                <header>
+                  <h2 id="news-title">News</h2>
+                  <p id="news-subtitle">Latest Updates & New Releases</p>
+                </header>
+                <p id="news-content">New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
 
-					</header>
-				</div>
+    <!-- 3. 6 个产品展示框 -->
+    <div id="main-wrapper">
+      <div id="products" class="product-grid-wrap">
+        <div class="product-grid-header">
+          <h2 id="products-section-title">Featured Products</h2>
+          <p id="products-section-desc">6 core product lines available for custom colors, logos, and packaging.</p>
+        </div>
+        <div id="products-grid" class="product-grid"></div>
+      </div>
+    </div>
 
-			<!-- Banner -->
-				<div id="banner-wrapper">
-					<div id="banner" class="box container">
-						<div class="row">
-							<div class="col-7 col-12-medium">
-								<h2>Hi. This is Verti.</h2>
-								<p>It's a free responsive site template by HTML5 UP</p>
-							</div>
-							<div class="col-5 col-12-medium">
-								<ul>
-									<li><a href="#" class="button large icon solid fa-arrow-circle-right">Ok let's go</a></li>
-									<li><a href="#" class="button alt large icon solid fa-question-circle">More info</a></li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
+    <!-- 4. 底部联系方式 -->
+    <div id="footer-wrapper">
+      <footer id="footer" class="container">
+        <section id="contact">
+          <h2 id="contact-title">Contact Enquiry</h2>
+          <p id="contact-desc">Send your product requirements, target quantity, or inquiry details via email or instant messaging.</p>
+          <div class="contact-bar-grid" id="contact-grid"></div>
+        </section>
+        <div class="row">
+          <div class="col-12">
+            <div id="copyright">
+              <ul class="menu">
+                <li id="copyright-text">© YUYU. All rights reserved.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
 
-			<!-- Features -->
-				<div id="features-wrapper">
-					<div class="container">
-						<div class="row">
-							<div class="col-4 col-12-medium">
+  </div>
 
-								<!-- Box -->
-									<section class="box feature">
-										<a href="#" class="image featured"><img src="images/pic01.jpg" alt="" /></a>
-										<div class="inner">
-											<header>
-												<h2>Put something here</h2>
-												<p>Maybe here as well I think</p>
-											</header>
-											<p>Phasellus quam turpis, feugiat sit amet in, hendrerit in lectus. Praesent sed semper amet bibendum tristique fringilla.</p>
-										</div>
-									</section>
+  <!-- Scripts -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.dropotron.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
 
-							</div>
-							<div class="col-4 col-12-medium">
+  <script>
+    (function () {
+      const safeText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && typeof val === 'string' && val.trim() !== '') {
+          el.textContent = val;
+        }
+      };
 
-								<!-- Box -->
-									<section class="box feature">
-										<a href="#" class="image featured"><img src="images/pic02.jpg" alt="" /></a>
-										<div class="inner">
-											<header>
-												<h2>An interesting title</h2>
-												<p>This is also an interesting subtitle</p>
-											</header>
-											<p>Phasellus quam turpis, feugiat sit amet in, hendrerit in lectus. Praesent sed semper amet bibendum tristique fringilla.</p>
-										</div>
-									</section>
+      fetch('/data.json?t=' + Date.now())
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then((data) => {
+          if (!data) return;
 
-							</div>
-							<div class="col-4 col-12-medium">
+          if (data.siteTitle) document.title = data.siteTitle;
+          safeText('brand-logo-text', data.brandName);
+          safeText('brand-tagline', data.brandTagline);
 
-								<!-- Box -->
-									<section class="box feature">
-										<a href="#" class="image featured"><img src="images/pic03.jpg" alt="" /></a>
-										<div class="inner">
-											<header>
-												<h2>Oh, and finally ...</h2>
-												<p>Here's another intriguing subtitle</p>
-											</header>
-											<p>Phasellus quam turpis, feugiat sit amet in, hendrerit in lectus. Praesent sed semper amet bibendum tristique fringilla.</p>
-										</div>
-									</section>
+          // 顶部导航 4 项
+          if (Array.isArray(data.navItems) && data.navItems.length > 0) {
+            const navUl = document.getElementById('nav-list');
+            if (navUl) {
+              navUl.innerHTML = data.navItems
+                .map((item, idx) => `
+                  <li class="${idx === 0 ? 'current' : ''}">
+                    <a href="${item.link || '#'}">${item.label || ''}</a>
+                  </li>
+                `)
+                .join('');
+            }
+          }
 
-							</div>
-						</div>
-					</div>
-				</div>
+          // 大图横幅
+          safeText('banner-title', data.bannerTitle);
+          safeText('banner-subtitle', data.bannerSubtitle);
+          safeText('banner-cta-primary', data.bannerPrimaryBtnText);
+          safeText('banner-cta-secondary', data.bannerSecondaryBtnText);
 
-			<!-- Main -->
-				<div id="main-wrapper">
-					<div class="container">
-						<div class="row gtr-200">
-							<div class="col-4 col-12-medium">
+          const ctaPrimary = document.getElementById('banner-cta-primary');
+          if (ctaPrimary && data.bannerPrimaryBtnLink) {
+            ctaPrimary.setAttribute('href', data.bannerPrimaryBtnLink);
+          }
+          const ctaSecondary = document.getElementById('banner-cta-secondary');
+          if (ctaSecondary && data.bannerSecondaryBtnLink) {
+            ctaSecondary.setAttribute('href', data.bannerSecondaryBtnLink);
+          }
 
-								<!-- Sidebar -->
-									<div id="sidebar">
-										<section class="widget thumbnails">
-											<h3>Interesting stuff</h3>
-											<div class="grid">
-												<div class="row gtr-50">
-													<div class="col-6"><a href="#" class="image fit"><img src="images/pic04.jpg" alt="" /></a></div>
-													<div class="col-6"><a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a></div>
-													<div class="col-6"><a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a></div>
-													<div class="col-6"><a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a></div>
-												</div>
-											</div>
-											<a href="#" class="button icon fa-file-alt">More</a>
-										</section>
-									</div>
+          const bannerBox = document.getElementById('banner');
+          if (bannerBox && data.bannerImage) {
+            bannerBox.style.backgroundImage = `linear-gradient(rgba(18, 22, 28, 0.52), rgba(18, 22, 28, 0.52)), url("${data.bannerImage}")`;
+            bannerBox.style.backgroundSize = 'cover';
+            bannerBox.style.backgroundPosition = 'center';
+          }
 
-							</div>
-							<div class="col-8 col-12-medium imp-medium">
+          // About Us & News
+          safeText('about-title', data.aboutTitle);
+          safeText('about-subtitle', data.aboutSubtitle);
+          safeText('about-content', data.aboutContent);
+          safeText('news-title', data.newsTitle);
+          safeText('news-subtitle', data.newsSubtitle);
+          safeText('news-content', data.newsContent);
 
-								<!-- Content -->
-									<div id="content">
-										<section class="last">
-											<h2>So what's this all about?</h2>
-											<p>This is <strong>Verti</strong>, a free and fully responsive HTML5 site template by <a href="http://html5up.net">HTML5 UP</a>.
-											Verti is released under the <a href="http://html5up.net/license">Creative Commons Attribution license</a>, so feel free to use it for any personal or commercial project you might have going on (just don't forget to credit us for the design!)</p>
-											<p>Phasellus quam turpis, feugiat sit amet ornare in, hendrerit in lectus. Praesent semper bibendum ipsum, et tristique augue fringilla eu. Vivamus id risus vel dolor auctor euismod quis eget mi. Etiam eu ante risus. Aliquam erat volutpat. Aliquam luctus mattis lectus sit amet phasellus quam turpis.</p>
-											<a href="#" class="button icon solid fa-arrow-circle-right">Continue Reading</a>
-										</section>
-									</div>
+          // 6 个产品展示框
+          safeText('products-section-title', data.productsTitle);
+          safeText('products-section-desc', data.productsSubtitle);
 
-							</div>
-						</div>
-					</div>
-				</div>
+          const grid = document.getElementById('products-grid');
+          if (grid && Array.isArray(data.products)) {
+            const sixProducts = data.products.slice(0, 6);
+            grid.innerHTML = sixProducts
+              .map((prod) => `
+                <article class="product-card">
+                  ${prod.image ? `<img src="${prod.image}" alt="${prod.name || ''}" loading="lazy" />` : ''}
+                  <div class="product-card-body">
+                    <div>
+                      <h3 class="product-card-title">${prod.name || ''}</h3>
+                      <p class="product-card-desc">${prod.description || ''}</p>
+                    </div>
+                    ${prod.badge ? `<span class="product-card-tag">${prod.badge}</span>` : ''}
+                  </div>
+                </article>
+              `)
+              .join('');
+          }
 
-			<!-- Footer -->
-				<div id="footer-wrapper">
-					<footer id="footer" class="container">
-						<div class="row">
-							<div class="col-3 col-6-medium col-12-small">
+          // 底部联系方式
+          safeText('contact-title', data.contactTitle);
+          safeText('contact-desc', data.contactSubtitle);
+          safeText('copyright-text', data.copyright);
 
-								<!-- Links -->
-									<section class="widget links">
-										<h3>Random Stuff</h3>
-										<ul class="style2">
-											<li><a href="#">Etiam feugiat condimentum</a></li>
-											<li><a href="#">Aliquam imperdiet suscipit odio</a></li>
-											<li><a href="#">Sed porttitor cras in erat nec</a></li>
-											<li><a href="#">Felis varius pellentesque potenti</a></li>
-											<li><a href="#">Nullam scelerisque blandit leo</a></li>
-										</ul>
-									</section>
-
-							</div>
-							<div class="col-3 col-6-medium col-12-small">
-
-								<!-- Links -->
-									<section class="widget links">
-										<h3>Random Stuff</h3>
-										<ul class="style2">
-											<li><a href="#">Etiam feugiat condimentum</a></li>
-											<li><a href="#">Aliquam imperdiet suscipit odio</a></li>
-											<li><a href="#">Sed porttitor cras in erat nec</a></li>
-											<li><a href="#">Felis varius pellentesque potenti</a></li>
-											<li><a href="#">Nullam scelerisque blandit leo</a></li>
-										</ul>
-									</section>
-
-							</div>
-							<div class="col-3 col-6-medium col-12-small">
-
-								<!-- Links -->
-									<section class="widget links">
-										<h3>Random Stuff</h3>
-										<ul class="style2">
-											<li><a href="#">Etiam feugiat condimentum</a></li>
-											<li><a href="#">Aliquam imperdiet suscipit odio</a></li>
-											<li><a href="#">Sed porttitor cras in erat nec</a></li>
-											<li><a href="#">Felis varius pellentesque potenti</a></li>
-											<li><a href="#">Nullam scelerisque blandit leo</a></li>
-										</ul>
-									</section>
-
-							</div>
-							<div class="col-3 col-6-medium col-12-small">
-
-								<!-- Contact -->
-									<section class="widget contact last">
-										<h3>Contact Us</h3>
-										<ul>
-											<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-											<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-											<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-											<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-											<li><a href="#" class="icon brands fa-pinterest"><span class="label">Pinterest</span></a></li>
-										</ul>
-										<p>1234 Fictional Road<br />
-										Nashville, TN 00000<br />
-										(800) 555-0000</p>
-									</section>
-
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-12">
-								<div id="copyright">
-									<ul class="menu">
-										<li>&copy; Untitled. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-									</ul>
-								</div>
-							</div>
-						</div>
-					</footer>
-				</div>
-
-			</div>
-
-		<!-- Scripts -->
-
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+          const contactGrid = document.getElementById('contact-grid');
+          if (contactGrid && Array.isArray(data.contacts)) {
+            contactGrid.innerHTML = data.contacts
+              .map((c) => `
+                <div class="contact-item-box">
+                  <div class="contact-item-label">${c.label || ''}</div>
+                  <div class="contact-item-value">${c.value || ''}</div>
+                </div>
+              `)
+              .join('');
+          }
+        })
+        .catch((err) => {
+          console.warn('data.json 加载提示:', err);
+        });
+    })();
+  </script>
+</body>
 </html>

@@ -3,34 +3,99 @@ media:
   output: /images
 
 content:
-  - name: homeData
-    label: 首页可视化编辑
+  - name: siteConfig
+    label: 网站首页可视化编辑
     type: file
     path: data.json
+    format: json
     fields:
       - name: siteTitle
-        label: 网站顶部名称
+        label: 浏览器标签标题
         type: string
-      - name: bannerTitle
-        label: 首页主标题
+      - name: brandName
+        label: 顶部品牌名称
         type: string
-      - name: bannerSubtitle
-        label: 首页副标题
-        type: text
-      - name: bannerImage
-        label: 首页横幅大图
-        type: image
-      - name: items
-        label: 展示卡片列表（可增删/拖拽排序）
+      - name: brandTagline
+        label: 顶部品牌副标
+        type: string
+      - name: navItems
+        label: 顶部导航菜单
         type: object
         list: true
         fields:
-          - name: title
-            label: 卡片标题
+          - name: label
+            label: 导航文字
+            type: string
+          - name: link
+            label: 跳转链接（如 #products）
+            type: string
+      - name: bannerTitle
+        label: 大图横幅主标题
+        type: string
+      - name: bannerSubtitle
+        label: 大图横幅副标题
+        type: text
+      - name: bannerImage
+        label: 大图横幅背景图
+        type: image
+      - name: bannerPrimaryBtnText
+        label: 横幅主按钮文字
+        type: string
+      - name: bannerPrimaryBtnLink
+        label: 横幅主按钮链接
+        type: string
+      - name: aboutTitle
+        label: About Us 标题
+        type: string
+      - name: aboutContent
+        label: About Us 正文
+        type: text
+      - name: newsTitle
+        label: News 标题
+        type: string
+      - name: newsContent
+        label: News 正文
+        type: text
+      - name: productsTitle
+        label: 6个产品区主标题
+        type: string
+      - name: productsSubtitle
+        label: 6个产品区说明
+        type: text
+      - name: products
+        label: 6 个产品展示框（建议保持 6 项）
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 产品名称
             type: string
           - name: description
-            label: 卡片简介
+            label: 产品简介
             type: text
+          - name: badge
+            label: 卖点标签（如 OEM / ODM）
+            type: string
           - name: image
-            label: 卡片配图
+            label: 产品图片
             type: image
+      - name: contactTitle
+        label: 底部联系方式标题
+        type: string
+      - name: contactSubtitle
+        label: 底部联系方式说明
+        type: text
+      - name: contacts
+        label: 联系渠道列表
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 方式名称（如 Email / WhatsApp）
+            type: string
+          - name: value
+            label: 联系号码或邮箱
+            type: string
+      - name: copyright
+        label: 底部版权信息
+        type: string

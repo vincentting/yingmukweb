@@ -1,25 +1,33 @@
 {
   "siteTitle": "YUYU | Custom Products & Global Supply",
-  "brandName": "YUYU",
+  "brandName": "YUYU toys",
   "brandTagline": "OEM / ODM & Custom Supply",
   "navItems": [
-    { "label": "About Us", "link": "#about" },
-    { "label": "Product", "link": "#products" },
-    { "label": "News", "link": "#news" },
-    { "label": "Contact Enquiry", "link": "#contact" }
+    {
+      "label": "About Us",
+      "link": "#about"
+    },
+    {
+      "label": "Product",
+      "link": "#products"
+    },
+    {
+      "label": "News",
+      "link": "#news"
+    },
+    {
+      "label": "Contact Enquiry",
+      "link": "#contact"
+    }
   ],
   "bannerTitle": "Custom Products & Global Supply",
   "bannerSubtitle": "Direct factory manufacturing, flexible customization, and fast sample turnaround for worldwide buyers.",
   "bannerImage": "/images/pic01.jpg",
   "bannerPrimaryBtnText": "Contact Enquiry",
   "bannerPrimaryBtnLink": "#contact",
-  "bannerSecondaryBtnText": "Explore 6 Products",
-  "bannerSecondaryBtnLink": "#products",
   "aboutTitle": "About Us",
-  "aboutSubtitle": "Factory Direct & Export Experience",
   "aboutContent": "We specialize in custom product production, mold development, quality inspection, and reliable global shipping for brands, distributors, and online sellers.",
   "newsTitle": "News",
-  "newsSubtitle": "New Arrivals & Production Updates",
   "newsContent": "New designs, seasonal editions, and updated lead times are published here so buyers can plan promotions and restocks early.",
   "productsTitle": "Product Showcase (6 Lines)",
   "productsSubtitle": "Click any product block in Pages CMS to update photos, titles, and details without touching code.",
@@ -64,9 +72,18 @@
   "contactTitle": "Contact Enquiry",
   "contactSubtitle": "Reach out with your target product, order volume, and delivery destination for a fast quotation.",
   "contacts": [
-    { "label": "Email", "value": "info@yingmuk.com" },
-    { "label": "WhatsApp / WeChat", "value": "Available on Request" },
-    { "label": "Location", "value": "Fujian, China" }
+    {
+      "label": "Email",
+      "value": "info@yingmuk.com"
+    },
+    {
+      "label": "WhatsApp / WeChat",
+      "value": "Available on Request"
+    },
+    {
+      "label": "Location",
+      "value": "Fujian, China"
+    }
   ],
   "copyright": "© YUYU. All rights reserved."
 }

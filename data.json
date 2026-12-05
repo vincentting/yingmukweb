@@ -1,81 +1,135 @@
 {
-  "siteTitle": "YUYU | Custom Products & Global Supply",
-  "brandName": "YUYU toys",
+  "siteTitle": "YUYU toys | Custom Products & Global Supply",
+  "logoText": "YUYU toys",
+  "logoImage": "",
   "brandTagline": "OEM / ODM & Custom Supply",
   "navItems": [
-    {
-      "label": "About Us",
-      "link": "#about"
-    },
-    {
-      "label": "Product",
-      "link": "#products"
-    },
-    {
-      "label": "News",
-      "link": "#news"
-    },
-    {
-      "label": "Contact Enquiry",
-      "link": "#contact"
-    }
+    { "label": "About Us", "link": "#about" },
+    { "label": "Product", "link": "#products" },
+    { "label": "News", "link": "#news" },
+    { "label": "Contact Enquiry", "link": "#contact" }
   ],
-  "bannerImage": "/images/6e790fbd1a0166e5b40338d024628330.jpg",
-  "bannerPrimaryBtnText": "#Contact",
+  "bannerTitle": "Custom Products & Reliable Supply",
+  "bannerSubtitle": "Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.",
+  "bannerImage": "/images/pic01.jpg",
+  "bannerPrimaryBtnText": "Contact Enquiry",
   "bannerPrimaryBtnLink": "#contact",
+  "bannerSecondaryBtnText": "View Products",
+  "bannerSecondaryBtnLink": "#products",
   "aboutTitle": "About Us",
-  "aboutContent": "We specialize in custom product production, mold development, quality inspection, and reliable global shipping for brands, distributors, and online sellers.",
+  "aboutSubtitle": "Direct Factory & Global Export",
+  "aboutContent": "We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.",
   "newsTitle": "News",
-  "newsContent": "New designs, seasonal editions, and updated lead times will soon to show",
-  "productsTitle": "Product Showcase ",
-  "productsSubtitle": "Click any product block,you will find more",
-  "products": [
+  "newsSubtitle": "Latest Updates & New Releases",
+  "newsContent": "New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.",
+  "productsTitle": "Product Showcase",
+  "productsSubtitle": "Click any of the 6 categories below, filter subcategories, and click a product card to view details.",
+  "categories": [
     {
       "name": "Custom Shoe Charms",
-      "description": "Mix, Match & Create Your Own Style\nPersonalized Designs · Endless Combinations · Factory Direct Supply",
-      "badge": "Stock/customization",
-      "image": "/images/H3de1bc637a754c3eb0ec02814f456e1at.png"
+      "description": "Mix, match & create your own style with personalized designs and factory direct supply.",
+      "image": "/images/pic02.jpg",
+      "products": [
+        {
+          "subcategory": "3D & Glitter",
+          "title": "3D Layered Cute Charms",
+          "summary": "Multi-layer raised relief with vibrant color contrast for clogs and DIY footwear.",
+          "detail": "Crafted with soft PVC and precision color-filling molds. Supports custom brand logos, seasonal characters, and retail card backing.",
+          "specs": "Material: Eco-friendly PVC\nMOQ: 500 pcs per design\nSample Time: 5-7 days",
+          "image": "/images/pic02.jpg"
+        },
+        {
+          "subcategory": "Cartoon & Sports",
+          "title": "Sports & Character Charm Sets",
+          "summary": "Popular team themes, cute icons, and bundled sets for high-turnover retail.",
+          "detail": "Designed for quick add-on sales and gift bundles. Button backs are reinforced for firm attachment and easy swapping.",
+          "specs": "Finish: Matte / Glossy / Luminous\nMOQ: 500 pcs\nPackaging: OPP bag or custom blister card",
+          "image": "/images/pic03.jpg"
+        }
+      ]
     },
     {
-      "name": "Product 04 - Bag & Ita-Bag Accessories",
-      "description": "Decorative charms, pins, and display accessories tailored for youth and fan markets.",
-      "badge": "Fast Sampling",
-      "image": "/images/pic05.jpg"
+      "name": "PVC Figures & Toys",
+      "description": "Custom sculpted figurines, mini collectibles, and promotional toy lines.",
+      "image": "/images/pic03.jpg",
+      "products": [
+        {
+          "subcategory": "Mini Figures",
+          "title": "Blind-Box Style Mini Figurines",
+          "summary": "Compact collectible figures ideal for sets, mystery packs, and giveaways.",
+          "detail": "Full 3D sculpting support from your 2D sketches or reference images, with crisp paint details and stable standing bases.",
+          "specs": "Height: Approx. 4-8 cm\nMOQ: 1,000 sets\nCustom Mold: Supported",
+          "image": "/images/pic03.jpg"
+        }
+      ]
     },
     {
-      "name": "Product 05 - Outdoor & Plastic Goods",
-      "description": "Durable everyday utility items built for bulk orders and cross-border e-commerce.",
-      "badge": "Bulk Supply",
-      "image": "/images/pic06.jpg"
+      "name": "EVA & Silicone Bags",
+      "description": "Waterproof, easy-clean totes and pouches for beach, travel, and daily carry.",
+      "image": "/images/pic04.jpg",
+      "products": [
+        {
+          "subcategory": "Beach & Tote",
+          "title": "EVA Perforated Beach Tote",
+          "summary": "Lightweight waterproof bag body compatible with charm accessories.",
+          "detail": "Built for outdoor, pool, and beach use. Washable, durable straps, and customizable color palettes.",
+          "specs": "Material: EVA + Nylon/PU strap\nMOQ: 300 pcs\nColor: Custom Pantone supported",
+          "image": "/images/pic04.jpg"
+        }
+      ]
     },
     {
-      "name": "Product 06 - DIY & Craft Sets",
-      "description": "Mix-and-match kits and retail-ready packaging options for gift and hobby channels.",
-      "badge": "Custom Packaging",
-      "image": "/images/pic07.jpg"
+      "name": "Bag & Ita-Bag Accessories",
+      "description": "Decorative charms, pins, and display accessories for bags and backpacks.",
+      "image": "/images/pic05.jpg",
+      "products": [
+        {
+          "subcategory": "Display & Pins",
+          "title": "Custom Enamel & PVC Bag Charms",
+          "summary": "Eye-catching bag charms and keychain accessories for youth and fan markets.",
+          "detail": "Available with lobster clasps, key rings, or pin backs to match different bag styles and display boards.",
+          "specs": "Hardware: Metal clasp / split ring\nMOQ: 500 pcs\nLead Time: 10-15 days",
+          "image": "/images/pic05.jpg"
+        }
+      ]
     },
     {
-      "name": "Ring/decoration accessories"
+      "name": "Outdoor & Plastic Goods",
+      "description": "Durable everyday utility items for bulk orders and cross-border e-commerce.",
+      "image": "/images/pic06.jpg",
+      "products": [
+        {
+          "subcategory": "Outdoor Gear",
+          "title": "Custom Outdoor Utility Accessories",
+          "summary": "Practical lightweight gear built for camping, travel, and daily errands.",
+          "detail": "Focused on structural durability, carton-friendly dimensions, and cost-effective bulk shipping.",
+          "specs": "Material: High-grade PP / ABS / TPE\nMOQ: 1,000 pcs\nOEM Logo: Silk screen / laser",
+          "image": "/images/pic06.jpg"
+        }
+      ]
     },
     {
-      "name": "Others"
+      "name": "DIY & Craft Sets",
+      "description": "Mix-and-match craft kits and retail-ready sets for gifting and hobby channels.",
+      "image": "/images/pic07.jpg",
+      "products": [
+        {
+          "subcategory": "DIY Kits",
+          "title": "Custom DIY Charm & Accessory Kit",
+          "summary": "Curated starter packs letting customers combine styles on their own.",
+          "detail": "Ready for gift boxes, party favors, and e-commerce combo listings with customizable item counts.",
+          "specs": "Contents: Customizable assortment\nMOQ: 500 kits\nPackaging: Gift box / pouch",
+          "image": "/images/pic07.jpg"
+        }
+      ]
     }
   ],
   "contactTitle": "Contact Enquiry",
   "contactSubtitle": "Reach out with your target product, order volume, and delivery destination for a fast quotation.",
   "contacts": [
-    {
-      "label": "Email",
-      "value": "wenyuanding@gmail.com"
-    },
-    {
-      "label": "WhatsApp / WeChat",
-      "value": "+86-13958635635"
-    },
-    {
-      "label": "Location",
-      "value": "Jiang tou industry zone,Jinjiang city,Fujian, China"
-    }
+    { "label": "Email", "value": "info@yingmuk.com" },
+    { "label": "WhatsApp / WeChat", "value": "Available on Request" },
+    { "label": "Location", "value": "Fujian, China" }
   ],
-  "copyright": "© YUYU. All rights reserved."
+  "copyright": "© YUYU toys. All rights reserved."
 }

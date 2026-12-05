@@ -1,26 +1,32 @@
 {
   "siteTitle": "YUYU toys | Custom Products & Global Supply",
   "logoText": "YUYU toys",
-  "logoImage": "",
+  "logoImage": "/images/微信图片_20261129162244_96_466.jpg",
   "brandTagline": "OEM / ODM & Custom Supply",
   "navItems": [
-    { "label": "About Us", "link": "#about" },
-    { "label": "Product", "link": "#products" },
-    { "label": "News", "link": "#news" },
-    { "label": "Contact Enquiry", "link": "#contact" }
+    {
+      "label": "About Us",
+      "link": "#about"
+    },
+    {
+      "label": "Product",
+      "link": "#products"
+    },
+    {
+      "label": "News",
+      "link": "#news"
+    },
+    {
+      "label": "Contact Enquiry",
+      "link": "#contact"
+    }
   ],
   "bannerTitle": "Custom Products & Reliable Supply",
   "bannerSubtitle": "Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.",
   "bannerImage": "/images/pic01.jpg",
-  "bannerPrimaryBtnText": "Contact Enquiry",
-  "bannerPrimaryBtnLink": "#contact",
-  "bannerSecondaryBtnText": "View Products",
-  "bannerSecondaryBtnLink": "#products",
   "aboutTitle": "About Us",
-  "aboutSubtitle": "Direct Factory & Global Export",
   "aboutContent": "We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.",
   "newsTitle": "News",
-  "newsSubtitle": "Latest Updates & New Releases",
   "newsContent": "New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.",
   "productsTitle": "Product Showcase",
   "productsSubtitle": "Click any of the 6 categories below, filter subcategories, and click a product card to view details.",
@@ -127,9 +133,18 @@
   "contactTitle": "Contact Enquiry",
   "contactSubtitle": "Reach out with your target product, order volume, and delivery destination for a fast quotation.",
   "contacts": [
-    { "label": "Email", "value": "info@yingmuk.com" },
-    { "label": "WhatsApp / WeChat", "value": "Available on Request" },
-    { "label": "Location", "value": "Fujian, China" }
+    {
+      "label": "Email",
+      "value": "info@yingmuk.com"
+    },
+    {
+      "label": "WhatsApp / WeChat",
+      "value": "Available on Request"
+    },
+    {
+      "label": "Location",
+      "value": "Fujian, China"
+    }
   ],
   "copyright": "© YUYU toys. All rights reserved."
 }

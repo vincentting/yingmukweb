@@ -74,18 +74,13 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    /* 3. 六大产品分类 + 子分类 + 具体产品详情 */
+    /* 3. 六大产品分类卡片（点击跳转至 catalog.html） */
     .catalog-section {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 3em 1.5em;
+      padding: 3em 1.5em 1.5em;
     }
     .catalog-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
       margin-bottom: 1.5em;
     }
     .catalog-header h2 {
@@ -99,7 +94,6 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
-      margin-bottom: 2.5em;
     }
     @media (max-width: 980px) {
       .category-grid {
@@ -111,28 +105,28 @@
         grid-template-columns: 1fr;
       }
     }
+    .category-card-link-wrap {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+    }
     .category-card {
+      width: 100%;
       background: #ffffff;
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
       display: flex;
       flex-direction: column;
     }
-    .category-card:hover {
+    .category-card-link-wrap:hover .category-card {
       transform: translateY(-3px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
-    }
-    .category-card.active {
-      border-color: #0090c5;
-      box-shadow: 0 8px 22px rgba(0, 144, 197, 0.18);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
     }
     .category-card img {
       width: 100%;
-      height: 185px;
+      height: 190px;
       object-fit: cover;
       display: block;
       background: #eef2f6;
@@ -146,7 +140,7 @@
     }
     .category-card-title {
       margin: 0 0 6px;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       color: #1f2937;
     }
     .category-card-desc {
@@ -155,187 +149,84 @@
       color: #555;
       line-height: 1.5;
     }
-    .category-card-link {
+    .category-card-action {
       font-size: 0.86rem;
       font-weight: 700;
       color: #0090c5;
     }
 
-    /* 子分类栏与具体产品列表 */
-    .drilldown-panel {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
-      border-top: 4px solid #0090c5;
+    /* 4. Latest Product 区块（替代原本下方展开面板，点击跳转对应 catalog） */
+    .latest-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5em 1.5em 3em;
     }
-    .drilldown-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .drilldown-title {
-      margin: 0;
-      font-size: 1.35rem;
-      color: #111827;
-    }
-    .subcat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .subcat-btn {
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      color: #374151;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .subcat-btn:hover {
-      border-color: #0090c5;
-      color: #0090c5;
-    }
-    .subcat-btn.active {
-      background: #0090c5;
-      border-color: #0090c5;
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .product-items-grid {
+    .latest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+      margin-top: 1.2em;
     }
-    .product-item-card {
-      border: 1px solid #e5e7eb;
+    @media (max-width: 980px) {
+      .latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .latest-grid { grid-template-columns: 1fr; }
+    }
+    .latest-card {
+      background: #ffffff;
       border-radius: 10px;
       overflow: hidden;
-      background: #fff;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      color: inherit;
       display: flex;
       flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .product-item-card:hover {
+    .latest-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
-    .product-item-card img {
+    .latest-card img {
       width: 100%;
-      height: 175px;
+      height: 170px;
       object-fit: cover;
       display: block;
       background: #f3f4f6;
     }
-    .product-item-body {
+    .latest-card-body {
       padding: 14px 16px 18px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .product-subtag {
+    .latest-badge {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: #0090c5;
       background: #eef8fc;
       padding: 2px 8px;
       border-radius: 4px;
       margin-bottom: 6px;
-      font-weight: 600;
     }
-    .product-item-title {
+    .latest-title {
       margin: 0 0 6px;
       font-size: 1.05rem;
       color: #111827;
     }
-    .product-item-summary {
+    .latest-desc {
       margin: 0 0 10px;
       font-size: 0.88rem;
       color: #4b5563;
       line-height: 1.5;
     }
-    .product-detail-hint {
+    .latest-link {
       font-size: 0.84rem;
       font-weight: 700;
       color: #0090c5;
-    }
-
-    /* 产品详情弹窗 */
-    .product-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 9999;
-    }
-    .product-modal-backdrop.open {
-      display: flex;
-    }
-    .product-modal-card {
-      background: #ffffff;
-      border-radius: 12px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      position: relative;
-    }
-    .product-modal-close {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(17, 24, 39, 0.75);
-      color: #ffffff;
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 2;
-    }
-    .product-modal-img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      display: block;
-      background: #f3f4f6;
-    }
-    .product-modal-content {
-      padding: 22px 26px 26px;
-    }
-    .product-modal-content h3 {
-      margin: 6px 0 10px;
-      font-size: 1.4rem;
-      color: #111827;
-    }
-    .product-modal-desc {
-      margin: 0 0 16px;
-      color: #374151;
-      line-height: 1.65;
-    }
-    .product-specs-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      color: #1e293b;
-      white-space: pre-line;
     }
 
     /* 底部联系方式 */
@@ -380,7 +271,7 @@
           <ul id="nav-list">
             <li class="current"><a href="#about">About Us</a></li>
             <li><a href="#products">Product</a></li>
-            <li><a href="#news">News</a></li>
+            <li><a href="#latest-product">Latest Product</a></li>
             <li><a href="#contact">Contact Enquiry</a></li>
           </ul>
         </nav>
@@ -435,32 +326,27 @@
       </div>
     </div>
 
-    <!-- 3. 产品三级层级：6大分类 -> 子分类 -> 具体产品详情 -->
+    <!-- 3. 六大产品分类（点击跳转至 catalog.html 查看该类目所有产品与详情） -->
     <div id="main-wrapper">
       <div id="products" class="catalog-section">
         <div class="catalog-header">
-          <div>
-            <h2 id="products-section-title">Product Showcase</h2>
-            <p id="products-section-desc">Select one of the 6 categories below, filter subcategories, and click any item for full details.</p>
-          </div>
+          <h2 id="products-section-title">Product Showcase</h2>
+          <p id="products-section-desc">Click any category to open its full catalog, filter subcategories, and view product details.</p>
         </div>
-
-        <!-- 6 个主分类卡片 -->
         <div id="category-grid" class="category-grid"></div>
+      </div>
 
-        <!-- 选中主分类后的子分类与具体产品区域 -->
-        <div id="drilldown-panel" class="drilldown-panel">
-          <div class="drilldown-top">
-            <h3 id="active-category-title" class="drilldown-title">Select a Category</h3>
-            <span id="active-category-count" style="font-size:0.9rem;color:#6b7280;"></span>
-          </div>
-          <div id="subcat-bar" class="subcat-bar"></div>
-          <div id="product-items-grid" class="product-items-grid"></div>
+      <!-- 4. Latest Product（点击跳转回对应分类的 catalog 查看详情） -->
+      <div id="latest-product" class="latest-section">
+        <div class="catalog-header">
+          <h2>Latest Product</h2>
+          <p>Recently added items across our categories—click to jump straight into the detailed catalog.</p>
         </div>
+        <div id="latest-grid" class="latest-grid"></div>
       </div>
     </div>
 
-    <!-- 4. 底部联系方式 -->
+    <!-- 5. 底部联系方式 -->
     <div id="footer-wrapper">
       <footer id="footer" class="container">
         <section id="contact">
@@ -482,21 +368,6 @@
 
   </div>
 
-  <!-- 具体产品详情弹窗 -->
-  <div id="product-modal" class="product-modal-backdrop" role="dialog" aria-modal="true">
-    <div class="product-modal-card">
-      <button type="button" id="product-modal-close" class="product-modal-close" aria-label="Close">×</button>
-      <img id="modal-img" class="product-modal-img" src="" alt="" />
-      <div class="product-modal-content">
-        <span id="modal-subcat" class="product-subtag"></span>
-        <h3 id="modal-title"></h3>
-        <p id="modal-desc" class="product-modal-desc"></p>
-        <div id="modal-specs" class="product-specs-box"></div>
-        <a href="#contact" id="modal-enquiry-btn" class="button icon solid fa-envelope">Enquire About This Product</a>
-      </div>
-    </div>
-  </div>
-
   <!-- Scripts -->
   <script src="assets/js/jquery.min.js"></script>
   <script src="assets/js/jquery.dropotron.min.js"></script>
@@ -507,10 +378,6 @@
 
   <script>
     (function () {
-      let categoriesData = [];
-      let activeCategoryIndex = 0;
-      let activeSubcategory = 'All';
-
       const setText = (id, val) => {
         const el = document.getElementById(id);
         if (el && typeof val === 'string' && val.trim() !== '') {
@@ -518,130 +385,64 @@
         }
       };
 
-      const openProductModal = (prod) => {
-        const modal = document.getElementById('product-modal');
-        const img = document.getElementById('modal-img');
-        if (prod.image) {
-          img.src = prod.image;
-          img.style.display = 'block';
-          img.alt = prod.title || '';
-        } else {
-          img.style.display = 'none';
-        }
-        document.getElementById('modal-subcat').textContent = prod.subcategory || 'Product Detail';
-        document.getElementById('modal-title').textContent = prod.title || '';
-        document.getElementById('modal-desc').textContent = prod.detail || prod.summary || '';
-        const specsBox = document.getElementById('modal-specs');
-        if (prod.specs && prod.specs.trim() !== '') {
-          specsBox.textContent = prod.specs;
-          specsBox.style.display = 'block';
-        } else {
-          specsBox.style.display = 'none';
-        }
-        modal.classList.add('open');
-      };
-
-      const closeProductModal = () => {
-        document.getElementById('product-modal').classList.remove('open');
-      };
-
-      document.getElementById('product-modal-close').addEventListener('click', closeProductModal);
-      document.getElementById('modal-enquiry-btn').addEventListener('click', closeProductModal);
-      document.getElementById('product-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'product-modal') closeProductModal();
-      });
-
-      const renderProductsList = (cat) => {
-        const itemsGrid = document.getElementById('product-items-grid');
-        const subcatBar = document.getElementById('subcat-bar');
-        const countEl = document.getElementById('active-category-count');
-        document.getElementById('active-category-title').textContent = cat.name || 'Category';
-
-        const allProducts = Array.isArray(cat.products) ? cat.products : [];
-        const subcats = ['All'];
-        allProducts.forEach((p) => {
-          const sc = (p.subcategory || 'General').trim();
-          if (sc && !subcats.includes(sc)) subcats.push(sc);
-        });
-        if (!subcats.includes(activeSubcategory)) activeSubcategory = 'All';
-
-        subcatBar.innerHTML = subcats
-          .map((sc) => `
-            <button type="button" class="subcat-btn ${sc === activeSubcategory ? 'active' : ''}" data-subcat="${sc.replace(/"/g, '"')}">
-              ${sc === 'All' ? 'All Items' : sc}
-            </button>
-          `)
-          .join('');
-
-        subcatBar.querySelectorAll('.subcat-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeSubcategory = btn.getAttribute('data-subcat') || 'All';
-            renderProductsList(cat);
-          });
-        });
-
-        const filtered = activeSubcategory === 'All'
-          ? allProducts
-          : allProducts.filter((p) => (p.subcategory || 'General').trim() === activeSubcategory);
-
-        countEl.textContent = `${filtered.length} product(s)`;
-
-        if (filtered.length === 0) {
-          itemsGrid.innerHTML = '<p style="color:#6b7280;margin:0;">No products in this subcategory yet.</p>';
-          return;
-        }
-
-        itemsGrid.innerHTML = '';
-        filtered.forEach((prod) => {
-          const card = document.createElement('article');
-          card.className = 'product-item-card';
-          card.innerHTML = `
-            ${prod.image ? `<img src="${prod.image}" alt="${(prod.title || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
-            <div class="product-item-body">
-              <div>
-                <span class="product-subtag">${prod.subcategory || 'General'}</span>
-                <h4 class="product-item-title">${prod.title || ''}</h4>
-                <p class="product-item-summary">${prod.summary || ''}</p>
-              </div>
-              <span class="product-detail-hint">Click for Details →</span>
-            </div>
-          `;
-          card.addEventListener('click', () => openProductModal(prod));
-          itemsGrid.appendChild(card);
-        });
-      };
-
-      const renderCategories = (cats) => {
+      const renderCategoriesAndLatest = (cats) => {
+        const sixCats = cats.slice(0, 6);
         const catGrid = document.getElementById('category-grid');
-        categoriesData = cats.slice(0, 6);
-        if (activeCategoryIndex >= categoriesData.length) activeCategoryIndex = 0;
+        if (catGrid) {
+          catGrid.innerHTML = sixCats
+            .map((cat, idx) => `
+              <a href="catalog.html?cat=${idx}" class="category-card-link-wrap">
+                <article class="category-card">
+                  ${cat.image ? `<img src="${cat.image}" alt="${(cat.name || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
+                  <div class="category-card-body">
+                    <div>
+                      <h3 class="category-card-title">${cat.name || ''}</h3>
+                      <p class="category-card-desc">${cat.description || ''}</p>
+                    </div>
+                    <span class="category-card-action">Open Category Catalog →</span>
+                  </div>
+                </article>
+              </a>
+            `)
+            .join('');
+        }
 
-        catGrid.innerHTML = categoriesData
-          .map((cat, idx) => `
-            <article class="category-card ${idx === activeCategoryIndex ? 'active' : ''}" data-cat-index="${idx}">
-              ${cat.image ? `<img src="${cat.image}" alt="${(cat.name || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
-              <div class="category-card-body">
-                <div>
-                  <h3 class="category-card-title">${cat.name || ''}</h3>
-                  <p class="category-card-desc">${cat.description || ''}</p>
-                </div>
-                <span class="category-card-link">Browse Subcategories & Items →</span>
-              </div>
-            </article>
-          `)
-          .join('');
-
-        catGrid.querySelectorAll('.category-card').forEach((card) => {
-          card.addEventListener('click', () => {
-            activeCategoryIndex = Number(card.getAttribute('data-cat-index')) || 0;
-            activeSubcategory = 'All';
-            renderCategories(categoriesData);
-            document.getElementById('drilldown-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // 收集各分类下的产品作为 Latest Product，点击直接跳回对应分类的 catalog
+        const latestGrid = document.getElementById('latest-grid');
+        if (latestGrid) {
+          const latestItems = [];
+          sixCats.forEach((cat, catIdx) => {
+            const prods = Array.isArray(cat.products) ? cat.products : [];
+            if (prods.length > 0) {
+              const latestProd = prods[prods.length - 1];
+              latestItems.push({
+                catIdx,
+                catName: cat.name || '',
+                prod: latestProd
+              });
+            }
           });
-        });
 
-        if (categoriesData[activeCategoryIndex]) {
-          renderProductsList(categoriesData[activeCategoryIndex]);
+          const topLatest = latestItems.slice(0, 3);
+          latestGrid.innerHTML = topLatest
+            .map((entry) => {
+              const p = entry.prod || {};
+              const href = `catalog.html?cat=${entry.catIdx}&prod=${encodeURIComponent(p.title || '')}`;
+              return `
+                <a href="${href}" class="latest-card">
+                  ${p.image ? `<img src="${p.image}" alt="${(p.title || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
+                  <div class="latest-card-body">
+                    <div>
+                      <span class="latest-badge">${p.subcategory || entry.catName}</span>
+                      <h3 class="latest-title">${p.title || ''}</h3>
+                      <p class="latest-desc">${p.summary || ''}</p>
+                    </div>
+                    <span class="latest-link">View in ${entry.catName} Catalog →</span>
+                  </div>
+                </a>
+              `;
+            })
+            .join('');
         }
       };
 
@@ -652,7 +453,6 @@
 
           if (data.siteTitle) document.title = data.siteTitle;
 
-          // Logo 支持图片或文字徽标
           const logoImg = document.getElementById('brand-logo-img');
           const logoBadge = document.getElementById('brand-logo-badge');
           if (data.logoText && data.logoText.trim() !== '') {
@@ -673,7 +473,6 @@
 
           setText('brand-tagline', data.brandTagline);
 
-          // 顶部导航
           if (Array.isArray(data.navItems) && data.navItems.length > 0) {
             const navUl = document.getElementById('nav-list');
             if (navUl) {
@@ -687,7 +486,6 @@
             }
           }
 
-          // 横幅大图与文案
           setText('banner-title', data.bannerTitle);
           setText('banner-subtitle', data.bannerSubtitle);
           setText('banner-cta-primary', data.bannerPrimaryBtnText);
@@ -708,7 +506,6 @@
             bannerEl.classList.remove('has-bg');
           }
 
-          // About Us & News
           setText('about-title', data.aboutTitle);
           setText('about-subtitle', data.aboutSubtitle);
           setText('about-content', data.aboutContent);
@@ -716,14 +513,13 @@
           setText('news-subtitle', data.newsSubtitle);
           setText('news-content', data.newsContent);
 
-          // 6 大分类与下级产品
           setText('products-section-title', data.productsTitle);
           setText('products-section-desc', data.productsSubtitle);
+
           if (Array.isArray(data.categories) && data.categories.length > 0) {
-            renderCategories(data.categories);
+            renderCategoriesAndLatest(data.categories);
           }
 
-          // 底部联系方式
           setText('contact-title', data.contactTitle);
           setText('contact-desc', data.contactSubtitle);
           setText('copyright-text', data.copyright);

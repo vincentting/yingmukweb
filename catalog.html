@@ -1,1 +1,470 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <title>Product Catalog | YUYU toys</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 10px;
+    }
+    .brand-logo-img {
+      max-height: 50px;
+      width: auto;
+      border-radius: 6px;
+    }
+    .brand-logo-badge {
+      display: inline-block;
+      background: #ff2e88;
+      color: #ffffff !important;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+    .catalog-page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5em 1.5em 4em;
+    }
+    .catalog-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .back-home-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      color: #1f2937 !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid #d1d5db;
+    }
+    .back-home-btn:hover {
+      background: #e5e7eb;
+    }
+    .cat-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-switch-link {
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: #374151 !important;
+      border: 1px solid #d1d5db;
+    }
+    .cat-switch-link.active {
+      background: #0090c5;
+      color: #ffffff !important;
+      border-color: #0090c5;
+      font-weight: 600;
+    }
+    .subcat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .subcat-btn {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .subcat-btn.active {
+      background: #111827;
+      border-color: #111827;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 980px) {
+      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .items-grid { grid-template-columns: 1fr; }
+    }
+    .item-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    }
+    .item-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #f3f4f6;
+    }
+    .item-card-body {
+      padding: 16px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .subtag {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: #0090c5;
+      background: #eef8fc;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .item-card-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: #111827;
+    }
+    .item-card-desc {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    .item-card-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0090c5;
+    }
 
+    /* 产品详情弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.78);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      display: block;
+      background: #f3f4f6;
+    }
+    .modal-body {
+      padding: 22px 26px 26px;
+    }
+    .modal-body h3 {
+      margin: 6px 0 10px;
+      font-size: 1.4rem;
+      color: #111827;
+    }
+    .modal-desc {
+      margin: 0 0 16px;
+      color: #374151;
+      line-height: 1.65;
+    }
+    .modal-specs {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body class="is-preload">
+  <div id="page-wrapper">
+
+    <!-- 顶部导航 -->
+    <div id="header-wrapper">
+      <header id="header" class="container">
+        <div id="logo">
+          <a href="index.html" class="brand-logo-link">
+            <img id="brand-logo-img" class="brand-logo-img" src="" alt="Logo" style="display:none;" />
+            <span id="brand-logo-badge" class="brand-logo-badge">YUYU toys</span>
+          </a>
+          <span id="brand-tagline" style="margin-left:8px;">OEM / ODM & Custom Supply</span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html#about">About Us</a></li>
+            <li class="current"><a href="index.html#products">Product</a></li>
+            <li><a href="index.html#latest-product">Latest Product</a></li>
+            <li><a href="index.html#contact">Contact Enquiry</a></li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+
+    <!-- 类目产品详细 Catalog 主体 -->
+    <div id="main-wrapper">
+      <div class="catalog-page-wrap">
+        <div class="catalog-topbar">
+          <div>
+            <h2 id="cat-title" style="margin:0 0 4px;">Category Catalog</h2>
+            <p id="cat-desc" style="margin:0;color:#555;"></p>
+          </div>
+          <a href="index.html#products" class="back-home-btn">← Back to All 6 Categories</a>
+        </div>
+
+        <!-- 6 个类目快速切换 -->
+        <div id="cat-switch-bar" class="cat-switch-bar"></div>
+
+        <!-- 子分类筛选 -->
+        <div id="subcat-bar" class="subcat-bar"></div>
+
+        <!-- 具体产品列表（点击弹出详细介绍） -->
+        <div id="items-grid" class="items-grid"></div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <div id="footer-wrapper">
+      <footer id="footer" class="container">
+        <div class="row">
+          <div class="col-12">
+            <div id="copyright">
+              <ul class="menu">
+                <li id="copyright-text">© YUYU toys. All rights reserved.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- 具体产品详情弹窗 -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close">×</button>
+      <img id="modal-img" class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <span id="modal-subcat" class="subtag"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div id="modal-specs" class="modal-specs"></div>
+        <a href="index.html#contact" id="modal-enquiry" class="button icon solid fa-envelope">Contact Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.dropotron.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let catIndex = Number(params.get('cat') || 0);
+      const targetProdTitle = params.get('prod') || '';
+      let activeSubcat = 'All';
+      let allCategories = [];
+
+      const openModal = (prod) => {
+        const modal = document.getElementById('product-modal');
+        const img = document.getElementById('modal-img');
+        if (prod.image) {
+          img.src = prod.image;
+          img.style.display = 'block';
+          img.alt = prod.title || '';
+        } else {
+          img.style.display = 'none';
+        }
+        document.getElementById('modal-subcat').textContent = prod.subcategory || 'Product Detail';
+        document.getElementById('modal-title').textContent = prod.title || '';
+        document.getElementById('modal-desc').textContent = prod.detail || prod.summary || '';
+        const specsEl = document.getElementById('modal-specs');
+        if (prod.specs && prod.specs.trim() !== '') {
+          specsEl.textContent = prod.specs;
+          specsEl.style.display = 'block';
+        } else {
+          specsEl.style.display = 'none';
+        }
+        modal.classList.add('open');
+      };
+
+      const closeModal = () => {
+        document.getElementById('product-modal').classList.remove('open');
+      };
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-enquiry').addEventListener('click', closeModal);
+      document.getElementById('product-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'product-modal') closeModal();
+      });
+
+      const renderCatalog = () => {
+        const cats = allCategories.slice(0, 6);
+        if (!cats.length) return;
+        if (catIndex < 0 || catIndex >= cats.length) catIndex = 0;
+        const currentCat = cats[catIndex];
+
+        document.title = `${currentCat.name || 'Catalog'} | ${document.title.split('|').pop().trim()}`;
+        document.getElementById('cat-title').textContent = currentCat.name || 'Category Catalog';
+        document.getElementById('cat-desc').textContent = currentCat.description || '';
+
+        const switchBar = document.getElementById('cat-switch-bar');
+        switchBar.innerHTML = cats
+          .map((c, idx) => `
+            <a href="catalog.html?cat=${idx}" class="cat-switch-link ${idx === catIndex ? 'active' : ''}">
+              ${c.name || `Category ${idx + 1}`}
+            </a>
+          `)
+          .join('');
+
+        const products = Array.isArray(currentCat.products) ? currentCat.products : [];
+        const subcats = ['All'];
+        products.forEach((p) => {
+          const sc = (p.subcategory || 'General').trim();
+          if (sc && !subcats.includes(sc)) subcats.push(sc);
+        });
+        if (!subcats.includes(activeSubcat)) activeSubcat = 'All';
+
+        const subcatBar = document.getElementById('subcat-bar');
+        subcatBar.innerHTML = subcats
+          .map((sc) => `
+            <button type="button" class="subcat-btn ${sc === activeSubcat ? 'active' : ''}" data-sc="${sc.replace(/"/g, '"')}">
+              ${sc === 'All' ? 'All Styles' : sc}
+            </button>
+          `)
+          .join('');
+
+        subcatBar.querySelectorAll('.subcat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSubcat = btn.getAttribute('data-sc') || 'All';
+            renderCatalog();
+          });
+        });
+
+        const filtered = activeSubcat === 'All'
+          ? products
+          : products.filter((p) => (p.subcategory || 'General').trim() === activeSubcat);
+
+        const grid = document.getElementById('items-grid');
+        grid.innerHTML = '';
+
+        if (!filtered.length) {
+          grid.innerHTML = '<p style="color:#6b7280;">No items in this subcategory yet.</p>';
+          return;
+        }
+
+        filtered.forEach((prod) => {
+          const card = document.createElement('article');
+          card.className = 'item-card';
+          card.innerHTML = `
+            ${prod.image ? `<img src="${prod.image}" alt="${(prod.title || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
+            <div class="item-card-body">
+              <div>
+                <span class="subtag">${prod.subcategory || 'General'}</span>
+                <h3 class="item-card-title">${prod.title || ''}</h3>
+                <p class="item-card-desc">${prod.summary || ''}</p>
+              </div>
+              <span class="item-card-cta">View Full Details →</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openModal(prod));
+          grid.appendChild(card);
+        });
+
+        if (targetProdTitle) {
+          const matched = products.find((p) => (p.title || '') === targetProdTitle);
+          if (matched) openModal(matched);
+        }
+      };
+
+      fetch('/data.json?t=' + Date.now())
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          const logoImg = document.getElementById('brand-logo-img');
+          const logoBadge = document.getElementById('brand-logo-badge');
+          if (data.logoText) logoBadge.textContent = data.logoText;
+          if (data.logoImage && data.logoImage.trim() !== '') {
+            logoImg.src = data.logoImage;
+            logoImg.style.display = 'block';
+            logoImg.onerror = () => {
+              logoImg.style.display = 'none';
+              logoBadge.style.display = 'inline-block';
+            };
+            logoBadge.style.display = 'none';
+          }
+          if (data.brandTagline) {
+            document.getElementById('brand-tagline').textContent = data.brandTagline;
+          }
+          if (data.copyright) {
+            document.getElementById('copyright-text').textContent = data.copyright;
+          }
+          if (Array.isArray(data.categories)) {
+            allCategories = data.categories;
+            renderCatalog();
+          }
+        })
+        .catch((err) => console.warn('加载分类数据失败:', err));
+    })();
+  </script>
+</body>
+</html>

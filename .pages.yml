@@ -12,11 +12,14 @@ content:
       - name: siteTitle
         label: 浏览器标签标题
         type: string
-      - name: brandName
-        label: 顶部品牌名称
+      - name: logoText
+        label: 文字 Logo（无图片 Logo 时显示）
         type: string
+      - name: logoImage
+        label: 图片 Logo（上传后自动生效）
+        type: image
       - name: brandTagline
-        label: 顶部品牌副标
+        label: Logo 旁副标
         type: string
       - name: navItems
         label: 顶部导航菜单
@@ -27,23 +30,17 @@ content:
             label: 导航文字
             type: string
           - name: link
-            label: 跳转链接（如 #products）
+            label: 跳转链接
             type: string
       - name: bannerTitle
-        label: 大图横幅主标题
+        label: 横幅主标题
         type: string
       - name: bannerSubtitle
-        label: 大图横幅副标题
+        label: 横幅副标题
         type: text
       - name: bannerImage
-        label: 大图横幅背景图
+        label: 横幅大图
         type: image
-      - name: bannerPrimaryBtnText
-        label: 横幅主按钮文字
-        type: string
-      - name: bannerPrimaryBtnLink
-        label: 横幅主按钮链接
-        type: string
       - name: aboutTitle
         label: About Us 标题
         type: string
@@ -57,28 +54,48 @@ content:
         label: News 正文
         type: text
       - name: productsTitle
-        label: 6个产品区主标题
+        label: 产品区主标题
         type: string
       - name: productsSubtitle
-        label: 6个产品区说明
+        label: 产品区说明
         type: text
-      - name: products
-        label: 6 个产品展示框（建议保持 6 项）
+      - name: categories
+        label: 6 个产品主分类（及下级产品）
         type: object
         list: true
         fields:
           - name: name
-            label: 产品名称
+            label: 主分类名称
             type: string
           - name: description
-            label: 产品简介
+            label: 主分类简介
             type: text
-          - name: badge
-            label: 卖点标签（如 OEM / ODM）
-            type: string
           - name: image
-            label: 产品图片
+            label: 主分类封面图
             type: image
+          - name: products
+            label: 该分类下的具体产品列表
+            type: object
+            list: true
+            fields:
+              - name: subcategory
+                label: 子分类名称（用于筛选）
+                type: string
+              - name: title
+                label: 产品名称
+                type: string
+              - name: summary
+                label: 卡片简述
+                type: text
+              - name: detail
+                label: 详情弹窗完整介绍
+                type: text
+              - name: specs
+                label: 规格参数（材质/MOQ/交期等）
+                type: text
+              - name: image
+                label: 产品图片
+                type: image
       - name: contactTitle
         label: 底部联系方式标题
         type: string
@@ -91,7 +108,7 @@ content:
         list: true
         fields:
           - name: label
-            label: 方式名称（如 Email / WhatsApp）
+            label: 渠道名称
             type: string
           - name: value
             label: 联系号码或邮箱

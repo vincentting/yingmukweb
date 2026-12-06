@@ -1,6 +1,7 @@
 {
   "siteTitle": "YUYU toys | Custom Products & Global Supply",
   "logoText": "YUYU toys",
+  "logoImage": "/images/66d0f0ef-6c35-492d-b4cb-9fc09193eae6.png",
   "brandTagline": "OEM / ODM & Custom Supply",
   "navItems": [
     {
@@ -38,17 +39,24 @@
         {
           "subcategory": "cartoon character series",
           "title": "chatoon character charms",
+          "specs": "Material: Eco-friendly PVC\nMOQ: 500 pcs per design\nSample Time: 5-7 days",
           "summary": "Asorted Cute Figures for clogs and DIY footwear.",
           "detail": "Crafted with soft PVC and precision color-filling molds. Supports custom brand logos, seasonal characters, and retail card backing.",
-          "specs": "Material: Eco-friendly PVC\nMOQ: 500 pcs per design\nSample Time: 5-7 days",
-          "image": "/images/微信图片_20260622151738_165_22.jpg"
+          "image": "/images/微信图片_20260622151738_165_22.jpg",
+          "image2": "/images/H57377e6b080a4063b643311a6f1a9367j.jpg",
+          "image3": "/images/ScreenShot_2026-03-20_150953_311.png",
+          "image4": "/images/ScreenShot_2026-03-13_214504_478.png",
+          "image5": "/images/ScreenShot_2026-03-13_214432_536.png",
+          "image6": "/images/H2f2c6554e4a3478a96c2efc9cd1118c2j.jpg",
+          "image7": "/images/Ha30c4f0e31a24060b29f974683b9b517t.png",
+          "image8": "/images/H16bd7dea5f754b4d92917248ddaf8459A.jpg"
         },
         {
           "subcategory": "Cartoon & Sports",
           "title": "Sports & Character Charm Sets",
+          "specs": "Finish: Matte / Glossy / Luminous\nMOQ: 500 pcs\nPackaging: OPP bag or custom blister card",
           "summary": "Popular team themes, cute icons, and bundled sets for high-turnover retail.",
           "detail": "Designed for quick add-on sales and gift bundles. Button backs are reinforced for firm attachment and easy swapping.",
-          "specs": "Finish: Matte / Glossy / Luminous\nMOQ: 500 pcs\nPackaging: OPP bag or custom blister card",
           "image": "/images/pic03.jpg"
         }
       ]
@@ -61,9 +69,9 @@
         {
           "subcategory": "Mini Figures",
           "title": "Blind-Box Style Mini Figurines",
+          "specs": "Height: Approx. 4-8 cm\nMOQ: 1,000 sets\nCustom Mold: Supported",
           "summary": "Compact collectible figures ideal for sets, mystery packs, and giveaways.",
           "detail": "Full 3D sculpting support from your 2D sketches or reference images, with crisp paint details and stable standing bases.",
-          "specs": "Height: Approx. 4-8 cm\nMOQ: 1,000 sets\nCustom Mold: Supported",
           "image": "/images/pic03.jpg"
         }
       ]
@@ -76,9 +84,9 @@
         {
           "subcategory": "Beach & Tote",
           "title": "EVA Perforated Beach Tote",
+          "specs": "Material: EVA + Nylon/PU strap\nMOQ: 300 pcs\nColor: Custom Pantone supported",
           "summary": "Lightweight waterproof bag body compatible with charm accessories.",
           "detail": "Built for outdoor, pool, and beach use. Washable, durable straps, and customizable color palettes.",
-          "specs": "Material: EVA + Nylon/PU strap\nMOQ: 300 pcs\nColor: Custom Pantone supported",
           "image": "/images/pic04.jpg"
         }
       ]
@@ -91,9 +99,9 @@
         {
           "subcategory": "Display & Pins",
           "title": "Custom Enamel & PVC Bag Charms",
+          "specs": "Hardware: Metal clasp / split ring\nMOQ: 500 pcs\nLead Time: 10-15 days",
           "summary": "Eye-catching bag charms and keychain accessories for youth and fan markets.",
           "detail": "Available with lobster clasps, key rings, or pin backs to match different bag styles and display boards.",
-          "specs": "Hardware: Metal clasp / split ring\nMOQ: 500 pcs\nLead Time: 10-15 days",
           "image": "/images/pic05.jpg"
         }
       ]
@@ -106,9 +114,9 @@
         {
           "subcategory": "Outdoor Gear",
           "title": "Custom Outdoor Utility Accessories",
+          "specs": "Material: High-grade PP / ABS / TPE\nMOQ: 1,000 pcs\nOEM Logo: Silk screen / laser",
           "summary": "Practical lightweight gear built for camping, travel, and daily errands.",
           "detail": "Focused on structural durability, carton-friendly dimensions, and cost-effective bulk shipping.",
-          "specs": "Material: High-grade PP / ABS / TPE\nMOQ: 1,000 pcs\nOEM Logo: Silk screen / laser",
           "image": "/images/pic06.jpg"
         }
       ]
@@ -121,9 +129,9 @@
         {
           "subcategory": "DIY Kits",
           "title": "Custom DIY Charm & Accessory Kit",
+          "specs": "Contents: Customizable assortment\nMOQ: 500 kits\nPackaging: Gift box / pouch",
           "summary": "Curated starter packs letting customers combine styles on their own.",
           "detail": "Ready for gift boxes, party favors, and e-commerce combo listings with customizable item counts.",
-          "specs": "Contents: Customizable assortment\nMOQ: 500 kits\nPackaging: Gift box / pouch",
           "image": "/images/pic07.jpg"
         }
       ]

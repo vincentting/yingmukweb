@@ -23,13 +23,13 @@
   ],
   "bannerTitle": "Custom Products & Reliable Supply",
   "bannerSubtitle": "Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.",
-  "bannerImage": "/images/248a4d6a6b7f3dc528fce3a9acda19a9.jpg",
+  "bannerImage": "/images/pic01.jpg",
   "aboutTitle": "About Us",
   "aboutContent": "We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.",
   "newsTitle": "News",
   "newsContent": "New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.",
   "productsTitle": "Product Showcase",
-  "productsSubtitle": "Click any of the 6 categories below, filter subcategories, and click a product card to view details.",
+  "productsSubtitle": "Click any of the categories below, filter subcategories, and click a product card to view details.",
   "categories": [
     {
       "name": "Custom Shoe Charms",
@@ -52,27 +52,37 @@
           "image8": "/images/H16bd7dea5f754b4d92917248ddaf8459A.jpg"
         },
         {
-          "subcategory": "Cartoon & Sports",
-          "title": "Sports & Character Charm Sets",
-          "specs": "Finish: Matte / Glossy / Luminous\nMOQ: 500 pcs\nPackaging: OPP bag or custom blister card",
+          "subcategory": "shoes charms",
+          "title": "Factory Direct Shoe Decoration Premium Material Charms Bulk Shoe Parts Accessories Women Shoes Accessories Shoe Decoration",
+          "specs": "MOQ 1000PCS",
           "summary": "Popular team themes, cute icons, and bundled sets for high-turnover retail.",
           "detail": "Designed for quick add-on sales and gift bundles. Button backs are reinforced for firm attachment and easy swapping.",
-          "image": "/images/pic03.jpg"
+          "image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg",
+          "image2": "/images/detail_1688_com_1774594520665.jpg",
+          "image3": "/images/ScreenShot_2026-03-20_152029_217.png",
+          "image4": "/images/ScreenShot_2026-03-20_152041_408.png",
+          "image5": "/images/H3d840eeb484647059ce7ec048686b00cM.png",
+          "image6": "/images/H0cbb9a42d5d94e089c5b70f3aa3e5738R.jpg"
         }
       ]
     },
     {
-      "name": "PVC Figures & Toys",
-      "description": "Custom sculpted figurines, mini collectibles, and promotional toy lines.",
-      "image": "/images/pic03.jpg",
+      "name": "EVA Bags/Silicon Bags",
+      "description": "Convenient gear for the outdoors, adorable DIY-able bags, and clever storage solutions.",
+      "image": "/images/Hb5625683a5f2468b8485ac1d146e6231e.jpg",
       "products": [
         {
-          "subcategory": "Mini Figures",
-          "title": "Blind-Box Style Mini Figurines",
-          "specs": "Height: Approx. 4-8 cm\nMOQ: 1,000 sets\nCustom Mold: Supported",
+          "subcategory": "EVA tote bags",
+          "title": "DIY Square EVA Beach/Outdoor Tote Bag for Kids",
+          "specs": "Height: Approx. 14-18 cm\nMOQ: 1,000 sets\nCustom Mold: Supported",
           "summary": "Compact collectible figures ideal for sets, mystery packs, and giveaways.",
           "detail": "Full 3D sculpting support from your 2D sketches or reference images, with crisp paint details and stable standing bases.",
-          "image": "/images/pic03.jpg"
+          "image": "/images/H0c48585e17f8413da63c66a7903f3ad7M.jpg",
+          "image2": "/images/H8076f1a16ac045f8ba56447e05d74804Z.jpg",
+          "image3": "/images/Hd168c982e4c349a5bebc526d1c63e732H.jpg",
+          "image4": "/images/Hb6880d6d9056490f97c18740bf624bdaZ.jpg",
+          "image5": "/images/Hb5625683a5f2468b8485ac1d146e6231e.jpg",
+          "image6": "/images/Hde1b4e05d95b435492c30fa534b5835dd.jpg"
         }
       ]
     },

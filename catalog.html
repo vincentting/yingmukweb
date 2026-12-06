@@ -200,7 +200,7 @@
       color: #0090c5;
     }
 
-    /* 单品详情页视图：1. 左图 + 右关键参数 */
+    /* 单品详情页视图：1. 左图(悬停放大) + 右关键参数 */
     .pdp-hero {
       background: #ffffff;
       border-radius: 12px;
@@ -265,24 +265,45 @@
       object-fit: cover;
       display: block;
     }
+
+    /* 主图放大镜容器 */
     .pdp-main-stage {
       flex: 1;
       position: relative;
       background: #f8fafc;
       border: 1px solid #e5e7eb;
       border-radius: 10px;
-      min-height: 320px;
-      max-height: 440px;
+      min-height: 340px;
+      max-height: 450px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      cursor: zoom-in;
+    }
+    .pdp-main-stage.zoomed {
+      cursor: zoom-out;
     }
     .pdp-main-img {
       width: 100%;
-      max-height: 430px;
+      max-height: 440px;
       object-fit: contain;
       display: block;
+      transition: transform 0.14s ease-out;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .pdp-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(17, 24, 39, 0.65);
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
     }
     .pdp-nav-btn {
       position: absolute;
@@ -292,7 +313,7 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid #d1d5db;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #111827;
       font-size: 1.2rem;
       font-weight: 700;
@@ -300,6 +321,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 2;
     }
     .pdp-prev { left: 10px; }
     .pdp-next { right: 10px; }
@@ -345,9 +367,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .specs-list li:last-child {
-      border-bottom: none;
-    }
+    .specs-list li:last-child { border-bottom: none; }
     .spec-key {
       color: #6b7280;
       font-weight: 600;
@@ -365,7 +385,7 @@
       align-items: center;
     }
 
-    /* 2. Description 与 视频/合集区块 */
+    /* 2. Description + 下方 6 张高清大图竖排展示 */
     .pdp-section-card {
       background: #ffffff;
       border-radius: 12px;
@@ -385,10 +405,76 @@
       font-size: 1rem;
       line-height: 1.75;
       white-space: pre-line;
-      margin: 0;
+      margin: 0 0 20px;
     }
+
+    /* Description 下方高清大图展示列表（最多 6 张清晰大图） */
+    .desc-gallery-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 720px) {
+      .desc-gallery-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+    .desc-large-photo {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .desc-large-photo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    }
+    .desc-large-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+    .desc-photo-caption {
+      font-size: 0.8rem;
+      color: #6b7280;
+      padding: 6px 12px;
+      background: #f8fafc;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 点击大图全屏灯箱 */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-overlay img {
+      max-width: 94vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
     .video-box {
-      margin-top: 20px;
+      margin-top: 22px;
       background: #0f172a;
       border-radius: 10px;
       overflow: hidden;
@@ -493,9 +579,7 @@
       flex-direction: column;
       gap: 6px;
     }
-    .form-group.full-row {
-      grid-column: 1 / -1;
-    }
+    .form-group.full-row { grid-column: 1 / -1; }
     .form-group label {
       font-size: 0.88rem;
       font-weight: 600;
@@ -575,13 +659,13 @@
           <div id="items-grid" class="items-grid"></div>
         </div>
 
-        <!-- 视图 B：单个产品的完整详情页（左图 + 右参数 -> Description -> Recommend -> Inquire） -->
+        <!-- 视图 B：单个产品的完整详情页 -->
         <div id="detail-view" style="display:none;">
           <div style="margin-bottom:14px;">
             <button type="button" id="back-to-list-btn" class="back-btn">← Back to Category List</button>
           </div>
 
-          <!-- 1. 产品图集 + 关键参数 -->
+          <!-- 1. 左图(悬停放大) + 右关键参数 -->
           <div class="pdp-hero">
             <div class="pdp-gallery-wrap">
               <div id="pdp-thumbs" class="pdp-thumbs-col"></div>
@@ -589,6 +673,7 @@
                 <button type="button" id="pdp-prev" class="pdp-nav-btn pdp-prev" aria-label="Previous">‹</button>
                 <img id="pdp-main-img" class="pdp-main-img" src="" alt="" />
                 <button type="button" id="pdp-next" class="pdp-nav-btn pdp-next" aria-label="Next">›</button>
+                <span class="pdp-zoom-hint">Hover to Zoom</span>
               </div>
             </div>
 
@@ -609,10 +694,13 @@
             </div>
           </div>
 
-          <!-- 2. Description 与 视频/合集 -->
+          <!-- 2. Description + 下方 6 张高清大图展示 -->
           <section class="pdp-section-card">
             <h2 class="pdp-section-heading">Description</h2>
             <p id="pdp-description" class="pdp-desc-body"></p>
+
+            <!-- Description 下方最多 6 张高清大图 -->
+            <div id="desc-gallery-stack" class="desc-gallery-stack"></div>
 
             <div id="pdp-video-box" class="video-box" style="display:none;">
               <div class="video-box-header">Product Video / Collection</div>
@@ -683,6 +771,11 @@
 
   </div>
 
+  <!-- 点击大图全屏预览灯箱 -->
+  <div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="Full Size Preview" />
+  </div>
+
   <script src="assets/js/jquery.min.js"></script>
   <script src="assets/js/jquery.dropotron.min.js"></script>
   <script src="assets/js/browser.min.js"></script>
@@ -718,10 +811,43 @@
         return list;
       };
 
+      // 1. 首屏主图悬停放大镜交互
+      const mainStage = document.getElementById('pdp-main-stage');
+      const mainImg = document.getElementById('pdp-main-img');
+
+      mainStage.addEventListener('mousemove', (e) => {
+        if (!mainImg.src) return;
+        const rect = mainStage.getBoundingClientRect();
+        const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+        const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+        mainImg.style.transformOrigin = `${xPct}% ${yPct}%`;
+        mainImg.style.transform = 'scale(2.2)';
+        mainStage.classList.add('zoomed');
+      });
+
+      mainStage.addEventListener('mouseleave', () => {
+        mainImg.style.transformOrigin = 'center center';
+        mainImg.style.transform = 'scale(1)';
+        mainStage.classList.remove('zoomed');
+      });
+
+      // 全屏灯箱预览
+      const lightbox = document.getElementById('lightbox-overlay');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const openLightbox = (src) => {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightbox.classList.add('open');
+      };
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('open');
+      });
+      mainImg.addEventListener('click', () => {
+        openLightbox(mainImg.src);
+      });
+
       const renderDetailGallery = () => {
         const thumbsCol = document.getElementById('pdp-thumbs');
-        const mainStage = document.getElementById('pdp-main-stage');
-        const mainImg = document.getElementById('pdp-main-img');
         const prevBtn = document.getElementById('pdp-prev');
         const nextBtn = document.getElementById('pdp-next');
         const countEl = document.getElementById('pdp-photo-count');
@@ -735,6 +861,7 @@
 
         mainStage.style.display = 'flex';
         mainImg.src = detailImages[detailImgIndex];
+        mainImg.style.transform = 'scale(1)';
         countEl.textContent = `Photo ${detailImgIndex + 1} of ${detailImages.length}`;
 
         const hasMulti = detailImages.length > 1;
@@ -761,13 +888,43 @@
         }
       };
 
-      document.getElementById('pdp-prev').addEventListener('click', () => {
+      // 2. Description 下方渲染最多 6 张高清大图
+      const renderDescriptionLargeGallery = (images) => {
+        const stack = document.getElementById('desc-gallery-stack');
+        const sixPhotos = images.slice(0, 6);
+        if (!sixPhotos.length) {
+          stack.style.display = 'none';
+          stack.innerHTML = '';
+          return;
+        }
+        stack.style.display = 'grid';
+        stack.innerHTML = sixPhotos
+          .map((src, idx) => `
+            <div class="desc-large-photo" data-src="${src.replace(/"/g, '"')}">
+              <img src="${src}" alt="Detail View ${idx + 1}" loading="lazy" />
+              <div class="desc-photo-caption">
+                <span>Detail View #${idx + 1}</span>
+                <span>Click to Enlarge</span>
+              </div>
+            </div>
+          `)
+          .join('');
+        stack.querySelectorAll('.desc-large-photo').forEach((card) => {
+          card.addEventListener('click', () => {
+            openLightbox(card.getAttribute('data-src'));
+          });
+        });
+      };
+
+      document.getElementById('pdp-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
         if (!detailImages.length) return;
         detailImgIndex = (detailImgIndex - 1 + detailImages.length) % detailImages.length;
         renderDetailGallery();
       });
 
-      document.getElementById('pdp-next').addEventListener('click', () => {
+      document.getElementById('pdp-next').addEventListener('click', (e) => {
+        e.stopPropagation();
         if (!detailImages.length) return;
         detailImgIndex = (detailImgIndex + 1) % detailImages.length;
         renderDetailGallery();
@@ -897,6 +1054,7 @@
         detailImages = collectImages(prod);
         detailImgIndex = 0;
         renderDetailGallery();
+        renderDescriptionLargeGallery(detailImages);
 
         document.getElementById('pdp-subcat').textContent = prod.subcategory || currentCat.name || 'Product';
         document.getElementById('pdp-title').textContent = prod.title || '';
@@ -1013,7 +1171,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // 询盘表单提交：调起邮件客户端并显示提示
       document.getElementById('inquiry-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('inq-name').value.trim();

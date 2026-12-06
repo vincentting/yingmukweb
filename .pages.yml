@@ -4,139 +4,139 @@ media:
 
 content:
   - name: siteConfig
-    label: 网站首页可视化编辑
+    label: "网站首页可视化编辑"
     type: file
     path: data.json
     format: json
     fields:
       - name: siteTitle
-        label: 浏览器标签标题
+        label: "浏览器标签标题"
         type: string
       - name: logoText
-        label: 文字 Logo（无图片 Logo 时显示）
+        label: "文字 Logo"
         type: string
       - name: logoImage
-        label: 图片 Logo（上传后自动生效）
+        label: "图片 Logo"
         type: image
       - name: brandTagline
-        label: Logo 旁副标
+        label: "Logo 旁副标"
         type: string
       - name: navItems
-        label: 顶部导航菜单
+        label: "顶部导航菜单"
         type: object
         list: true
         fields:
           - name: label
-            label: 导航文字
+            label: "导航文字"
             type: string
           - name: link
-            label: 跳转链接
+            label: "跳转链接"
             type: string
       - name: bannerTitle
-        label: 横幅主标题
+        label: "横幅主标题"
         type: string
       - name: bannerSubtitle
-        label: 横幅副标题
+        label: "横幅副标题"
         type: text
       - name: bannerImage
-        label: 横幅大图
+        label: "横幅大图"
         type: image
       - name: aboutTitle
-        label: About Us 标题
+        label: "About Us 标题"
         type: string
       - name: aboutContent
-        label: About Us 正文
+        label: "About Us 正文"
         type: text
       - name: newsTitle
-        label: News 标题
+        label: "News 标题"
         type: string
       - name: newsContent
-        label: News 正文
+        label: "News 正文"
         type: text
       - name: productsTitle
-        label: 产品区主标题
+        label: "产品区主标题"
         type: string
       - name: productsSubtitle
-        label: 产品区说明
+        label: "产品区说明"
         type: text
       - name: categories
-        label: 6 个产品主分类（及下级产品）
+        label: "6 个产品主分类"
         type: object
         list: true
         fields:
           - name: name
-            label: 主分类名称
+            label: "主分类名称"
             type: string
           - name: description
-            label: 主分类简介
+            label: "主分类简介"
             type: text
           - name: image
-            label: 主分类封面图
+            label: "主分类封面图"
             type: image
           - name: products
-            label: 该分类下的具体产品列表
+            label: "该分类下的具体产品"
             type: object
             list: true
             fields:
               - name: subcategory
-                label: 子分类名称（用于筛选）
+                label: "子分类名称"
                 type: string
               - name: title
-                label: 产品名称
+                label: "产品名称"
                 type: string
               - name: specs
-                label: 关键参数（如每行一项：MOQ: 500 pcs | Material: PVC）
+                label: "关键参数（每行一条，格式 名称: 值）"
                 type: text
               - name: summary
-                label: 列表卡片简述
+                label: "列表卡片简述"
                 type: text
               - name: detail
-                label: Description 详细描述
+                label: "Description 详细描述"
                 type: text
               - name: videoUrl
-                label: 产品视频 / 合集链接（支持MP4或YouTube链接，留空不显示）
+                label: "产品视频或合集链接"
                 type: string
               - name: image
-                label: 产品主图（第1张）
+                label: "产品主图"
                 type: image
               - name: image2
-                label: 详情图 2
+                label: "详情图 2"
                 type: image
               - name: image3
-                label: 详情图 3
+                label: "详情图 3"
                 type: image
               - name: image4
-                label: 详情图 4
+                label: "详情图 4"
                 type: image
               - name: image5
-                label: 详情图 5
+                label: "详情图 5"
                 type: image
               - name: image6
-                label: 详情图 6
+                label: "详情图 6"
                 type: image
               - name: image7
-                label: 详情图 7
+                label: "详情图 7"
                 type: image
               - name: image8
-                label: 详情图 8
+                label: "详情图 8"
                 type: image
       - name: contactTitle
-        label: 底部联系方式标题
+        label: "底部联系方式标题"
         type: string
       - name: contactSubtitle
-        label: 底部联系方式说明
+        label: "底部联系方式说明"
         type: text
       - name: contacts
-        label: 联系渠道列表
+        label: "联系渠道列表"
         type: object
         list: true
         fields:
           - name: label
-            label: 渠道名称
+            label: "渠道名称"
             type: string
           - name: value
-            label: 联系号码或邮箱
+            label: "联系号码或邮箱"
             type: string
       - name: copyright
-        label: 底部版权信息
+        label: "底部版权信息"
         type: string

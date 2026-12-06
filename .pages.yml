@@ -84,17 +84,41 @@ content:
               - name: title
                 label: 产品名称
                 type: string
+              - name: specs
+                label: 关键参数（如每行一项：MOQ: 500 pcs | Material: PVC）
+                type: text
               - name: summary
-                label: 卡片简述
+                label: 列表卡片简述
                 type: text
               - name: detail
-                label: 详情弹窗完整介绍
+                label: Description 详细描述
                 type: text
-              - name: specs
-                label: 规格参数（材质/MOQ/交期等）
-                type: text
+              - name: videoUrl
+                label: 产品视频 / 合集链接（支持MP4或YouTube链接，留空不显示）
+                type: string
               - name: image
-                label: 产品图片
+                label: 产品主图（第1张）
+                type: image
+              - name: image2
+                label: 详情图 2
+                type: image
+              - name: image3
+                label: 详情图 3
+                type: image
+              - name: image4
+                label: 详情图 4
+                type: image
+              - name: image5
+                label: 详情图 5
+                type: image
+              - name: image6
+                label: 详情图 6
+                type: image
+              - name: image7
+                label: 详情图 7
+                type: image
+              - name: image8
+                label: 详情图 8
                 type: image
       - name: contactTitle
         label: 底部联系方式标题

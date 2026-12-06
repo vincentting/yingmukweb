@@ -200,17 +200,17 @@
       color: #0090c5;
     }
 
-    /* 单品详情页视图：1. 左图(悬停放大) + 右关键参数 */
+    /* 单品详情页视图：1. 左图(悬停放大) + 右侧简介与快速询盘 */
     .pdp-hero {
       background: #ffffff;
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.12fr 1fr;
       gap: 32px;
       align-items: start;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     @media (max-width: 860px) {
       .pdp-hero {
@@ -281,9 +281,7 @@
       overflow: hidden;
       cursor: zoom-in;
     }
-    .pdp-main-stage.zoomed {
-      cursor: zoom-out;
-    }
+    .pdp-main-stage.zoomed { cursor: zoom-out; }
     .pdp-main-img {
       width: 100%;
       max-height: 440px;
@@ -338,45 +336,27 @@
       line-height: 1.6;
       margin-bottom: 18px;
     }
-    .specs-panel {
+    .hero-mini-highlights {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
     }
-    .specs-panel-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #111827;
-      margin: 0 0 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .mini-hl-item {
+      font-size: 0.88rem;
     }
-    .specs-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .specs-list li {
-      padding: 6px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 0.92rem;
-      color: #1f2937;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .specs-list li:last-child { border-bottom: none; }
-    .spec-key {
+    .mini-hl-label {
       color: #6b7280;
-      font-weight: 600;
-      flex-shrink: 0;
+      display: block;
+      font-size: 0.78rem;
     }
-    .spec-val {
+    .mini-hl-val {
       color: #111827;
-      font-weight: 600;
-      text-align: right;
+      font-weight: 700;
     }
     .pdp-actions-row {
       display: flex;
@@ -385,14 +365,76 @@
       align-items: center;
     }
 
-    /* 2. Description + 下方 6 张高清大图竖排展示 */
+    /* 2. B2B 阴阳交替属性表格（Key attributes & Packaging and delivery） */
     .pdp-section-card {
       background: #ffffff;
       border-radius: 12px;
       padding: 26px 28px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
+    .attr-group-block {
+      margin-bottom: 26px;
+    }
+    .attr-group-block:last-child {
+      margin-bottom: 0;
+    }
+    .attr-group-title {
+      margin: 0 0 14px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.01em;
+    }
+    .b2b-attr-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #e5e7eb;
+      table-layout: fixed;
+      font-size: 0.94rem;
+    }
+    .b2b-attr-table td {
+      padding: 14px 18px;
+      border: 1px solid #e5e7eb;
+      vertical-align: middle;
+      word-break: break-word;
+      line-height: 1.45;
+    }
+    /* 阴阳交替效果：属性名列浅灰底，属性值列纯白底 */
+    .b2b-attr-table td.attr-key-cell {
+      width: 21%;
+      background-color: #f7f8fa;
+      color: #4b5563;
+      font-weight: 500;
+    }
+    .b2b-attr-table td.attr-val-cell {
+      width: 29%;
+      background-color: #ffffff;
+      color: #111827;
+      font-weight: 700;
+    }
+    @media (max-width: 760px) {
+      .b2b-attr-table,
+      .b2b-attr-table tbody,
+      .b2b-attr-table tr {
+        display: block;
+        width: 100%;
+      }
+      .b2b-attr-table tr {
+        display: grid;
+        grid-template-columns: 38% 62%;
+      }
+      .b2b-attr-table td.attr-key-cell,
+      .b2b-attr-table td.attr-val-cell {
+        width: auto;
+        display: block;
+      }
+      .b2b-attr-table td.attr-empty-cell {
+        display: none;
+      }
+    }
+
+    /* 3. Description + 下方 6 张高清大图展示 */
     .pdp-section-heading {
       margin: 0 0 14px;
       padding-bottom: 10px;
@@ -407,8 +449,6 @@
       white-space: pre-line;
       margin: 0 0 20px;
     }
-
-    /* Description 下方高清大图展示列表（最多 6 张清晰大图） */
     .desc-gallery-stack {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -416,9 +456,7 @@
       margin-top: 18px;
     }
     @media (max-width: 720px) {
-      .desc-gallery-stack {
-        grid-template-columns: 1fr;
-      }
+      .desc-gallery-stack { grid-template-columns: 1fr; }
     }
     .desc-large-photo {
       background: #f8fafc;
@@ -426,7 +464,6 @@
       border-radius: 10px;
       overflow: hidden;
       cursor: zoom-in;
-      position: relative;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .desc-large-photo:hover {
@@ -452,7 +489,7 @@
       justify-content: space-between;
     }
 
-    /* 点击大图全屏灯箱 */
+    /* 全屏灯箱 */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -505,7 +542,7 @@
       border: 0;
     }
 
-    /* 3. Recommend 推荐产品区 */
+    /* 4. Recommend 推荐产品区 */
     .recommend-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -557,7 +594,7 @@
       color: #0090c5;
     }
 
-    /* 4. 最底部 Inquire 询盘表单区 */
+    /* 5. 最底部 Inquire 询盘表单区 */
     .inquire-card {
       background: #ffffff;
       border-radius: 12px;
@@ -665,7 +702,7 @@
             <button type="button" id="back-to-list-btn" class="back-btn">← Back to Category List</button>
           </div>
 
-          <!-- 1. 左图(悬停放大) + 右关键参数 -->
+          <!-- 1. 首屏：左图(悬停放大) + 右侧标题/摘要/快捷高亮/询盘按钮 -->
           <div class="pdp-hero">
             <div class="pdp-gallery-wrap">
               <div id="pdp-thumbs" class="pdp-thumbs-col"></div>
@@ -682,24 +719,24 @@
               <h1 id="pdp-title"></h1>
               <p id="pdp-summary" class="pdp-summary-text"></p>
 
-              <div class="specs-panel">
-                <h3 class="specs-panel-title">Key Specifications</h3>
-                <ul id="pdp-specs-list" class="specs-list"></ul>
-              </div>
+              <div id="hero-mini-highlights" class="hero-mini-highlights"></div>
 
               <div class="pdp-actions-row">
                 <a href="#inquire-section" class="button icon solid fa-envelope">Inquire Now</a>
+                <a href="#key-attributes-section" class="button alt">View Full Specs</a>
                 <span id="pdp-photo-count" style="font-size:0.86rem;color:#6b7280;"></span>
               </div>
             </div>
           </div>
 
-          <!-- 2. Description + 下方 6 张高清大图展示 -->
+          <!-- 2. B2B 阴阳交替双列属性表（Key attributes & Packaging and delivery） -->
+          <section id="key-attributes-section" class="pdp-section-card"></section>
+
+          <!-- 3. Description + 下方 6 张高清大图展示 + 视频 -->
           <section class="pdp-section-card">
             <h2 class="pdp-section-heading">Description</h2>
             <p id="pdp-description" class="pdp-desc-body"></p>
 
-            <!-- Description 下方最多 6 张高清大图 -->
             <div id="desc-gallery-stack" class="desc-gallery-stack"></div>
 
             <div id="pdp-video-box" class="video-box" style="display:none;">
@@ -708,13 +745,13 @@
             </div>
           </section>
 
-          <!-- 3. Recommend 推荐产品 -->
+          <!-- 4. Recommend 推荐产品 -->
           <section class="pdp-section-card">
             <h2 class="pdp-section-heading">Recommend</h2>
             <div id="recommend-grid" class="recommend-grid"></div>
           </section>
 
-          <!-- 4. 最底部 Inquire 询盘区 -->
+          <!-- 5. 最底部 Inquire 询盘区 -->
           <section id="inquire-section" class="inquire-card">
             <h2 class="pdp-section-heading" style="margin-bottom:8px;">Inquire</h2>
             <p style="margin:0;color:#4b5563;font-size:0.94rem;">
@@ -795,6 +832,13 @@
       let detailImages = [];
       let detailImgIndex = 0;
 
+      const escapeHtml = (str) =>
+        String(str || '')
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"');
+
       const collectImages = (prod) => {
         const keys = ['image', 'image2', 'image3', 'image4', 'image5', 'image6', 'image7', 'image8'];
         const list = [];
@@ -811,7 +855,7 @@
         return list;
       };
 
-      // 1. 首屏主图悬停放大镜交互
+      // 首屏主图悬停放大镜交互
       const mainStage = document.getElementById('pdp-main-stage');
       const mainImg = document.getElementById('pdp-main-img');
 
@@ -831,7 +875,6 @@
         mainStage.classList.remove('zoomed');
       });
 
-      // 全屏灯箱预览
       const lightbox = document.getElementById('lightbox-overlay');
       const lightboxImg = document.getElementById('lightbox-img');
       const openLightbox = (src) => {
@@ -839,12 +882,8 @@
         lightboxImg.src = src;
         lightbox.classList.add('open');
       };
-      lightbox.addEventListener('click', () => {
-        lightbox.classList.remove('open');
-      });
-      mainImg.addEventListener('click', () => {
-        openLightbox(mainImg.src);
-      });
+      lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+      mainImg.addEventListener('click', () => openLightbox(mainImg.src));
 
       const renderDetailGallery = () => {
         const thumbsCol = document.getElementById('pdp-thumbs');
@@ -888,7 +927,6 @@
         }
       };
 
-      // 2. Description 下方渲染最多 6 张高清大图
       const renderDescriptionLargeGallery = (images) => {
         const stack = document.getElementById('desc-gallery-stack');
         const sixPhotos = images.slice(0, 6);
@@ -900,7 +938,7 @@
         stack.style.display = 'grid';
         stack.innerHTML = sixPhotos
           .map((src, idx) => `
-            <div class="desc-large-photo" data-src="${src.replace(/"/g, '"')}">
+            <div class="desc-large-photo" data-src="${escapeHtml(src)}">
               <img src="${src}" alt="Detail View ${idx + 1}" loading="lazy" />
               <div class="desc-photo-caption">
                 <span>Detail View #${idx + 1}</span>
@@ -910,9 +948,7 @@
           `)
           .join('');
         stack.querySelectorAll('.desc-large-photo').forEach((card) => {
-          card.addEventListener('click', () => {
-            openLightbox(card.getAttribute('data-src'));
-          });
+          card.addEventListener('click', () => openLightbox(card.getAttribute('data-src')));
         });
       };
 
@@ -954,33 +990,122 @@
         box.style.display = 'block';
       };
 
-      const renderSpecsList = (specsText, prod) => {
-        const ul = document.getElementById('pdp-specs-list');
-        const rows = [];
-
-        if (prod.subcategory) {
-          rows.push(['Subcategory', prod.subcategory]);
-        }
+      // 解析文本生成 B2B 阴阳交替双列表格（支持 === 分组标题 ===）
+      const parseAttributeGroups = (specsText, prod, catName) => {
+        const groups = [];
+        let currentGroup = { title: 'Key attributes', items: [] };
 
         if (specsText && specsText.trim() !== '') {
-          specsText.split('\n').forEach((line) => {
-            const clean = line.trim();
-            if (!clean) return;
-            const sepIdx = clean.indexOf(':') !== -1 ? clean.indexOf(':') : clean.indexOf('：');
+          specsText.split('\n').forEach((rawLine) => {
+            const line = rawLine.trim();
+            if (!line) return;
+
+            const sectionMatch = line.match(/^={2,}\s*(.+?)\s*={2,}$/);
+            if (sectionMatch) {
+              if (currentGroup.items.length > 0) {
+                groups.push(currentGroup);
+              }
+              currentGroup = { title: sectionMatch[1], items: [] };
+              return;
+            }
+
+            const sepIdx = line.indexOf(':') !== -1 ? line.indexOf(':') : line.indexOf('：');
             if (sepIdx !== -1) {
-              rows.push([clean.slice(0, sepIdx).trim(), clean.slice(sepIdx + 1).trim()]);
+              currentGroup.items.push([
+                line.slice(0, sepIdx).trim(),
+                line.slice(sepIdx + 1).trim()
+              ]);
             } else {
-              rows.push(['Specification', clean]);
+              currentGroup.items.push(['Specification', line]);
             }
           });
         }
 
-        if (!rows.length) {
-          rows.push(['Customization', 'OEM / ODM Supported']);
+        if (currentGroup.items.length > 0) {
+          groups.push(currentGroup);
         }
 
-        ul.innerHTML = rows
-          .map(([k, v]) => `<li><span class="spec-key">${k}</span><span class="spec-val">${v}</span></li>`)
+        if (groups.length === 0) {
+          groups.push({
+            title: 'Key attributes',
+            items: [
+              ['Category', catName || 'Custom Goods'],
+              ['Style', prod.subcategory || 'Custom Design'],
+              ['Place of Origin', 'Fujian, China'],
+              ['OEM / ODM', 'Supported']
+            ]
+          });
+        }
+
+        // 如果只有一个分组且超过 4 条，自动把包含 Packing/Selling/Delivery/Port/Lead 的条目归入 Packaging and delivery
+        if (groups.length === 1 && groups[0].items.length > 2) {
+          const keyItems = [];
+          const packItems = [];
+          groups[0].items.forEach(([k, v]) => {
+            if (/pack|selling|delivery|lead|port|carton|unit|shipping|moq/i.test(k)) {
+              packItems.push([k, v]);
+            } else {
+              keyItems.push([k, v]);
+            }
+          });
+          if (keyItems.length > 0 && packItems.length > 0) {
+            return [
+              { title: 'Key attributes', items: keyItems },
+              { title: 'Packaging and delivery', items: packItems }
+            ];
+          }
+        }
+
+        return groups;
+      };
+
+      const renderB2BAttributeTables = (specsText, prod, catName) => {
+        const container = document.getElementById('key-attributes-section');
+        const miniBox = document.getElementById('hero-mini-highlights');
+        const groups = parseAttributeGroups(specsText, prod, catName);
+
+        // 首屏右侧放前 4 个核心亮点参数
+        const flatAll = groups.flatMap((g) => g.items);
+        const topFour = flatAll.slice(0, 4);
+        miniBox.innerHTML = topFour
+          .map(([k, v]) => `
+            <div class="mini-hl-item">
+              <span class="mini-hl-label">${escapeHtml(k)}</span>
+              <span class="mini-hl-val">${escapeHtml(v)}</span>
+            </div>
+          `)
+          .join('');
+
+        // 主体渲染标准的四列阴阳交替双组表格（浅灰名 + 纯白值）
+        container.innerHTML = groups
+          .map((grp) => {
+            const rowsHtml = [];
+            for (let i = 0; i < grp.items.length; i += 2) {
+              const left = grp.items[i];
+              const right = grp.items[i + 1];
+              rowsHtml.push(`
+                <tr>
+                  <td class="attr-key-cell">${escapeHtml(left[0])}</td>
+                  <td class="attr-val-cell">${escapeHtml(left[1])}</td>
+                  ${
+                    right
+                      ? `<td class="attr-key-cell">${escapeHtml(right[0])}</td>
+                         <td class="attr-val-cell">${escapeHtml(right[1])}</td>`
+                      : `<td class="attr-key-cell attr-empty-cell"></td>
+                         <td class="attr-val-cell attr-empty-cell"></td>`
+                  }
+                </tr>
+              `);
+            }
+            return `
+              <div class="attr-group-block">
+                <h2 class="attr-group-title">${escapeHtml(grp.title)}</h2>
+                <table class="b2b-attr-table">
+                  <tbody>${rowsHtml.join('')}</tbody>
+                </table>
+              </div>
+            `;
+          })
           .join('');
       };
 
@@ -1017,11 +1142,11 @@
           const card = document.createElement('article');
           card.className = 'rec-card';
           card.innerHTML = `
-            ${imgs[0] ? `<img src="${imgs[0]}" alt="${(entry.prod.title || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
+            ${imgs[0] ? `<img src="${imgs[0]}" alt="${escapeHtml(entry.prod.title)}" loading="lazy" />` : ''}
             <div class="rec-card-body">
               <div>
-                <span class="subtag">${entry.prod.subcategory || entry.catName}</span>
-                <h3 class="rec-card-title">${entry.prod.title || ''}</h3>
+                <span class="subtag">${escapeHtml(entry.prod.subcategory || entry.catName)}</span>
+                <h3 class="rec-card-title">${escapeHtml(entry.prod.title)}</h3>
               </div>
               <span class="rec-card-link">View Product →</span>
             </div>
@@ -1045,9 +1170,9 @@
         document.getElementById('breadcrumb-bar').innerHTML = `
           <a href="index.html">Home</a>
           <span>›</span>
-          <a href="catalog.html?cat=${catIndex}">${currentCat.name || 'Category'}</a>
+          <a href="catalog.html?cat=${catIndex}">${escapeHtml(currentCat.name || 'Category')}</a>
           <span>›</span>
-          <span>${prod.title || 'Product'}</span>
+          <span>${escapeHtml(prod.title || 'Product')}</span>
         `;
 
         document.title = `${prod.title || 'Product Detail'} | YUYU toys`;
@@ -1061,7 +1186,7 @@
         document.getElementById('pdp-summary').textContent = prod.summary || '';
         document.getElementById('pdp-description').textContent = prod.detail || prod.summary || '';
 
-        renderSpecsList(prod.specs || '', prod);
+        renderB2BAttributeTables(prod.specs || '', prod, currentCat.name || '');
         renderVideo(prod.videoUrl || '');
         renderRecommend(catIndex, prod.title || '');
 
@@ -1081,7 +1206,7 @@
         document.getElementById('breadcrumb-bar').innerHTML = `
           <a href="index.html">Home</a>
           <span>›</span>
-          <span>${currentCat.name || 'Category'}</span>
+          <span>${escapeHtml(currentCat.name || 'Category')}</span>
         `;
 
         document.title = `${currentCat.name || 'Catalog'} | YUYU toys`;
@@ -1092,7 +1217,7 @@
         switchBar.innerHTML = cats
           .map((c, idx) => `
             <a href="catalog.html?cat=${idx}" class="cat-switch-link ${idx === catIndex ? 'active' : ''}">
-              ${c.name || `Category ${idx + 1}`}
+              ${escapeHtml(c.name || `Category ${idx + 1}`)}
             </a>
           `)
           .join('');
@@ -1108,8 +1233,8 @@
         const subcatBar = document.getElementById('subcat-bar');
         subcatBar.innerHTML = subcats
           .map((sc) => `
-            <button type="button" class="subcat-btn ${sc === activeSubcat ? 'active' : ''}" data-sc="${sc.replace(/"/g, '"')}">
-              ${sc === 'All' ? 'All Styles' : sc}
+            <button type="button" class="subcat-btn ${sc === activeSubcat ? 'active' : ''}" data-sc="${escapeHtml(sc)}">
+              ${sc === 'All' ? 'All Styles' : escapeHtml(sc)}
             </button>
           `)
           .join('');
@@ -1142,12 +1267,12 @@
           card.className = 'item-card';
           card.innerHTML = `
             ${badge ? `<span class="media-count-pill">${badge}</span>` : ''}
-            ${imgs[0] ? `<img src="${imgs[0]}" alt="${(prod.title || '').replace(/"/g, '"')}" loading="lazy" />` : ''}
+            ${imgs[0] ? `<img src="${imgs[0]}" alt="${escapeHtml(prod.title)}" loading="lazy" />` : ''}
             <div class="item-card-body">
               <div>
-                <span class="subtag">${prod.subcategory || 'General'}</span>
-                <h3 class="item-card-title">${prod.title || ''}</h3>
-                <p class="item-card-desc">${prod.summary || ''}</p>
+                <span class="subtag">${escapeHtml(prod.subcategory || 'General')}</span>
+                <h3 class="item-card-title">${escapeHtml(prod.title)}</h3>
+                <p class="item-card-desc">${escapeHtml(prod.summary)}</p>
               </div>
               <span class="item-card-cta">View Details & Specs →</span>
             </div>

@@ -87,6 +87,29 @@ content:
               - name: specs
                 label: "关键参数（每行一条，格式 名称: 值）"
                 type: text
+                default: |
+                  === Key attributes ===
+                  Material: 
+                  Style: 
+                  Decoration: 
+                  Gender: 
+                  Place of Origin: 
+                  Model Number: 
+                  Size: 
+                  Unit Weight: 
+                  Custom Mold: 
+                  Sample Type: 
+                  === Packaging and delivery ===
+                  Selling Units: 
+                  Package / Specification: 
+                  Quantity Per Carton: 
+                  Carton Size: 
+                  Net Weight: 
+                  Gross Weight: 
+                  MOQ: 
+                  Lead Time: 
+                  Payment Terms: 
+                  Port: 
               - name: summary
                 label: "列表卡片简述"
                 type: text

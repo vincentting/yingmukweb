@@ -5,8 +5,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
   <link rel="stylesheet" href="assets/css/main.css" />
+  <!-- 引入现代外贸商务英文字体 Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --text-main: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+    }
+
     html { scroll-behavior: smooth; }
+
+    html, body {
+      font-family: var(--font-body) !important;
+      font-size: 16px !important;
+      color: var(--text-body) !important;
+      font-weight: 400 !important;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading) !important;
+      color: var(--text-main) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.015em;
+    }
+
+    p, li, td, input, textarea, button, span, a {
+      font-family: var(--font-body) !important;
+    }
+
+    #nav > ul > li > a {
+      font-family: var(--font-heading) !important;
+      font-size: 0.95rem !important;
+      font-weight: 600 !important;
+      color: #1f2937 !important;
+    }
+
     .brand-logo-link {
       display: inline-flex;
       align-items: center;
@@ -22,6 +61,7 @@
       display: inline-block;
       background: #ff2e88;
       color: #ffffff !important;
+      font-family: var(--font-heading) !important;
       font-style: italic;
       font-weight: 800;
       font-size: 1.5rem;
@@ -39,7 +79,7 @@
     /* 面包屑导航 */
     .breadcrumb-bar {
       font-size: 0.88rem;
-      color: #6b7280;
+      color: var(--text-muted);
       margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
@@ -49,6 +89,7 @@
     .breadcrumb-bar a {
       color: #4b5563;
       text-decoration: none;
+      font-weight: 500;
     }
     .breadcrumb-bar a:hover {
       color: #0090c5;
@@ -86,9 +127,10 @@
     }
     .cat-switch-link {
       text-decoration: none;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 8px;
       font-size: 0.88rem;
+      font-weight: 500;
       background: #ffffff;
       color: #374151 !important;
       border: 1px solid #d1d5db;
@@ -113,6 +155,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .subcat-btn.active {
@@ -159,7 +202,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(17, 24, 39, 0.75);
+      background: rgba(17, 24, 39, 0.78);
       color: #ffffff;
       font-size: 0.75rem;
       padding: 3px 9px;
@@ -185,17 +228,17 @@
     }
     .item-card-title {
       margin: 0 0 6px;
-      font-size: 1.08rem;
-      color: #111827;
+      font-size: 1.1rem;
+      color: var(--text-main);
     }
     .item-card-desc {
       margin: 0 0 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #4b5563;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .item-card-cta {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #0090c5;
     }
@@ -326,14 +369,14 @@
 
     .pdp-info-col h1 {
       margin: 6px 0 12px;
-      font-size: 1.75rem;
-      color: #111827;
+      font-size: 1.8rem;
+      color: var(--text-main);
       line-height: 1.25;
     }
     .pdp-summary-text {
-      color: #4b5563;
-      font-size: 0.96rem;
-      line-height: 1.6;
+      color: #374151;
+      font-size: 0.98rem;
+      line-height: 1.65;
       margin-bottom: 18px;
     }
     .hero-mini-highlights {
@@ -346,16 +389,15 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px 14px;
     }
-    .mini-hl-item {
-      font-size: 0.88rem;
-    }
+    .mini-hl-item { font-size: 0.9rem; }
     .mini-hl-label {
-      color: #6b7280;
+      color: var(--text-muted);
       display: block;
       font-size: 0.78rem;
+      font-weight: 500;
     }
     .mini-hl-val {
-      color: #111827;
+      color: var(--text-main);
       font-weight: 700;
     }
     .pdp-actions-row {
@@ -373,25 +415,20 @@
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
       margin-bottom: 26px;
     }
-    .attr-group-block {
-      margin-bottom: 26px;
-    }
-    .attr-group-block:last-child {
-      margin-bottom: 0;
-    }
+    .attr-group-block { margin-bottom: 26px; }
+    .attr-group-block:last-child { margin-bottom: 0; }
     .attr-group-title {
       margin: 0 0 14px;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: #111827;
-      letter-spacing: -0.01em;
+      font-size: 1.35rem;
+      font-weight: 800 !important;
+      color: var(--text-main);
     }
     .b2b-attr-table {
       width: 100%;
       border-collapse: collapse;
       border: 1px solid #e5e7eb;
       table-layout: fixed;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
     .b2b-attr-table td {
       padding: 14px 18px;
@@ -400,7 +437,6 @@
       word-break: break-word;
       line-height: 1.45;
     }
-    /* 阴阳交替效果：属性名列浅灰底，属性值列纯白底 */
     .b2b-attr-table td.attr-key-cell {
       width: 21%;
       background-color: #f7f8fa;
@@ -429,9 +465,7 @@
         width: auto;
         display: block;
       }
-      .b2b-attr-table td.attr-empty-cell {
-        display: none;
-      }
+      .b2b-attr-table td.attr-empty-cell { display: none; }
     }
 
     /* 3. Description + 下方 6 张高清大图展示 */
@@ -440,7 +474,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
       font-size: 1.35rem;
-      color: #111827;
+      color: var(--text-main);
     }
     .pdp-desc-body {
       color: #374151;
@@ -481,7 +515,7 @@
     }
     .desc-photo-caption {
       font-size: 0.8rem;
-      color: #6b7280;
+      color: var(--text-muted);
       padding: 6px 12px;
       background: #f8fafc;
       border-top: 1px solid #e5e7eb;
@@ -585,11 +619,11 @@
     }
     .rec-card-title {
       margin: 4px 0 6px;
-      font-size: 0.98rem;
-      color: #111827;
+      font-size: 1rem;
+      color: var(--text-main);
     }
     .rec-card-link {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #0090c5;
     }
@@ -618,7 +652,7 @@
     }
     .form-group.full-row { grid-column: 1 / -1; }
     .form-group label {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #374151;
     }
@@ -628,8 +662,8 @@
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.94rem;
-      color: #111827;
+      font-size: 0.95rem;
+      color: var(--text-main);
       background: #fff;
       box-sizing: border-box;
     }
@@ -686,7 +720,7 @@
           <div class="cat-topbar">
             <div>
               <h2 id="cat-title" style="margin:0 0 4px;">Category Catalog</h2>
-              <p id="cat-desc" style="margin:0;color:#555;"></p>
+              <p id="cat-desc" style="margin:0;color:#4b5563;"></p>
             </div>
             <a href="index.html#products" class="back-btn">← Back to All 6 Categories</a>
           </div>
@@ -754,606 +788,10 @@
           <!-- 5. 最底部 Inquire 询盘区 -->
           <section id="inquire-section" class="inquire-card">
             <h2 class="pdp-section-heading" style="margin-bottom:8px;">Inquire</h2>
-            <p style="margin:0;color:#4b5563;font-size:0.94rem;">
+            <p style="margin:0;color:#4b5563;font-size:0.95rem;">
               Interested in this item? Fill out your details below or send directly to <strong id="inquiry-email-display">info@yingmuk.com</strong>.
             </p>
 
             <form id="inquiry-form" class="inquire-form-grid">
               <div class="form-group">
-                <label for="inq-name">Your Name *</label>
-                <input type="text" id="inq-name" required placeholder="Enter your name" />
-              </div>
-              <div class="form-group">
-                <label for="inq-contact">Email / WhatsApp / WeChat *</label>
-                <input type="text" id="inq-contact" required placeholder="your@email.com or +1..." />
-              </div>
-              <div class="form-group">
-                <label for="inq-qty">Target Quantity (MOQ / Order Qty)</label>
-                <input type="text" id="inq-qty" placeholder="e.g. 1,000 pcs or mixed styles" />
-              </div>
-              <div class="form-group">
-                <label for="inq-product">Product Reference</label>
-                <input type="text" id="inq-product" readonly />
-              </div>
-              <div class="form-group full-row">
-                <label for="inq-message">Customization / Shipping / Message</label>
-                <textarea id="inq-message" rows="4" placeholder="Tell us your custom logo, color, packaging, or destination port requirements..."></textarea>
-              </div>
-              <div class="form-group full-row inquire-footer-bar">
-                <button type="submit" class="button icon solid fa-paper-plane">Send Enquiry via Email</button>
-                <button type="button" id="copy-email-btn" class="button alt">Copy Email Address</button>
-                <span id="inq-status-msg" style="font-size:0.88rem;color:#0090c5;font-weight:600;"></span>
-              </div>
-            </form>
-          </section>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 底部 -->
-    <div id="footer-wrapper">
-      <footer id="footer" class="container">
-        <div class="row">
-          <div class="col-12">
-            <div id="copyright">
-              <ul class="menu">
-                <li id="copyright-text">© YUYU toys. All rights reserved.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
-
-  </div>
-
-  <!-- 点击大图全屏预览灯箱 -->
-  <div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true">
-    <img id="lightbox-img" src="" alt="Full Size Preview" />
-  </div>
-
-  <script src="assets/js/jquery.min.js"></script>
-  <script src="assets/js/jquery.dropotron.min.js"></script>
-  <script src="assets/js/browser.min.js"></script>
-  <script src="assets/js/breakpoints.min.js"></script>
-  <script src="assets/js/util.js"></script>
-  <script src="assets/js/main.js"></script>
-
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      let catIndex = Number(params.get('cat') || 0);
-      let targetProdTitle = params.get('prod') || '';
-      let activeSubcat = 'All';
-      let allCategories = [];
-      let inquiryEmail = 'info@yingmuk.com';
-
-      let detailImages = [];
-      let detailImgIndex = 0;
-
-      const escapeHtml = (str) =>
-        String(str || '')
-          .replace(/&/g, '&')
-          .replace(/</g, '<')
-          .replace(/>/g, '>')
-          .replace(/"/g, '"');
-
-      const collectImages = (prod) => {
-        const keys = ['image', 'image2', 'image3', 'image4', 'image5', 'image6', 'image7', 'image8'];
-        const list = [];
-        keys.forEach((k) => {
-          if (typeof prod[k] === 'string' && prod[k].trim() !== '') {
-            list.push(prod[k].trim());
-          }
-        });
-        if (Array.isArray(prod.gallery)) {
-          prod.gallery.forEach((g) => {
-            if (typeof g === 'string' && g.trim() !== '') list.push(g.trim());
-          });
-        }
-        return list;
-      };
-
-      // 首屏主图悬停放大镜交互
-      const mainStage = document.getElementById('pdp-main-stage');
-      const mainImg = document.getElementById('pdp-main-img');
-
-      mainStage.addEventListener('mousemove', (e) => {
-        if (!mainImg.src) return;
-        const rect = mainStage.getBoundingClientRect();
-        const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-        const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-        mainImg.style.transformOrigin = `${xPct}% ${yPct}%`;
-        mainImg.style.transform = 'scale(2.2)';
-        mainStage.classList.add('zoomed');
-      });
-
-      mainStage.addEventListener('mouseleave', () => {
-        mainImg.style.transformOrigin = 'center center';
-        mainImg.style.transform = 'scale(1)';
-        mainStage.classList.remove('zoomed');
-      });
-
-      const lightbox = document.getElementById('lightbox-overlay');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const openLightbox = (src) => {
-        if (!src) return;
-        lightboxImg.src = src;
-        lightbox.classList.add('open');
-      };
-      lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-      mainImg.addEventListener('click', () => openLightbox(mainImg.src));
-
-      const renderDetailGallery = () => {
-        const thumbsCol = document.getElementById('pdp-thumbs');
-        const prevBtn = document.getElementById('pdp-prev');
-        const nextBtn = document.getElementById('pdp-next');
-        const countEl = document.getElementById('pdp-photo-count');
-
-        if (!detailImages.length) {
-          mainStage.style.display = 'none';
-          thumbsCol.style.display = 'none';
-          countEl.textContent = '';
-          return;
-        }
-
-        mainStage.style.display = 'flex';
-        mainImg.src = detailImages[detailImgIndex];
-        mainImg.style.transform = 'scale(1)';
-        countEl.textContent = `Photo ${detailImgIndex + 1} of ${detailImages.length}`;
-
-        const hasMulti = detailImages.length > 1;
-        prevBtn.style.display = hasMulti ? 'flex' : 'none';
-        nextBtn.style.display = hasMulti ? 'flex' : 'none';
-
-        if (hasMulti) {
-          thumbsCol.style.display = 'flex';
-          thumbsCol.innerHTML = detailImages
-            .map((src, idx) => `
-              <button type="button" class="pdp-thumb-btn ${idx === detailImgIndex ? 'active' : ''}" data-i="${idx}">
-                <img src="${src}" alt="Image ${idx + 1}" />
-              </button>
-            `)
-            .join('');
-          thumbsCol.querySelectorAll('.pdp-thumb-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              detailImgIndex = Number(btn.getAttribute('data-i')) || 0;
-              renderDetailGallery();
-            });
-          });
-        } else {
-          thumbsCol.style.display = 'none';
-        }
-      };
-
-      const renderDescriptionLargeGallery = (images) => {
-        const stack = document.getElementById('desc-gallery-stack');
-        const sixPhotos = images.slice(0, 6);
-        if (!sixPhotos.length) {
-          stack.style.display = 'none';
-          stack.innerHTML = '';
-          return;
-        }
-        stack.style.display = 'grid';
-        stack.innerHTML = sixPhotos
-          .map((src, idx) => `
-            <div class="desc-large-photo" data-src="${escapeHtml(src)}">
-              <img src="${src}" alt="Detail View ${idx + 1}" loading="lazy" />
-              <div class="desc-photo-caption">
-                <span>Detail View #${idx + 1}</span>
-                <span>Click to Enlarge</span>
-              </div>
-            </div>
-          `)
-          .join('');
-        stack.querySelectorAll('.desc-large-photo').forEach((card) => {
-          card.addEventListener('click', () => openLightbox(card.getAttribute('data-src')));
-        });
-      };
-
-      document.getElementById('pdp-prev').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!detailImages.length) return;
-        detailImgIndex = (detailImgIndex - 1 + detailImages.length) % detailImages.length;
-        renderDetailGallery();
-      });
-
-      document.getElementById('pdp-next').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!detailImages.length) return;
-        detailImgIndex = (detailImgIndex + 1) % detailImages.length;
-        renderDetailGallery();
-      });
-
-      const renderVideo = (videoUrl) => {
-        const box = document.getElementById('pdp-video-box');
-        const player = document.getElementById('pdp-video-player');
-        player.innerHTML = '';
-
-        if (!videoUrl || typeof videoUrl !== 'string' || videoUrl.trim() === '') {
-          box.style.display = 'none';
-          return;
-        }
-
-        const url = videoUrl.trim();
-        const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-        const vimeo = url.match(/vimeo\.com\/(\d+)/);
-
-        if (yt) {
-          player.innerHTML = `<div class="video-iframe-wrap"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe></div>`;
-        } else if (vimeo) {
-          player.innerHTML = `<div class="video-iframe-wrap"><iframe src="https://player.vimeo.com/video/${vimeo[1]}" allowfullscreen loading="lazy"></iframe></div>`;
-        } else {
-          player.innerHTML = `<video src="${url}" controls playsinline preload="metadata"></video>`;
-        }
-        box.style.display = 'block';
-      };
-
-      // 解析文本生成 B2B 阴阳交替双列表格（支持 === 分组标题 ===）
-      const parseAttributeGroups = (specsText, prod, catName) => {
-        const groups = [];
-        let currentGroup = { title: 'Key attributes', items: [] };
-
-        if (specsText && specsText.trim() !== '') {
-          specsText.split('\n').forEach((rawLine) => {
-            const line = rawLine.trim();
-            if (!line) return;
-
-            const sectionMatch = line.match(/^={2,}\s*(.+?)\s*={2,}$/);
-            if (sectionMatch) {
-              if (currentGroup.items.length > 0) {
-                groups.push(currentGroup);
-              }
-              currentGroup = { title: sectionMatch[1], items: [] };
-              return;
-            }
-
-            const sepIdx = line.indexOf(':') !== -1 ? line.indexOf(':') : line.indexOf('：');
-            if (sepIdx !== -1) {
-              currentGroup.items.push([
-                line.slice(0, sepIdx).trim(),
-                line.slice(sepIdx + 1).trim()
-              ]);
-            } else {
-              currentGroup.items.push(['Specification', line]);
-            }
-          });
-        }
-
-        if (currentGroup.items.length > 0) {
-          groups.push(currentGroup);
-        }
-
-        if (groups.length === 0) {
-          groups.push({
-            title: 'Key attributes',
-            items: [
-              ['Category', catName || 'Custom Goods'],
-              ['Style', prod.subcategory || 'Custom Design'],
-              ['Place of Origin', 'Fujian, China'],
-              ['OEM / ODM', 'Supported']
-            ]
-          });
-        }
-
-        // 如果只有一个分组且超过 4 条，自动把包含 Packing/Selling/Delivery/Port/Lead 的条目归入 Packaging and delivery
-        if (groups.length === 1 && groups[0].items.length > 2) {
-          const keyItems = [];
-          const packItems = [];
-          groups[0].items.forEach(([k, v]) => {
-            if (/pack|selling|delivery|lead|port|carton|unit|shipping|moq/i.test(k)) {
-              packItems.push([k, v]);
-            } else {
-              keyItems.push([k, v]);
-            }
-          });
-          if (keyItems.length > 0 && packItems.length > 0) {
-            return [
-              { title: 'Key attributes', items: keyItems },
-              { title: 'Packaging and delivery', items: packItems }
-            ];
-          }
-        }
-
-        return groups;
-      };
-
-      const renderB2BAttributeTables = (specsText, prod, catName) => {
-        const container = document.getElementById('key-attributes-section');
-        const miniBox = document.getElementById('hero-mini-highlights');
-        const groups = parseAttributeGroups(specsText, prod, catName);
-
-        // 首屏右侧放前 4 个核心亮点参数
-        const flatAll = groups.flatMap((g) => g.items);
-        const topFour = flatAll.slice(0, 4);
-        miniBox.innerHTML = topFour
-          .map(([k, v]) => `
-            <div class="mini-hl-item">
-              <span class="mini-hl-label">${escapeHtml(k)}</span>
-              <span class="mini-hl-val">${escapeHtml(v)}</span>
-            </div>
-          `)
-          .join('');
-
-        // 主体渲染标准的四列阴阳交替双组表格（浅灰名 + 纯白值）
-        container.innerHTML = groups
-          .map((grp) => {
-            const rowsHtml = [];
-            for (let i = 0; i < grp.items.length; i += 2) {
-              const left = grp.items[i];
-              const right = grp.items[i + 1];
-              rowsHtml.push(`
-                <tr>
-                  <td class="attr-key-cell">${escapeHtml(left[0])}</td>
-                  <td class="attr-val-cell">${escapeHtml(left[1])}</td>
-                  ${
-                    right
-                      ? `<td class="attr-key-cell">${escapeHtml(right[0])}</td>
-                         <td class="attr-val-cell">${escapeHtml(right[1])}</td>`
-                      : `<td class="attr-key-cell attr-empty-cell"></td>
-                         <td class="attr-val-cell attr-empty-cell"></td>`
-                  }
-                </tr>
-              `);
-            }
-            return `
-              <div class="attr-group-block">
-                <h2 class="attr-group-title">${escapeHtml(grp.title)}</h2>
-                <table class="b2b-attr-table">
-                  <tbody>${rowsHtml.join('')}</tbody>
-                </table>
-              </div>
-            `;
-          })
-          .join('');
-      };
-
-      const renderRecommend = (currentCatIdx, currentProdTitle) => {
-        const grid = document.getElementById('recommend-grid');
-        const candidates = [];
-
-        const curCat = allCategories[currentCatIdx];
-        if (curCat && Array.isArray(curCat.products)) {
-          curCat.products.forEach((p) => {
-            if ((p.title || '') !== currentProdTitle) {
-              candidates.push({ catIdx: currentCatIdx, catName: curCat.name || '', prod: p });
-            }
-          });
-        }
-
-        allCategories.forEach((c, idx) => {
-          if (idx !== currentCatIdx && Array.isArray(c.products)) {
-            c.products.forEach((p) => {
-              candidates.push({ catIdx: idx, catName: c.name || '', prod: p });
-            });
-          }
-        });
-
-        const picked = candidates.slice(0, 4);
-        if (!picked.length) {
-          grid.innerHTML = '<p style="color:#6b7280;margin:0;">More products coming soon.</p>';
-          return;
-        }
-
-        grid.innerHTML = '';
-        picked.forEach((entry) => {
-          const imgs = collectImages(entry.prod);
-          const card = document.createElement('article');
-          card.className = 'rec-card';
-          card.innerHTML = `
-            ${imgs[0] ? `<img src="${imgs[0]}" alt="${escapeHtml(entry.prod.title)}" loading="lazy" />` : ''}
-            <div class="rec-card-body">
-              <div>
-                <span class="subtag">${escapeHtml(entry.prod.subcategory || entry.catName)}</span>
-                <h3 class="rec-card-title">${escapeHtml(entry.prod.title)}</h3>
-              </div>
-              <span class="rec-card-link">View Product →</span>
-            </div>
-          `;
-          card.addEventListener('click', () => {
-            showProductDetail(entry.catIdx, entry.prod);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          grid.appendChild(card);
-        });
-      };
-
-      const showProductDetail = (cIdx, prod) => {
-        catIndex = cIdx;
-        const cats = allCategories.slice(0, 6);
-        const currentCat = cats[catIndex] || {};
-
-        document.getElementById('list-view').style.display = 'none';
-        document.getElementById('detail-view').style.display = 'block';
-
-        document.getElementById('breadcrumb-bar').innerHTML = `
-          <a href="index.html">Home</a>
-          <span>›</span>
-          <a href="catalog.html?cat=${catIndex}">${escapeHtml(currentCat.name || 'Category')}</a>
-          <span>›</span>
-          <span>${escapeHtml(prod.title || 'Product')}</span>
-        `;
-
-        document.title = `${prod.title || 'Product Detail'} | YUYU toys`;
-        detailImages = collectImages(prod);
-        detailImgIndex = 0;
-        renderDetailGallery();
-        renderDescriptionLargeGallery(detailImages);
-
-        document.getElementById('pdp-subcat').textContent = prod.subcategory || currentCat.name || 'Product';
-        document.getElementById('pdp-title').textContent = prod.title || '';
-        document.getElementById('pdp-summary').textContent = prod.summary || '';
-        document.getElementById('pdp-description').textContent = prod.detail || prod.summary || '';
-
-        renderB2BAttributeTables(prod.specs || '', prod, currentCat.name || '');
-        renderVideo(prod.videoUrl || '');
-        renderRecommend(catIndex, prod.title || '');
-
-        document.getElementById('inq-product').value = `${currentCat.name || ''} - ${prod.title || ''}`;
-      };
-
-      const showCategoryList = () => {
-        const cats = allCategories.slice(0, 6);
-        if (!cats.length) return;
-        if (catIndex < 0 || catIndex >= cats.length) catIndex = 0;
-        const currentCat = cats[catIndex];
-
-        document.getElementById('detail-view').style.display = 'none';
-        document.getElementById('list-view').style.display = 'block';
-        document.getElementById('pdp-video-player').innerHTML = '';
-
-        document.getElementById('breadcrumb-bar').innerHTML = `
-          <a href="index.html">Home</a>
-          <span>›</span>
-          <span>${escapeHtml(currentCat.name || 'Category')}</span>
-        `;
-
-        document.title = `${currentCat.name || 'Catalog'} | YUYU toys`;
-        document.getElementById('cat-title').textContent = currentCat.name || 'Category Catalog';
-        document.getElementById('cat-desc').textContent = currentCat.description || '';
-
-        const switchBar = document.getElementById('cat-switch-bar');
-        switchBar.innerHTML = cats
-          .map((c, idx) => `
-            <a href="catalog.html?cat=${idx}" class="cat-switch-link ${idx === catIndex ? 'active' : ''}">
-              ${escapeHtml(c.name || `Category ${idx + 1}`)}
-            </a>
-          `)
-          .join('');
-
-        const products = Array.isArray(currentCat.products) ? currentCat.products : [];
-        const subcats = ['All'];
-        products.forEach((p) => {
-          const sc = (p.subcategory || 'General').trim();
-          if (sc && !subcats.includes(sc)) subcats.push(sc);
-        });
-        if (!subcats.includes(activeSubcat)) activeSubcat = 'All';
-
-        const subcatBar = document.getElementById('subcat-bar');
-        subcatBar.innerHTML = subcats
-          .map((sc) => `
-            <button type="button" class="subcat-btn ${sc === activeSubcat ? 'active' : ''}" data-sc="${escapeHtml(sc)}">
-              ${sc === 'All' ? 'All Styles' : escapeHtml(sc)}
-            </button>
-          `)
-          .join('');
-
-        subcatBar.querySelectorAll('.subcat-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeSubcat = btn.getAttribute('data-sc') || 'All';
-            showCategoryList();
-          });
-        });
-
-        const filtered = activeSubcat === 'All'
-          ? products
-          : products.filter((p) => (p.subcategory || 'General').trim() === activeSubcat);
-
-        const grid = document.getElementById('items-grid');
-        grid.innerHTML = '';
-
-        if (!filtered.length) {
-          grid.innerHTML = '<p style="color:#6b7280;">No items in this subcategory yet.</p>';
-          return;
-        }
-
-        filtered.forEach((prod) => {
-          const imgs = collectImages(prod);
-          const hasVideo = prod.videoUrl && prod.videoUrl.trim() !== '';
-          const badge = imgs.length > 1 || hasVideo ? `${imgs.length} Photos${hasVideo ? ' + Video' : ''}` : '';
-
-          const card = document.createElement('article');
-          card.className = 'item-card';
-          card.innerHTML = `
-            ${badge ? `<span class="media-count-pill">${badge}</span>` : ''}
-            ${imgs[0] ? `<img src="${imgs[0]}" alt="${escapeHtml(prod.title)}" loading="lazy" />` : ''}
-            <div class="item-card-body">
-              <div>
-                <span class="subtag">${escapeHtml(prod.subcategory || 'General')}</span>
-                <h3 class="item-card-title">${escapeHtml(prod.title)}</h3>
-                <p class="item-card-desc">${escapeHtml(prod.summary)}</p>
-              </div>
-              <span class="item-card-cta">View Details & Specs →</span>
-            </div>
-          `;
-          card.addEventListener('click', () => {
-            showProductDetail(catIndex, prod);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          grid.appendChild(card);
-        });
-
-        if (targetProdTitle) {
-          const matched = products.find((p) => (p.title || '') === targetProdTitle);
-          targetProdTitle = '';
-          if (matched) showProductDetail(catIndex, matched);
-        }
-      };
-
-      document.getElementById('back-to-list-btn').addEventListener('click', () => {
-        showCategoryList();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('inquiry-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('inq-name').value.trim();
-        const contact = document.getElementById('inq-contact').value.trim();
-        const qty = document.getElementById('inq-qty').value.trim();
-        const prodRef = document.getElementById('inq-product').value.trim();
-        const msg = document.getElementById('inq-message').value.trim();
-
-        const subject = encodeURIComponent(`Product Enquiry: ${prodRef}`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nContact: ${contact}\nProduct: ${prodRef}\nTarget Quantity: ${qty}\n\nDetails:\n${msg}`
-        );
-        window.location.href = `mailto:${inquiryEmail}?subject=${subject}&body=${body}`;
-        document.getElementById('inq-status-msg').textContent = `Opening email client to ${inquiryEmail}...`;
-      });
-
-      document.getElementById('copy-email-btn').addEventListener('click', () => {
-        navigator.clipboard?.writeText(inquiryEmail).catch(() => {});
-        document.getElementById('inq-status-msg').textContent = `Copied: ${inquiryEmail}`;
-      });
-
-      fetch('/data.json?t=' + Date.now())
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data) return;
-
-          const logoImg = document.getElementById('brand-logo-img');
-          const logoBadge = document.getElementById('brand-logo-badge');
-          if (data.logoText) logoBadge.textContent = data.logoText;
-          if (data.logoImage && data.logoImage.trim() !== '') {
-            logoImg.src = data.logoImage;
-            logoImg.style.display = 'block';
-            logoImg.onerror = () => {
-              logoImg.style.display = 'none';
-              logoBadge.style.display = 'inline-block';
-            };
-            logoBadge.style.display = 'none';
-          }
-          if (data.brandTagline) {
-            document.getElementById('brand-tagline').textContent = data.brandTagline;
-          }
-          if (data.copyright) {
-            document.getElementById('copyright-text').textContent = data.copyright;
-          }
-          if (Array.isArray(data.contacts)) {
-            const emailEntry = data.contacts.find((c) => /email/i.test(c.label || '') || (c.value || '').includes('@'));
-            if (emailEntry && emailEntry.value) {
-              inquiryEmail = emailEntry.value.trim();
-              document.getElementById('inquiry-email-display').textContent = inquiryEmail;
-            }
-          }
-          if (Array.isArray(data.categories)) {
-            allCategories = data.categories;
-            showCategoryList();
-          }
-        })
-        .catch((err) => console.warn('加载数据失败:', err));
-    })();
-  </script>
-</body>
-</html>
+                <label for="inq-name">Your

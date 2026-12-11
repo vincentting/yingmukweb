@@ -4,27 +4,38 @@ media:
 
 content:
   - name: site_config
-    label: 网站首页与板块可视化编辑
+    label: 网站首页可视化编辑
     path: data/site.json
     type: file
     fields:
       - name: site_title
-        label: 网站主标题 / Logo文字
+        label: 网站主标题 / Logo
         type: string
+      - name: nav_items
+        label: 顶部导航菜单
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 菜单名称
+            type: string
+          - name: url
+            label: 跳转链接
+            type: string
       - name: hero_heading
         label: 首屏大标题
         type: string
       - name: hero_subtext
-        label: 首屏副标题描述
+        label: 首屏副标题
         type: text
       - name: hero_button_text
-        label: 首屏主按钮文字
+        label: 主按钮文字
         type: string
       - name: hero_button_link
-        label: 首屏主按钮链接
+        label: 主按钮链接
         type: string
       - name: features
-        label: 首页展示卡片（产品/系列）
+        label: 首页展示卡片
         type: object
         list: true
         fields:
@@ -35,7 +46,7 @@ content:
             label: 卡片副标题
             type: string
           - name: image
-            label: 卡片图片（从 images 选择）
+            label: 图片（选 images 里的图）
             type: image
           - name: description
             label: 卡片简介
@@ -43,6 +54,12 @@ content:
           - name: link
             label: 跳转链接
             type: string
+      - name: main_heading
+        label: 下方主内容标题
+        type: string
+      - name: main_text
+        label: 下方主内容正文
+        type: text
       - name: footer_about
-        label: 页脚公司简介
-        type: rich-text
+        label: 页脚简介
+        type: text

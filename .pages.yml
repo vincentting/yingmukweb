@@ -3,163 +3,93 @@ media:
   output: /images
 
 content:
-  - name: siteConfig
-    label: "网站首页可视化编辑"
-    type: file
+  - name: site_data
+    label: 网站数据与产品管理（6分类）
     path: data.json
-    format: json
+    type: object
     fields:
-      - name: siteTitle
-        label: "浏览器标签标题"
-        type: string
-      - name: logoText
-        label: "文字 Logo"
-        type: string
-      - name: logoImage
-        label: "图片 Logo"
-        type: image
-      - name: brandTagline
-        label: "Logo 旁副标"
-        type: string
-      - name: navItems
-        label: "顶部导航菜单"
-        type: object
-        list: true
-        fields:
-          - name: label
-            label: "导航文字"
-            type: string
-          - name: link
-            label: "跳转链接"
-            type: string
-      - name: bannerTitle
-        label: "横幅主标题"
-        type: string
-      - name: bannerSubtitle
-        label: "横幅副标题"
-        type: text
-      - name: bannerImage
-        label: "横幅大图"
-        type: image
-      - name: aboutTitle
-        label: "About Us 标题"
-        type: string
-      - name: aboutContent
-        label: "About Us 正文"
-        type: text
-      - name: newsTitle
-        label: "News 标题"
-        type: string
-      - name: newsContent
-        label: "News 正文"
-        type: text
-      - name: productsTitle
-        label: "产品区主标题"
-        type: string
-      - name: productsSubtitle
-        label: "产品区说明"
-        type: text
       - name: categories
-        label: "6 个产品主分类"
+        label: 6 个产品分类
         type: object
         list: true
         fields:
           - name: name
-            label: "主分类名称"
+            label: 分类名称
             type: string
           - name: description
-            label: "主分类简介"
+            label: 分类简介
             type: text
           - name: image
-            label: "主分类封面图"
+            label: 分类封面图（可选，默认取首图）
             type: image
           - name: products
-            label: "该分类下的具体产品"
+            label: 该分类下的产品列表
             type: object
             list: true
             fields:
-              - name: subcategory
-                label: "子分类名称"
-                type: string
+              - name: pinned
+                label: ★ 置顶推荐（勾选后优先出现在首页 Latest Product）
+                type: boolean
+                default: false
               - name: title
-                label: "产品名称"
+                label: 产品名称
                 type: string
-              - name: specs
-                label: "关键参数（每行一条，格式 名称: 值）"
-                type: text
-                default: |
-                  === Key attributes ===
-                  Material: 
-                  Style: 
-                  Decoration: 
-                  Gender: 
-                  Place of Origin: 
-                  Model Number: 
-                  Size: 
-                  Unit Weight: 
-                  Custom Mold: 
-                  Sample Type: 
-                  === Packaging and delivery ===
-                  Selling Units: 
-                  Package / Specification: 
-                  Quantity Per Carton: 
-                  Carton Size: 
-                  Net Weight: 
-                  Gross Weight: 
-                  MOQ: 
-                  Lead Time: 
-                  Payment Terms: 
-                  Port: 
+              - name: subcategory
+                label: 子分类
+                type: string
               - name: summary
-                label: "列表卡片简述"
+                label: 简介 (Summary)
                 type: text
-              - name: detail
-                label: "Description 详细描述"
+              - name: description
+                label: 详细描述 (Description)
                 type: text
-              - name: videoUrl
-                label: "产品视频或合集链接"
-                type: string
-              - name: image
-                label: "产品主图"
-                type: image
-              - name: image2
-                label: "详情图 2"
-                type: image
-              - name: image3
-                label: "详情图 3"
-                type: image
-              - name: image4
-                label: "详情图 4"
-                type: image
-              - name: image5
-                label: "详情图 5"
-                type: image
-              - name: image6
-                label: "详情图 6"
-                type: image
-              - name: image7
-                label: "详情图 7"
-                type: image
-              - name: image8
-                label: "详情图 8"
-                type: image
-      - name: contactTitle
-        label: "底部联系方式标题"
-        type: string
-      - name: contactSubtitle
-        label: "底部联系方式说明"
-        type: text
-      - name: contacts
-        label: "联系渠道列表"
-        type: object
-        list: true
-        fields:
-          - name: label
-            label: "渠道名称"
-            type: string
-          - name: value
-            label: "联系号码或邮箱"
-            type: string
-      - name: copyright
-        label: "底部版权信息"
-        type: string
+              - name: images_group
+                label: 产品图片区（不限张数：6张/8张/10张自选，支持批量上传与排序）
+                type: object
+                fields:
+                  - name: images
+                    label: 图片列表（第 1 张为主图，可连续添加多张）
+                    type: image
+                    list: true
+              - name: specs_group
+                label: 产品核心参数与规格（可折叠）
+                type: object
+                fields:
+                  - name: moq
+                    label: MOQ（起订量）
+                    type: string
+                  - name: unitWeight
+                    label: 克重 / 单件重量
+                    type: string
+                  - name: size
+                    label: 尺寸 / 规格
+                    type: string
+                  - name: material
+                    label: 材质 / 工艺
+                    type: string
+                  - name: keyAttributes
+                    label: 关键参数明细
+                    type: object
+                    list: true
+                    fields:
+                      - name: label
+                        label: 参数名称
+                        type: string
+                      - name: value
+                        label: 参数值
+                        type: string
+              - name: packaging_group
+                label: 包装与交期明细（可折叠）
+                type: object
+                fields:
+                  - name: packagingAndDelivery
+                    label: 包装与交期参数
+                    type: object
+                    list: true
+                    fields:
+                      - name: label
+                        label: 包装项名称
+                        type: string
+                      - name: value
+                        label: 包装项内容
+                        type: string

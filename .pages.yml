@@ -4,12 +4,12 @@ media:
 
 content:
   - name: site_data
-    label: 网站数据与产品管理（6分类）
+    label: 网站数据与产品管理
     path: data.json
     type: json
     fields:
       - name: categories
-        label: 6 个产品分类
+        label: 产品分类
         type: object
         list: true
         fields:
@@ -20,15 +20,15 @@ content:
             label: 分类简介
             type: text
           - name: image
-            label: 分类封面图（可选）
+            label: 分类封面图
             type: image
           - name: products
-            label: 该分类下的产品列表
+            label: 产品列表
             type: object
             list: true
             fields:
               - name: pinned
-                label: ★ 置顶推荐（优先出现在首页 Latest Product）
+                label: 置顶推荐
                 type: boolean
                 default: false
               - name: title
@@ -38,26 +38,26 @@ content:
                 label: 子分类
                 type: string
               - name: moq
-                label: MOQ（起订量）
+                label: MOQ
                 type: string
               - name: unitWeight
-                label: 克重 / 单件重量
+                label: 克重
                 type: string
               - name: size
-                label: 尺寸 / 规格
+                label: 尺寸
                 type: string
               - name: material
-                label: 材质 / 工艺
+                label: 材质
                 type: string
               - name: summary
-                label: 简介 (Summary)
+                label: 简介
                 type: text
               - name: description
-                label: 详细描述 (Description)
+                label: 详细描述
                 type: text
               - name: image
-                label: 主图（第 1 张，点选择/上传传到 images/）
+                label: 主图
                 type: image
               - name: images
-                label: 更多图片路径（每行一个，如 images/2.jpg）
+                label: 更多图片路径
                 type: code

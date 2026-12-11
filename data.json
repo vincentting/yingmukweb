@@ -119,15 +119,22 @@
     {
       "name": "DIY & Craft Sets",
       "description": "Mix-and-match craft kits and retail-ready sets for gifting and hobby channels.",
-      "image": "/images/40509635d6d22b035169233a548af736-1.png",
+      "image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg",
       "products": [
         {
-          "subcategory": "straw",
-          "title": "Custom DIY Charm & Accessory Kit",
-          "specs": "Contents: Customizable assortment\nMOQ: 500 kits\nPackaging: Gift box / pouch",
-          "summary": "Curated starter packs letting customers combine styles on their own.",
+          "subcategory": "stationary",
+          "title": "3D Printing Bubble Pen 6pcs Popcorn Pen Cotton Children Diy Expanding Effect",
+          "specs": "Material PVC\nStyle EVA tote\nDecoration cartoon\nGender Unisex\nPlace of Origin Fujian, China\nModel Number SD2081\nSIZE: Approx. 14~15 cm\nMOQ: 1,000 sets\nCustom Mold: Supported\nProducts weight:150~170g\nSpecification：OPP bag\nCarton:60*25*30cm\nQuantity per carton：48pcs/ctn\nNet weight:25.5kg\nGross weight:26.5kg",
+          "summary": "Develop your child’s creative talent and help them better enjoy a joyful childhood with these highly creative drawing products.",
           "detail": "Ready for gift boxes, party favors, and e-commerce combo listings with customizable item counts.",
-          "image": "/images/pic07.jpg"
+          "image": "/images/H12013e04fbf445b396408a79801b0cabb.png",
+          "image2": "/images/Hbc6b7ba25e1447ff99e24d850aea7ce0X.png",
+          "image3": "/images/Hde3ffeb0f15b4944af843adb7c7b2aa6R.png",
+          "image4": "/images/Hbf3461f6b9104f79b2147f6c76e9cdbcf.jpg",
+          "image5": "/images/H205c6b21ac7b43e88c2688a9bf7dd652I.png",
+          "image6": "/images/Hbaffa86526954a81899f4b0aa963bd44a.jpg",
+          "image7": "/images/H70cdc2e1fb97420591987bf67b1156011.jpg",
+          "image8": "/images/H0cbb9a42d5d94e089c5b70f3aa3e5738R-1.jpg"
         }
       ]
     },

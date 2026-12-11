@@ -1,924 +1,392 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="pageTitle">YUYU toys - Product Showcase</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.55;
-    }
-    a { color: #0284c7; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* 顶部导航 */
-    .topbar {
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 80;
-    }
-    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.3px; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 0.9rem; }
-    .nav-links a { color: #e2e8f0; }
-    .nav-links a:hover { color: #fff; text-decoration: none; }
-    .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button {
-      border: 0;
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .b-blue { background: #0284c7; color: #fff; }
-    .b-green { background: #16a34a; color: #fff; }
-    .b-amber { background: #d97706; color: #fff; }
-    .b-red { background: #dc2626; color: #fff; }
-    .b-gray { background: #e2e8f0; color: #0f172a; }
-
-    /* 横幅 */
-    .hero {
-      position: relative;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      padding: 56px 24px;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.32;
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative;
-      max-width: 1180px;
-      margin: 0 auto;
-      z-index: 1;
-    }
-    .hero h1 { margin: 0 0 10px; font-size: 2rem; }
-    .hero p { margin: 0 0 18px; max-width: 720px; color: #e2e8f0; }
-    .hero-cta { display: inline-block; background: #0284c7; color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 700; }
-    .hero-cta:hover { background: #0369a1; text-decoration: none; }
-
-    /* 主体容器与层级面包屑 */
-    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
-    .breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.88rem; color: #475569; margin-bottom: 16px; }
-    .sec-title { margin: 24px 0 6px; font-size: 1.45rem; }
-    .sec-sub { margin: 0 0 16px; color: #64748b; font-size: 0.92rem; }
-
-    /* 网格与卡片 */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .grid-3 { grid-template-columns: 1fr; } }
-
-    .p-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .p-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
-    .p-thumb { width: 100%; height: 185px; object-fit: cover; background: #e2e8f0; }
-    .p-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .badge-pin { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-bottom: 4px; }
-    .p-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .p-sum { margin: 0; font-size: 0.86rem; color: #475569; }
-    .p-link { font-size: 0.86rem; font-weight: 700; color: #0284c7; }
-
-    /* 产品详情与多图切换 */
-    .detail-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
-    @media (max-width: 820px) { .detail-box { grid-template-columns: 1fr; } }
-    .main-img-wrap { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #f8fafc; text-align: center; }
-    .main-img-wrap img { max-width: 100%; max-height: 360px; object-fit: contain; cursor: zoom-in; border-radius: 6px; }
-    .thumbs-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .thumbs-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; background: #e2e8f0; }
-    .thumbs-row img.active { border-color: #0284c7; }
-    .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
-    .spec-table th, .spec-table td { border: 1px solid #e2e8f0; padding: 7px 10px; text-align: left; }
-    .spec-table th { background: #f8fafc; width: 38%; color: #334155; }
-
-    /* 编辑面板 */
-    .editor-panel { display: none; margin: 20px auto; max-width: 1200px; padding: 0 16px; }
-    .editor-panel.open { display: block; }
-    .ed-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 900px) { .ed-grid { grid-template-columns: 1fr; } }
-    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 14px; }
-    .card-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
-    label { display: block; font-size: 0.83rem; font-weight: 600; color: #334155; margin: 10px 0 4px; }
-    label:first-child { margin-top: 0; }
-    input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; }
-    textarea { min-height: 64px; resize: vertical; }
-    .spec-ta { min-height: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
-    .pin-row { margin: 12px 0; padding: 10px 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; }
-    .pin-row label { margin: 0; color: #92400e; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .pin-row input { width: 17px; height: 17px; }
-    .list { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; margin-top: 8px; }
-    .item { padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; font-size: 0.85rem; background: #f8fafc; }
-    .item.active { border-color: #0284c7; background: #e0f2fe; font-weight: 700; }
-
-    .slots-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
-    @media (max-width: 960px) { .slots-8 { grid-template-columns: repeat(2, 1fr); } }
-    .slot-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; background: #f8fafc; display: flex; flex-direction: column; gap: 6px; }
-    .slot-thumb { width: 100%; height: 84px; object-fit: cover; border-radius: 6px; background: #e2e8f0; cursor: zoom-in; }
-    .slot-empty { width: 100%; height: 84px; border-radius: 6px; background: #e2e8f0; color: #64748b; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; }
-    .slot-ops { display: flex; justify-content: space-between; gap: 4px; }
-    .slot-ops button { padding: 3px 6px; font-size: 0.72rem; }
-
-    /* 底部联系方式 */
-    footer { background: #0f172a; color: #cbd5e1; padding: 32px 24px; margin-top: 48px; }
-    .ft-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; font-size: 0.88rem; }
-    footer h3 { margin: 0 0 8px; color: #fff; font-size: 1rem; }
-
-    /* 放大缩放弹窗 */
-    .zoom-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 999; padding: 18px; }
-    .zoom-bg.open { display: flex; }
-    .zoom-bar { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; color: #fff; font-size: 0.85rem; }
-    .zoom-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .zoom-stage img { max-width: 90vw; max-height: 82vh; object-fit: contain; transition: transform 0.15s ease; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand" id="uiBrand">YUYU TOYS</div>
-    <nav class="nav-links" id="uiNav">
-      <a href="#top" onclick="goHome();return false;">首页</a>
-      <a href="#showcase" onclick="goHome();return false;">产品分类</a>
-      <a href="#contact">联系方式</a>
-    </nav>
-    <div class="btns">
-      <button type="button" class="b-amber" id="toggleEditBtn">打开编辑面板</button>
-      <button type="button" class="b-gray" id="loadBtn">读取线上 data.json</button>
-      <button type="button" class="b-green" id="dlBtn">下载 data.json</button>
-    </div>
-  </header>
-
-  <!-- 编辑面板（点“打开编辑面板”展开） -->
-  <section id="editorPanel" class="editor-panel">
-    <div class="card">
-      <div class="card-hd">
-        <span>网站头部、横幅与底部联系方式设置</span>
-      </div>
-      <div class="grid-3">
-        <div>
-          <label for="cfgSiteTitle">网站标题 / 品牌名</label>
-          <input type="text" id="cfgSiteTitle" />
-        </div>
-        <div>
-          <label for="cfgHeroTitle">横幅大标题</label>
-          <input type="text" id="cfgHeroTitle" />
-        </div>
-        <div>
-          <label for="cfgHeroBtn">横幅按钮文字</label>
-          <input type="text" id="cfgHeroBtn" />
-        </div>
-      </div>
-      <label for="cfgHeroSub">横幅副标题 / 简介</label>
-      <input type="text" id="cfgHeroSub" />
-      <div class="grid-3">
-        <div>
-          <label for="cfgHeroImg">横幅背景图路径</label>
-          <input type="text" id="cfgHeroImg" placeholder="images/banner.jpg" />
-        </div>
-        <div>
-          <label for="cfgEmail">联系邮箱</label>
-          <input type="text" id="cfgEmail" placeholder="info@yingmuk.com" />
-        </div>
-        <div>
-          <label for="cfgPhone">电话 / WhatsApp / 微信</label>
-          <input type="text" id="cfgPhone" />
-        </div>
-      </div>
-      <label for="cfgAddress">公司地址 / 联系说明</label>
-      <input type="text" id="cfgAddress" />
-    </div>
-
-    <div class="ed-grid">
-      <div>
-        <div class="card">
-          <div class="card-hd">分类（6 个）</div>
-          <label for="catSel">选择分类</label>
-          <select id="catSel"></select>
-          <label for="catName">分类名称</label>
-          <input type="text" id="catName" />
-          <label for="catDesc">分类简介</label>
-          <textarea id="catDesc" style="min-height:52px;"></textarea>
-          <label for="catImg">分类封面图（留空自动用首款产品主图）</label>
-          <input type="text" id="catImg" placeholder="images/cat1.jpg" />
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <span>产品列表</span>
-            <button type="button" class="b-green" id="addBtn" style="padding:4px 9px;font-size:0.78rem;">+ 新增产品</button>
-          </div>
-          <div id="pList" class="list"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hd">
-          <span id="edHead">编辑产品</span>
-          <div class="btns">
-            <button type="button" class="b-red" id="delBtn">删除</button>
-            <button type="button" class="b-green" id="saveBtn">保存修改</button>
-          </div>
-        </div>
-
-        <div class="pin-row">
-          <label for="fPin">
-            <input type="checkbox" id="fPin" />
-            <span>★ 置顶推荐（勾选后优先出现在首页 Latest Product）</span>
-          </label>
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <label for="fTitle">产品名称</label>
-            <input type="text" id="fTitle" />
-          </div>
-          <div>
-            <label for="fSub">子分类</label>
-            <input type="text" id="fSub" />
-          </div>
-          <div>
-            <label for="fMoq">MOQ（起订量）</label>
-            <input type="text" id="fMoq" placeholder="例如：500 pcs" />
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <label for="fUnitWeight">克重 / 单件重量</label>
-            <input type="text" id="fUnitWeight" placeholder="例如：12g" />
-          </div>
-          <div>
-            <label for="fSize">尺寸 / 规格</label>
-            <input type="text" id="fSize" placeholder="例如：3.5cm" />
-          </div>
-          <div>
-            <label for="fMaterial">材质 / 工艺</label>
-            <input type="text" id="fMaterial" placeholder="例如：PVC" />
-          </div>
-        </div>
-
-        <label for="fSum">简介 (Summary)</label>
-        <textarea id="fSum" style="min-height:52px;"></textarea>
-
-        <label for="fDesc">详细描述 (Description)</label>
-        <textarea id="fDesc"></textarea>
-
-        <label>产品图片（最多 8 张，第 1 张为主图；可批量选图、排序、点图放大缩放）</label>
-        <div class="btns" style="margin-top:6px;">
-          <input type="file" id="multiImgInput" accept="image/*" multiple style="display:none;" />
-          <button type="button" class="b-blue" id="pickImgsBtn">选择图片（可多选）</button>
-          <button type="button" class="b-amber" id="sortImgsBtn">按名称排序</button>
-          <button type="button" class="b-gray" id="syncSpecBtn">同步 MOQ/重量/材质 到参数区</button>
-        </div>
-        <div id="slots8" class="slots-8"></div>
-
-        <label for="fSpecs">产品参数与包装（每行一条，格式：名称: 内容）</label>
-        <textarea id="fSpecs" class="spec-ta"></textarea>
-      </div>
-    </div>
-  </section>
-
-  <!-- 横幅区 -->
-  <section class="hero" id="top">
-    <img id="uiHeroImg" class="hero-bg" src="" alt="" style="display:none;" />
-    <div class="hero-inner">
-      <h1 id="uiHeroTitle">Custom Toys, Shoe Charms & Creative Gifts</h1>
-      <p id="uiHeroSub">Browse categories, inspect product details and specifications, or switch to edit mode to update catalog items.</p>
-      <a class="hero-cta" href="#showcase" id="uiHeroBtn">Browse Categories</a>
-    </div>
-  </section>
-
-  <!-- 网站展示主区域（分类 -> 产品 -> 详情） -->
-  <main class="container" id="showcase">
-    <div class="breadcrumb" id="uiBreadcrumb"></div>
-    <div id="viewArea"></div>
-  </main>
-
-  <!-- 底部联系方式 -->
-  <footer id="contact">
-    <div class="ft-inner">
-      <div>
-        <h3 id="uiFtBrand">YUYU TOYS</h3>
-        <p id="uiFtDesc">Export & custom manufacturing catalog.</p>
-      </div>
-      <div>
-        <h3>联系方式 (Contact)</h3>
-        <p id="uiFtEmail">Email: info@yingmuk.com</p>
-        <p id="uiFtPhone">Phone / IM: -</p>
-      </div>
-      <div>
-        <h3>地址 (Address)</h3>
-        <p id="uiFtAddress">Fujian, China</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 图片放大缩放弹窗 -->
-  <div id="zoomModal" class="zoom-bg">
-    <div class="zoom-bar">
-      <button type="button" class="b-gray" id="zoomOutBtn">缩小 (-)</button>
-      <button type="button" class="b-gray" id="zoomInBtn">放大 (+)</button>
-      <button type="button" class="b-amber" id="zoomResetBtn">100% 还原</button>
-      <span id="zoomPct">100%</span>
-      <button type="button" class="b-red" id="zoomCloseBtn">关闭</button>
-    </div>
-    <div class="zoom-stage" id="zoomStage">
-      <img id="zoomImg" src="" alt="放大预览" />
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const MAX_IMGS = 8;
-      const SPEC_TEMPLATE = [
-        "=== Key attributes ===",
-        "MOQ:",
-        "Material:",
-        "Style:",
-        "Decoration:",
-        "Gender:",
-        "Place of Origin:",
-        "Model Number:",
-        "Size:",
-        "Unit Weight (克重):",
-        "Custom Mold:",
-        "Sample Type:",
-        "=== Packaging and delivery ===",
-        "Selling Units:",
-        "Package / Specification:",
-        "Quantity Per Carton:",
-        "Carton Size:",
-        "Net Weight (净重):",
-        "Gross Weight (毛重):"
-      ].join("\n");
-
-      let db = {
-        site: {
-          title: "YUYU toys - Product Showcase",
-          brand: "YUYU TOYS",
-          heroTitle: "Custom Toys, Shoe Charms & Creative Gifts",
-          heroSub: "Browse categories, inspect product details and specifications, or switch to edit mode to update catalog items.",
-          heroBtn: "Browse Categories",
-          heroImage: "",
-          email: "info@yingmuk.com",
-          phone: "",
-          address: "Fujian, China"
-        },
-        categories: []
-      };
-
-      let ci = 0, pi = 0;
-      let viewMode = "home"; // "home" | "category" | "product"
-      let activeCatIdx = 0, activeProdIdx = 0, detailImgIdx = 0;
-      let currentSlots = Array(MAX_IMGS).fill("");
-      let localPreviewMap = {};
-
-      function esc(v) {
-        return String(v == null ? "" : v)
-          .replace(/&/g, "&")
-          .replace(/"/g, """)
-          .replace(/</g, "<")
-          .replace(/>/g, ">");
-      }
-
-      function natCompare(a, b) {
-        return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
-      }
-
-      function norm() {
-        if (!db.site || typeof db.site !== "object") db.site = {};
-        db.site.brand = db.site.brand || "YUYU TOYS";
-        db.site.title = db.site.title || (db.site.brand + " - Product Showcase");
-        db.site.heroTitle = db.site.heroTitle || "Custom Toys, Shoe Charms & Creative Gifts";
-        db.site.heroSub = db.site.heroSub || "Product catalog & specifications.";
-        db.site.heroBtn = db.site.heroBtn || "Browse Categories";
-        db.site.heroImage = db.site.heroImage || "";
-        db.site.email = db.site.email || "info@yingmuk.com";
-        db.site.phone = db.site.phone || "";
-        db.site.address = db.site.address || "Fujian, China";
-
-        if (!Array.isArray(db.categories)) db.categories = [];
-        while (db.categories.length < 6) {
-          db.categories.push({ name: "Category " + (db.categories.length + 1), description: "", image: "", products: [] });
-        }
-        db.categories.forEach(c => { if (!Array.isArray(c.products)) c.products = []; });
-      }
-
-      function getProdImgs(p) {
-        if (!p) return [];
-        if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
-        return p.image ? [p.image] : [];
-      }
-
-      function getCatThumb(cat, idx) {
-        if (cat && cat.image) return localPreviewMap[cat.image] || cat.image;
-        const firstP = cat && Array.isArray(cat.products) ? cat.products[0] : null;
-        const imgs = getProdImgs(firstP);
-        return imgs[0] ? (localPreviewMap[imgs[0]] || imgs[0]) : "";
-      }
-
-      function findAttrVal(rows, keys) {
-        if (!Array.isArray(rows)) return "";
-        for (const r of rows) {
-          const lbl = String((r && (r.label || r.key)) || "").toLowerCase();
-          if (keys.some(k => lbl.includes(k))) return String((r && (r.value || r.val)) || "");
-        }
-        return "";
-      }
-
-      function buildSpecText(prod) {
-        const keyRows = Array.isArray(prod && prod.keyAttributes) ? prod.keyAttributes : [];
-        const pkgRows = Array.isArray(prod && prod.packagingAndDelivery) ? prod.packagingAndDelivery : [];
-        if (!keyRows.length && !pkgRows.length) return SPEC_TEMPLATE;
-        const lines = ["=== Key attributes ==="];
-        keyRows.forEach(r => lines.push(`${r.label || r.key || ""}: ${r.value || r.val || ""}`.trim()));
-        lines.push("=== Packaging and delivery ===");
-        pkgRows.forEach(r => lines.push(`${r.label || r.key || ""}: ${r.value || r.val || ""}`.trim()));
-        return lines.join("\n");
-      }
-
-      function parseSpecText(text) {
-        const keyAttributes = [];
-        const packagingAndDelivery = [];
-        let mode = "key";
-        (text || "").split(/\r?\n/).forEach(raw => {
-          const line = raw.trim();
-          if (!line) return;
-          if (/packaging/i.test(line) && line.includes("===")) { mode = "pkg"; return; }
-          if (/key attributes/i.test(line) && line.includes("===")) { mode = "key"; return; }
-          const idx = line.indexOf(":");
-          if (idx === -1) return;
-          const label = line.slice(0, idx).trim();
-          const value = line.slice(idx + 1).trim();
-          if (label || value) {
-            if (mode === "pkg") packagingAndDelivery.push({ label, value });
-            else keyAttributes.push({ label, value });
-          }
-        });
-        return { keyAttributes, packagingAndDelivery };
-      }
-
-      function upsertLine(text, labelPrefix, val) {
-        if (!val) return text;
-        const lines = (text || SPEC_TEMPLATE).split(/\r?\n/);
-        let found = false;
-        const next = lines.map(l => {
-          if (l.toLowerCase().startsWith(labelPrefix.toLowerCase() + ":")) {
-            found = true;
-            return `${labelPrefix}: ${val}`;
-          }
-          return l;
-        });
-        if (!found) next.splice(1, 0, `${labelPrefix}: ${val}`);
-        return next.join("\n");
-      }
-
-      // 前台渲染
-      function renderSiteChrome() {
-        norm();
-        document.title = db.site.title;
-        document.getElementById("uiBrand").textContent = db.site.brand;
-        document.getElementById("uiHeroTitle").textContent = db.site.heroTitle;
-        document.getElementById("uiHeroSub").textContent = db.site.heroSub;
-        document.getElementById("uiHeroBtn").textContent = db.site.heroBtn;
-
-        const hImg = document.getElementById("uiHeroImg");
-        if (db.site.heroImage) {
-          hImg.src = localPreviewMap[db.site.heroImage] || db.site.heroImage;
-          hImg.style.display = "block";
-        } else {
-          hImg.style.display = "none";
-        }
-
-        document.getElementById("uiFtBrand").textContent = db.site.brand;
-        document.getElementById("uiFtDesc").textContent = db.site.heroSub;
-        document.getElementById("uiFtEmail").textContent = "Email: " + (db.site.email || "-");
-        document.getElementById("uiFtPhone").textContent = "Phone / IM: " + (db.site.phone || "-");
-        document.getElementById("uiFtAddress").textContent = db.site.address || "-";
-      }
-
-      window.goHome = () => { viewMode = "home"; renderFront(); };
-      window.openCat = (idx) => { activeCatIdx = idx; viewMode = "category"; renderFront(); };
-      window.openProd = (cIdx, pIdx) => { activeCatIdx = cIdx; activeProdIdx = pIdx; detailImgIdx = 0; viewMode = "product"; renderFront(); };
-
-      function renderFront() {
-        renderSiteChrome();
-        const bc = document.getElementById("uiBreadcrumb");
-        const area = document.getElementById("viewArea");
-
-        if (viewMode === "home") {
-          bc.innerHTML = `<span>首页</span>`;
-          const pinnedList = [];
-          db.categories.forEach((c, cIdx) => {
-            (c.products || []).forEach((p, pIdx) => {
-              if (p && p.pinned) pinnedList.push({ p, cIdx, pIdx, catName: c.name });
-            });
-          });
-
-          const pinnedHtml = pinnedList.length ? `
-            <h2 class="sec-title">Latest Product（置顶推荐）</h2>
-            <p class="sec-sub">点击卡片进入产品详情与参数。</p>
-            <div class="grid-3">
-              ${pinnedList.map(({ p, cIdx, pIdx, catName }) => {
-                const imgs = getProdImgs(p);
-                const imgSrc = imgs[0] ? (localPreviewMap[imgs[0]] || imgs[0]) : "";
-                return `
-                  <div class="p-card" onclick="openProd(${cIdx}, ${pIdx})">
-                    ${imgSrc ? `<img class="p-thumb" src="${esc(imgSrc)}" alt="${esc(p.title)}" onerror="this.style.display='none'" />` : ""}
-                    <div class="p-body">
-                      <div>
-                        <span class="badge-pin">★ 置顶 · ${esc(catName)}</span>
-                        <h3 class="p-title">${esc(p.title || "未命名产品")}</h3>
-                        <p class="p-sum">${esc(p.summary || "")}</p>
-                      </div>
-                      <span class="p-link">查看详情 →</span>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          ` : "";
-
-          const catsHtml = `
-            <h2 class="sec-title">Product Showcase（6 个分类）</h2>
-            <p class="sec-sub">点击分类进入该分类下的产品列表。</p>
-            <div class="grid-3">
-              ${db.categories.slice(0, 6).map((c, idx) => {
-                const thumb = getCatThumb(c, idx);
-                return `
-                  <div class="p-card" onclick="openCat(${idx})">
-                    ${thumb ? `<img class="p-thumb" src="${esc(thumb)}" alt="${esc(c.name)}" onerror="this.style.display='none'" />` : ""}
-                    <div class="p-body">
-                      <div>
-                        <h3 class="p-title">${esc(c.name || ("Category " + (idx + 1)))}</h3>
-                        <p class="p-sum">${esc(c.description || ("共 " + ((c.products || []).length) + " 款产品"))}</p>
-                      </div>
-                      <span class="p-link">进入分类 →</span>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          `;
-
-          area.innerHTML = pinnedHtml + catsHtml;
-          return;
-        }
-
-        if (viewMode === "category") {
-          const cat = db.categories[activeCatIdx] || db.categories[0];
-          bc.innerHTML = `<a href="#top" onclick="goHome();return false;">首页</a> / <span>${esc(cat.name)}</span>`;
-          const prods = cat.products || [];
-          area.innerHTML = `
-            <h2 class="sec-title">${esc(cat.name)}</h2>
-            <p class="sec-sub">${esc(cat.description || "")}</p>
-            <div class="grid-3">
-              ${prods.length ? prods.map((p, pIdx) => {
-                const imgs = getProdImgs(p);
-                const imgSrc = imgs[0] ? (localPreviewMap[imgs[0]] || imgs[0]) : "";
-                return `
-                  <div class="p-card" onclick="openProd(${activeCatIdx}, ${pIdx})">
-                    ${imgSrc ? `<img class="p-thumb" src="${esc(imgSrc)}" alt="${esc(p.title)}" onerror="this.style.display='none'" />` : ""}
-                    <div class="p-body">
-                      <div>
-                        ${p.pinned ? `<span class="badge-pin">★ 置顶推荐</span>` : ""}
-                        <h3 class="p-title">${esc(p.title || "未命名产品")}</h3>
-                        <p class="p-sum">${esc(p.summary || "")}</p>
-                      </div>
-                      <span class="p-link">查看参数与多图 →</span>
-                    </div>
-                  </div>
-                `;
-              }).join("") : `<p style="color:#64748b;">该分类下暂无产品，点击右上角「打开编辑面板」即可添加。</p>`}
-            </div>
-          `;
-          return;
-        }
-
-        const cat = db.categories[activeCatIdx] || db.categories[0];
-        const prod = (cat.products || [])[activeProdIdx] || (cat.products || [])[0];
-        if (!prod) { goHome(); return; }
-        const imgs = getProdImgs(prod);
-        const curImg = imgs[detailImgIdx] || imgs[0] || "";
-        const curPreview = curImg ? (localPreviewMap[curImg] || curImg) : "";
-
-        const quickRows = [
-          ["Subcategory", prod.subcategory],
-          ["MOQ", prod.moq || findAttrVal(prod.keyAttributes, ["moq"])],
-          ["Unit Weight (克重)", prod.unitWeight || findAttrVal(prod.keyAttributes, ["weight", "克重"])],
-          ["Size (尺寸)", prod.size || findAttrVal(prod.keyAttributes, ["size", "尺寸"])],
-          ["Material (材质)", prod.material || findAttrVal(prod.keyAttributes, ["material", "材质"])]
-        ].filter(([, v]) => v);
-
-        const attrRows = [
-          ...quickRows,
-          ...(Array.isArray(prod.keyAttributes) ? prod.keyAttributes.map(r => [r.label || r.key, r.value || r.val]) : []),
-          ...(Array.isArray(prod.packagingAndDelivery) ? prod.packagingAndDelivery.map(r => [r.label || r.key, r.value || r.val]) : [])
-        ].filter(([k, v]) => k && v);
-
-        bc.innerHTML = `
-          <a href="#top" onclick="goHome();return false;">首页</a> /
-          <a href="#cat" onclick="openCat(${activeCatIdx});return false;">${esc(cat.name)}</a> /
-          <span>${esc(prod.title)}</span>
-        `;
-
-        area.innerHTML = `
-          <div class="detail-box">
-            <div>
-              <div class="main-img-wrap">
-                ${curPreview ? `<img src="${esc(curPreview)}" alt="${esc(prod.title)}" onclick="openZoom('${esc(curPreview).replace(/'/g, "\\'")}')" />` : `<div style="padding:80px 0;color:#64748b;">暂无图片</div>`}
-              </div>
-              <div class="thumbs-row">
-                ${imgs.map((src, i) => {
-                  const pv = localPreviewMap[src] || src;
-                  return `<img src="${esc(pv)}" class="${i === detailImgIdx ? "active" : ""}" onclick="detailImgIdx=${i};renderFront();" alt="图${i + 1}" />`;
-                }).join("")}
-              </div>
-            </div>
-            <div>
-              ${prod.pinned ? `<span class="badge-pin">★ 置顶推荐</span>` : ""}
-              <h2 style="margin:4px 0 8px;">${esc(prod.title)}</h2>
-              <p style="color:#334155;">${esc(prod.summary || "")}</p>
-              <p style="color:#475569;font-size:0.9rem;">${esc(prod.description || "")}</p>
-              ${attrRows.length ? `
-                <table class="spec-table">
-                  <tbody>
-                    ${attrRows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
-                  </tbody>
-                </table>
-              ` : ""}
-            </div>
-          </div>
-        `;
-      }
-
-      // 编辑面板逻辑
-      function fillSiteInputs() {
-        norm();
-        document.getElementById("cfgSiteTitle").value = db.site.title;
-        document.getElementById("cfgHeroTitle").value = db.site.heroTitle;
-        document.getElementById("cfgHeroSub").value = db.site.heroSub;
-        document.getElementById("cfgHeroBtn").value = db.site.heroBtn;
-        document.getElementById("cfgHeroImg").value = db.site.heroImage;
-        document.getElementById("cfgEmail").value = db.site.email;
-        document.getElementById("cfgPhone").value = db.site.phone;
-        document.getElementById("cfgAddress").value = db.site.address;
-      }
-
-      function bindSiteInputs() {
-        const map = [
-          ["cfgSiteTitle", "title"],
-          ["cfgHeroTitle", "heroTitle"],
-          ["cfgHeroSub", "heroSub"],
-          ["cfgHeroBtn", "heroBtn"],
-          ["cfgHeroImg", "heroImage"],
-          ["cfgEmail", "email"],
-          ["cfgPhone", "phone"],
-          ["cfgAddress", "address"]
-        ];
-        map.forEach(([id, key]) => {
-          document.getElementById(id).addEventListener("input", (e) => {
-            norm();
-            db.site[key] = e.target.value;
-            renderFront();
-          });
-        });
-      }
-
-      function renderSlots8() {
-        const wrap = document.getElementById("slots8");
-        wrap.innerHTML = currentSlots.map((src, idx) => {
-          const pv = src ? (localPreviewMap[src] || src) : "";
-          return `
-            <div class="slot-card">
-              <div style="font-size:0.74rem;font-weight:700;color:#475569;">图 ${idx + 1}${idx === 0 ? "（主图）" : ""}</div>
-              ${src
-                ? `<img class="slot-thumb" src="${esc(pv)}" alt="图${idx + 1}" onclick="openZoom('${esc(pv).replace(/'/g, "\\'")}')" onerror="this.style.opacity='0.35'" />`
-                : `<div class="slot-empty">空位 ${idx + 1}</div>`
-              }
-              <input type="text" placeholder="images/${idx + 1}.jpg" value="${esc(src)}" oninput="setSlot(${idx}, this.value)" />
-              <div class="slot-ops">
-                <button type="button" class="b-gray" onclick="moveSlot(${idx}, -1)">↑</button>
-                <button type="button" class="b-gray" onclick="moveSlot(${idx}, 1)">↓</button>
-                <button type="button" class="b-red" onclick="setSlot(${idx}, '')">清空</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      window.setSlot = (idx, val) => { currentSlots[idx] = String(val || "").trim(); renderSlots8(); };
-      window.moveSlot = (idx, delta) => {
-        const t = idx + delta;
-        if (t < 0 || t >= MAX_IMGS) return;
-        const tmp = currentSlots[idx]; currentSlots[idx] = currentSlots[t]; currentSlots[t] = tmp;
-        renderSlots8();
-      };
-
-      function drawEditor() {
-        norm();
-        fillSiteInputs();
-        const sel = document.getElementById("catSel");
-        sel.innerHTML = db.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${esc(c.name || "未命名")}</option>`).join("");
-        sel.value = String(ci);
-
-        const cat = db.categories[ci];
-        document.getElementById("catName").value = cat.name || "";
-        document.getElementById("catDesc").value = cat.description || "";
-        document.getElementById("catImg").value = cat.image || "";
-
-        if (pi >= cat.products.length) pi = 0;
-        document.getElementById("pList").innerHTML = cat.products.map((p, i) =>
-          `<div class="item ${i === pi ? "active" : ""}" onclick="pickP(${i})"><span>${esc(p.title || ("产品 " + (i + 1)))}</span><span>${p.pinned ? "★置顶" : ""}</span></div>`
-        ).join("") || "<small style='color:#64748b'>暂无产品</small>";
-
-        const p = cat.products[pi];
-        document.getElementById("edHead").textContent = p ? "编辑：" + (p.title || "") : "编辑产品";
-        document.getElementById("fPin").checked = Boolean(p && p.pinned);
-        document.getElementById("fTitle").value = p ? (p.title || "") : "";
-        document.getElementById("fSub").value = p ? (p.subcategory || "") : "";
-        document.getElementById("fSum").value = p ? (p.summary || "") : "";
-        document.getElementById("fDesc").value = p ? (p.description || "") : "";
-
-        const keyRows = (p && Array.isArray(p.keyAttributes)) ? p.keyAttributes : [];
-        document.getElementById("fMoq").value = (p && p.moq) || findAttrVal(keyRows, ["moq"]);
-        document.getElementById("fUnitWeight").value = (p && p.unitWeight) || findAttrVal(keyRows, ["weight", "克重"]);
-        document.getElementById("fSize").value = (p && p.size) || findAttrVal(keyRows, ["size", "尺寸"]);
-        document.getElementById("fMaterial").value = (p && p.material) || findAttrVal(keyRows, ["material", "材质"]);
-
-        const rawImgs = getProdImgs(p);
-        currentSlots = Array(MAX_IMGS).fill("").map((_, idx) => rawImgs[idx] || "");
-        renderSlots8();
-        document.getElementById("fSpecs").value = buildSpecText(p);
-      }
-
-      window.pickP = (i) => { pi = i; drawEditor(); };
-      document.getElementById("catSel").onchange = (e) => { ci = +e.target.value || 0; pi = 0; drawEditor(); };
-      document.getElementById("catName").oninput = (e) => { norm(); db.categories[ci].name = e.target.value; renderFront(); };
-      document.getElementById("catDesc").oninput = (e) => { norm(); db.categories[ci].description = e.target.value; renderFront(); };
-      document.getElementById("catImg").oninput = (e) => { norm(); db.categories[ci].image = e.target.value.trim(); renderFront(); };
-
-      document.getElementById("syncSpecBtn").onclick = () => {
-        let txt = document.getElementById("fSpecs").value;
-        txt = upsertLine(txt, "MOQ", document.getElementById("fMoq").value.trim());
-        txt = upsertLine(txt, "Unit Weight (克重)", document.getElementById("fUnitWeight").value.trim());
-        txt = upsertLine(txt, "Size", document.getElementById("fSize").value.trim());
-        txt = upsertLine(txt, "Material", document.getElementById("fMaterial").value.trim());
-        document.getElementById("fSpecs").value = txt;
-      };
-
-      const fileInput = document.getElementById("multiImgInput");
-      document.getElementById("pickImgsBtn").onclick = () => fileInput.click();
-      fileInput.onchange = (e) => {
-        const files = Array.from(e.target.files || []).sort((a, b) => natCompare(a.name, b.name));
-        let fIdx = 0;
-        for (let i = 0; i < MAX_IMGS && fIdx < files.length; i++) {
-          const f = files[fIdx];
-          const pathStr = "images/" + f.name;
-          localPreviewMap[pathStr] = URL.createObjectURL(f);
-          if (!currentSlots[i]) currentSlots[i] = pathStr;
-          fIdx++;
-        }
-        fileInput.value = "";
-        renderSlots8();
-      };
-
-      document.getElementById("sortImgsBtn").onclick = () => {
-        const filled = currentSlots.filter(Boolean).sort(natCompare);
-        currentSlots = Array(MAX_IMGS).fill("").map((_, i) => filled[i] || "");
-        renderSlots8();
-      };
-
-      document.getElementById("addBtn").onclick = () => {
-        norm();
-        const cat = db.categories[ci];
-        cat.products.push({
-          title: "New Product " + (cat.products.length + 1),
-          subcategory: cat.name,
-          pinned: false,
-          summary: "",
-          description: "",
-          images: [],
-          keyAttributes: [],
-          packagingAndDelivery: []
-        });
-        pi = cat.products.length - 1;
-        drawEditor();
-        renderFront();
-      };
-
-      document.getElementById("delBtn").onclick = () => {
-        const cat = db.categories[ci];
-        if (cat && cat.products[pi]) { cat.products.splice(pi, 1); pi = 0; drawEditor(); renderFront(); }
-      };
-
-      document.getElementById("saveBtn").onclick = () => {
-        norm();
-        const cat = db.categories[ci];
-        const imgs = currentSlots.map(s => s.trim()).filter(Boolean).slice(0, MAX_IMGS);
-        const specs = parseSpecText(document.getElementById("fSpecs").value);
-        const item = {
-          title: document.getElementById("fTitle").value.trim(),
-          subcategory: document.getElementById("fSub").value.trim(),
-          pinned: document.getElementById("fPin").checked,
-          summary: document.getElementById("fSum").value.trim(),
-          description: document.getElementById("fDesc").value.trim(),
-          moq: document.getElementById("fMoq").value.trim(),
-          unitWeight: document.getElementById("fUnitWeight").value.trim(),
-          size: document.getElementById("fSize").value.trim(),
-          material: document.getElementById("fMaterial").value.trim(),
-          image: imgs[0] || "",
-          images: imgs,
-          keyAttributes: specs.keyAttributes,
-          packagingAndDelivery: specs.packagingAndDelivery
-        };
-        if (cat.products[pi]) cat.products[pi] = Object.assign({}, cat.products[pi], item);
-        else { cat.products.push(item); pi = cat.products.length - 1; }
-        drawEditor();
-        renderFront();
-        alert("已保存当前产品修改！");
-      };
-
-      document.getElementById("dlBtn").onclick = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-        a.download = "data.json";
-        a.click();
-      };
-
-      const editPanel = document.getElementById("editorPanel");
-      const toggleBtn = document.getElementById("toggleEditBtn");
-      toggleBtn.onclick = () => {
-        const open = editPanel.classList.toggle("open");
-        toggleBtn.textContent = open ? "收起编辑面板" : "打开编辑面板";
-        if (open) drawEditor();
-      };
-
-      // 图片放大缩放
-      const zoomModal = document.getElementById("zoomModal");
-      const zoomImg = document.getElementById("zoomImg");
-      const zoomStage = document.getElementById("zoomStage");
-      const zoomPct = document.getElementById("zoomPct");
-      let zoomScale = 1;
-      function applyZoom() {
-        zoomScale = Math.min(4, Math.max(0.4, Number(zoomScale.toFixed(2))));
-        zoomImg.style.transform = `scale(${zoomScale})`;
-        zoomPct.textContent = Math.round(zoomScale * 100) + "%";
-      }
-      window.openZoom = (src) => { if (!src) return; zoomScale = 1; applyZoom(); zoomImg.src = src; zoomModal.classList.add("open"); };
-      document.getElementById("zoomInBtn").onclick = () => { zoomScale += 0.25; applyZoom(); };
-      document.getElementById("zoomOutBtn").onclick = () => { zoomScale -= 0.25; applyZoom(); };
-      document.getElementById("zoomResetBtn").onclick = () => { zoomScale = 1; applyZoom(); };
-      document.getElementById("zoomCloseBtn").onclick = () => zoomModal.classList.remove("open");
-      zoomStage.addEventListener("wheel", (e) => { e.preventDefault(); zoomScale += e.deltaY < 0 ? 0.2 : -0.2; applyZoom(); }, { passive: false });
-
-      function loadRemote() {
-        fetch("/data.json?t=" + Date.now())
-          .then(r => r.ok ? r.json() : null)
-          .then(d => {
-            if (d && typeof d === "object") {
-              db = Object.assign({}, db, d);
-              norm();
-              renderFront();
-              if (editPanel.classList.contains("open")) drawEditor();
-            }
-          })
-          .catch(() => {});
-      }
-      document.getElementById("loadBtn").onclick = loadRemote;
-
-      bindSiteInputs();
-      renderFront();
-      loadRemote();
-    })();
-  </script>
-</body>
+<!DOCTYPE HTML>
+<!--
+	Dopetrope by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Dopetrope by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="homepage is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<section id="header">
+
+					<!-- Logo -->
+						<h1><a href="index.html">Dopetrope</a></h1>
+
+					<!-- Nav -->
+						<nav id="nav">
+							<ul>
+								<li class="current"><a href="index.html">Home</a></li>
+								<li>
+									<a href="#">Dropdown</a>
+									<ul>
+										<li><a href="#">Lorem ipsum dolor</a></li>
+										<li><a href="#">Magna phasellus</a></li>
+										<li><a href="#">Etiam dolore nisl</a></li>
+										<li>
+											<a href="#">Phasellus consequat</a>
+											<ul>
+												<li><a href="#">Magna phasellus</a></li>
+												<li><a href="#">Etiam dolore nisl</a></li>
+												<li><a href="#">Veroeros feugiat</a></li>
+												<li><a href="#">Nisl sed aliquam</a></li>
+												<li><a href="#">Dolore adipiscing</a></li>
+											</ul>
+										</li>
+										<li><a href="#">Veroeros feugiat</a></li>
+									</ul>
+								</li>
+								<li><a href="left-sidebar.html">Left Sidebar</a></li>
+								<li><a href="right-sidebar.html">Right Sidebar</a></li>
+								<li><a href="no-sidebar.html">No Sidebar</a></li>
+							</ul>
+						</nav>
+
+					<!-- Banner -->
+						<section id="banner">
+							<header>
+								<h2>Howdy. This is Dopetrope.</h2>
+								<p>A responsive template by HTML5 UP</p>
+							</header>
+						</section>
+
+					<!-- Intro -->
+						<section id="intro" class="container">
+							<div class="row">
+								<div class="col-4 col-12-medium">
+									<section class="first">
+										<i class="icon solid featured fa-cog"></i>
+										<header>
+											<h2>Ipsum consequat</h2>
+										</header>
+										<p>Nisl amet dolor sit ipsum veroeros sed blandit consequat veroeros et magna tempus.</p>
+									</section>
+								</div>
+								<div class="col-4 col-12-medium">
+									<section class="middle">
+										<i class="icon solid featured alt fa-bolt"></i>
+										<header>
+											<h2>Magna etiam dolor</h2>
+										</header>
+										<p>Nisl amet dolor sit ipsum veroeros sed blandit consequat veroeros et magna tempus.</p>
+									</section>
+								</div>
+								<div class="col-4 col-12-medium">
+									<section class="last">
+										<i class="icon solid featured alt2 fa-star"></i>
+										<header>
+											<h2>Tempus adipiscing</h2>
+										</header>
+										<p>Nisl amet dolor sit ipsum veroeros sed blandit consequat veroeros et magna tempus.</p>
+									</section>
+								</div>
+							</div>
+							<footer>
+								<ul class="actions">
+									<li><a href="#" class="button large">Get Started</a></li>
+									<li><a href="#" class="button alt large">Learn More</a></li>
+								</ul>
+							</footer>
+						</section>
+
+				</section>
+
+			<!-- Main -->
+				<section id="main">
+					<div class="container">
+						<div class="row">
+							<div class="col-12">
+
+								<!-- Portfolio -->
+									<section>
+										<header class="major">
+											<h2>My Portfolio</h2>
+										</header>
+										<div class="row">
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic02.jpg" alt="" /></a>
+													<header>
+														<h3>Ipsum feugiat et dolor</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic03.jpg" alt="" /></a>
+													<header>
+														<h3>Sed etiam lorem nulla</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic04.jpg" alt="" /></a>
+													<header>
+														<h3>Consequat et tempus</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic05.jpg" alt="" /></a>
+													<header>
+														<h3>Blandit sed adipiscing</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic06.jpg" alt="" /></a>
+													<header>
+														<h3>Etiam nisl consequat</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-4 col-6-medium col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic07.jpg" alt="" /></a>
+													<header>
+														<h3>Dolore nisl feugiat</h3>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed amet blandit consequat veroeros lorem blandit adipiscing et feugiat phasellus tempus dolore ipsum lorem dolore.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button alt">Find out more</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+										</div>
+									</section>
+
+							</div>
+							<div class="col-12">
+
+								<!-- Blog -->
+									<section>
+										<header class="major">
+											<h2>The Blog</h2>
+										</header>
+										<div class="row">
+											<div class="col-6 col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
+													<header>
+														<h3>Magna tempus consequat</h3>
+														<p>Posted 45 minutes ago</p>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed et blandit consequat sed veroeros lorem et blandit adipiscing feugiat phasellus tempus hendrerit, tortor vitae mattis tempor, sapien sem feugiat sapien, id suscipit magna felis nec elit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos lorem ipsum dolor sit amet.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button icon solid fa-file-alt">Continue Reading</a></li>
+															<li><a href="#" class="button alt icon solid fa-comment">33 comments</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+											<div class="col-6 col-12-small">
+												<section class="box">
+													<a href="#" class="image featured"><img src="images/pic09.jpg" alt="" /></a>
+													<header>
+														<h3>Aptent veroeros aliquam</h3>
+														<p>Posted 45 minutes ago</p>
+													</header>
+													<p>Lorem ipsum dolor sit amet sit veroeros sed et blandit consequat sed veroeros lorem et blandit adipiscing feugiat phasellus tempus hendrerit, tortor vitae mattis tempor, sapien sem feugiat sapien, id suscipit magna felis nec elit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos lorem ipsum dolor sit amet.</p>
+													<footer>
+														<ul class="actions">
+															<li><a href="#" class="button icon solid fa-file-alt">Continue Reading</a></li>
+															<li><a href="#" class="button alt icon solid fa-comment">33 comments</a></li>
+														</ul>
+													</footer>
+												</section>
+											</div>
+										</div>
+									</section>
+
+							</div>
+						</div>
+					</div>
+				</section>
+
+			<!-- Footer -->
+				<section id="footer">
+					<div class="container">
+						<div class="row">
+							<div class="col-8 col-12-medium">
+								<section>
+									<header>
+										<h2>Blandit nisl adipiscing</h2>
+									</header>
+									<ul class="dates">
+										<li>
+											<span class="date">Jan <strong>27</strong></span>
+											<h3><a href="#">Lorem dolor sit amet veroeros</a></h3>
+											<p>Ipsum dolor sit amet veroeros consequat blandit ipsum phasellus lorem consequat etiam.</p>
+										</li>
+										<li>
+											<span class="date">Jan <strong>23</strong></span>
+											<h3><a href="#">Ipsum sed blandit nisl consequat</a></h3>
+											<p>Blandit phasellus lorem ipsum dolor tempor sapien tortor hendrerit adipiscing feugiat lorem.</p>
+										</li>
+										<li>
+											<span class="date">Jan <strong>15</strong></span>
+											<h3><a href="#">Magna tempus lorem feugiat</a></h3>
+											<p>Dolore consequat sed phasellus lorem sed etiam nullam dolor etiam sed amet sit consequat.</p>
+										</li>
+										<li>
+											<span class="date">Jan <strong>12</strong></span>
+											<h3><a href="#">Dolore tempus ipsum feugiat nulla</a></h3>
+											<p>Feugiat lorem dolor sed nullam tempus lorem ipsum dolor sit amet nullam consequat.</p>
+										</li>
+										<li>
+											<span class="date">Jan <strong>10</strong></span>
+											<h3><a href="#">Blandit tempus aliquam?</a></h3>
+											<p>Feugiat sed tempus blandit tempus adipiscing nisl lorem ipsum dolor sit amet dolore.</p>
+										</li>
+									</ul>
+								</section>
+							</div>
+							<div class="col-4 col-12-medium">
+								<section>
+									<header>
+										<h2>What's this all about?</h2>
+									</header>
+									<a href="#" class="image featured"><img src="images/pic10.jpg" alt="" /></a>
+									<p>
+										This is <strong>Dopetrope</strong> a free, fully responsive HTML5 site template by
+										<a href="http://twitter.com/ajlkn">AJ</a> for <a href="http://html5up.net/">HTML5 UP</a> It's released for free under
+										the <a href="http://html5up.net/license/">Creative Commons Attribution</a> license so feel free to use it for any personal or commercial project &ndash; just don't forget to credit us!
+									</p>
+									<footer>
+										<ul class="actions">
+											<li><a href="#" class="button">Find out more</a></li>
+										</ul>
+									</footer>
+								</section>
+							</div>
+							<div class="col-4 col-6-medium col-12-small">
+								<section>
+									<header>
+										<h2>Tempus consequat</h2>
+									</header>
+									<ul class="divided">
+										<li><a href="#">Lorem ipsum dolor sit amet sit veroeros</a></li>
+										<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
+										<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
+										<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
+										<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
+										<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
+									</ul>
+								</section>
+							</div>
+							<div class="col-4 col-6-medium col-12-small">
+								<section>
+									<header>
+										<h2>Ipsum et phasellus</h2>
+									</header>
+									<ul class="divided">
+										<li><a href="#">Lorem ipsum dolor sit amet sit veroeros</a></li>
+										<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
+										<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
+										<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
+										<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
+										<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
+									</ul>
+								</section>
+							</div>
+							<div class="col-4 col-12-medium">
+								<section>
+									<header>
+										<h2>Vitae tempor lorem</h2>
+									</header>
+									<ul class="social">
+										<li><a class="icon brands fa-facebook-f" href="#"><span class="label">Facebook</span></a></li>
+										<li><a class="icon brands fa-twitter" href="#"><span class="label">Twitter</span></a></li>
+										<li><a class="icon brands fa-dribbble" href="#"><span class="label">Dribbble</span></a></li>
+										<li><a class="icon brands fa-tumblr" href="#"><span class="label">Tumblr</span></a></li>
+										<li><a class="icon brands fa-linkedin-in" href="#"><span class="label">LinkedIn</span></a></li>
+									</ul>
+									<ul class="contact">
+										<li>
+											<h3>Address</h3>
+											<p>
+												Untitled Incorporated<br />
+												1234 Somewhere Road Suite<br />
+												Nashville, TN 00000-0000
+											</p>
+										</li>
+										<li>
+											<h3>Mail</h3>
+											<p><a href="#">someone@untitled.tld</a></p>
+										</li>
+										<li>
+											<h3>Phone</h3>
+											<p>(800) 000-0000</p>
+										</li>
+									</ul>
+								</section>
+							</div>
+							<div class="col-12">
+
+								<!-- Copyright -->
+									<div id="copyright">
+										<ul class="links">
+											<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+										</ul>
+									</div>
+
+							</div>
+						</div>
+					</div>
+				</section>
+
+		</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
 </html>

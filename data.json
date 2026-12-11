@@ -1,7 +1,4 @@
 {
-  "siteTitle": "Yuyu Toys Collection",
-  "logoText": "Yuyu",
-  "brandTagline": "One-stop Toy Center",
   "categories": [
     {
       "name": "Category 1",
@@ -24,10 +21,11 @@
       "name": "Category 6",
       "products": [
         {
-          "subcategory": "PEN",
+          "pinned": false,
           "title": "3D POPCORN PENS",
-          "specs": "=== Key attributes ===\nMaterial: \nStyle: \nDecoration: \nGender: \nPlace of Origin: \nModel Number: \nSize: \nUnit Weight: \nCustom Mold: \nSample Type: \n=== Packaging and delivery ===\nSelling Units: \nPackage / Specification: \nQuantity Per Carton: \nCarton Size: \nNet Weight: \nGross Weight: \nMOQ: \nLead Time: \nPayment Terms: \nPort: \n",
-          "summary": "LATEST"
+          "subcategory": "PEN",
+          "summary": "LATEST",
+          "image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg"
         }
       ]
     }

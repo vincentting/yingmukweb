@@ -4,17 +4,7 @@
       "name": "Category 1",
       "description": "",
       "image": "",
-      "products": [
-        {
-          "title": "shoes charms",
-          "subcategory": "",
-          "pinned": false,
-          "summary": "",
-          "description": "",
-          "image": "",
-          "images": []
-        }
-      ]
+      "products": []
     },
     {
       "name": "Category 2",
@@ -44,7 +34,85 @@
       "name": "Category 6",
       "description": "",
       "image": "",
-      "products": []
+      "products": [
+        {
+          "title": "3D POPCORN PENS",
+          "subcategory": "PEN",
+          "pinned": false,
+          "summary": "LATEST",
+          "description": "",
+          "image": "",
+          "images": [],
+          "keyAttributes": [
+            {
+              "label": "Material",
+              "value": ""
+            },
+            {
+              "label": "Style",
+              "value": ""
+            },
+            {
+              "label": "Decoration",
+              "value": ""
+            },
+            {
+              "label": "Gender",
+              "value": ""
+            },
+            {
+              "label": "Place of Origin",
+              "value": ""
+            },
+            {
+              "label": "Model Number",
+              "value": ""
+            },
+            {
+              "label": "Size",
+              "value": ""
+            },
+            {
+              "label": "Unit Weight",
+              "value": ""
+            },
+            {
+              "label": "Custom Mold",
+              "value": ""
+            },
+            {
+              "label": "Sample Type",
+              "value": ""
+            }
+          ],
+          "packagingAndDelivery": [
+            {
+              "label": "Selling Units",
+              "value": ""
+            },
+            {
+              "label": "Package / Specification",
+              "value": ""
+            },
+            {
+              "label": "Quantity Per Carton",
+              "value": ""
+            },
+            {
+              "label": "Carton Size",
+              "value": ""
+            },
+            {
+              "label": "Net Weight",
+              "value": ""
+            },
+            {
+              "label": "Gross Weight",
+              "value": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

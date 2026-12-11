@@ -2,147 +2,372 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>产品与置顶管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUYU toys - 产品编辑与置顶中心</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f1f5f9; margin: 0; padding: 20px; color: #0f172a; }
-    .bar { background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; max-width: 1080px; margin: 0 auto; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
-    .box { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
-    input[type="text"], select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-    textarea { min-height: 70px; }
-    .pin { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px; border-radius: 6px; margin: 12px 0; }
-    .plist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-    .pitem { padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; font-size: 14px; }
-    .pitem.on { border-color: #0284c7; background: #e0f2fe; font-weight: 600; }
-    button { border: 0; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
-    .g { background: #16a34a; color: #fff; }
-    .b { background: #0284c7; color: #fff; }
-    .r { background: #dc2626; color: #fff; }
-    .n { background: #e2e8f0; color: #0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", sans-serif; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { border: 0; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .b-blue { background: #0284c7; color: #fff; }
+    .b-green { background: #16a34a; color: #fff; }
+    .b-amber { background: #d97706; color: #fff; }
+    .b-red { background: #dc2626; color: #fff; }
+    .b-gray { background: #e2e8f0; color: #0f172a; }
+
+    .wrap { max-width: 1160px; margin: 18px auto; padding: 0 16px 48px; display: grid; grid-template-columns: 290px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
+    .card-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: #334155; margin: 12px 0 5px; }
+    label:first-child { margin-top: 0; }
+    input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; color: #0f172a; }
+    textarea { min-height: 70px; resize: vertical; }
+    .spec-ta { min-height: 270px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.5; }
+
+    .pin-row { margin: 12px 0; padding: 10px 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; }
+    .pin-row label { margin: 0; color: #92400e; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .pin-row input { width: 17px; height: 17px; }
+
+    .list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; margin-top: 8px; }
+    .item { padding: 9px 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; background: #f8fafc; }
+    .item.active { border-color: #0284c7; background: #e0f2fe; font-weight: 600; }
+
+    .img-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .img-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-top: 10px; }
+    .img-tile { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; background: #f8fafc; display: flex; flex-direction: column; gap: 6px; }
+    .img-tile img { width: 100%; height: 92px; object-fit: cover; border-radius: 6px; background: #e2e8f0; cursor: zoom-in; }
+    .img-name { font-size: 0.72rem; color: #475569; word-break: break-all; }
+    .img-ops { display: flex; justify-content: space-between; gap: 4px; }
+    .img-ops button { padding: 3px 6px; font-size: 0.72rem; }
+
+    .zoom-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.86); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; cursor: zoom-out; }
+    .zoom-bg.open { display: flex; }
+    .zoom-bg img { max-width: 92vw; max-height: 90vh; object-fit: contain; border-radius: 8px; transition: transform 0.2s ease; }
   </style>
 </head>
 <body>
-  <div style="max-width:1080px;margin:0 auto;">
-    <div class="bar">
-      <strong style="margin-right:auto;">YUYU toys 产品与置顶管理</strong>
-      <button type="button" class="n" id="loadBtn">读取线上 data.json</button>
-      <button type="button" class="b" id="dlBtn">下载 data.json</button>
+  <header>
+    <h1>YUYU toys 产品与置顶管理</h1>
+    <div class="btns">
+      <button type="button" class="b-gray" id="loadBtn">读取线上 data.json</button>
+      <button type="button" class="b-green" id="dlBtn">下载 data.json</button>
     </div>
-  </div>
-  <div class="grid">
+  </header>
+
+  <div class="wrap">
     <div>
-      <div class="box">
-        <strong>分类（6 个）</strong>
+      <div class="card">
+        <div class="card-hd">分类（6 个）</div>
         <label for="catSel">选择分类</label>
         <select id="catSel"></select>
         <label for="catName">分类名称</label>
         <input type="text" id="catName" />
+        <label for="catDesc">分类简介</label>
+        <textarea id="catDesc" style="min-height:54px;"></textarea>
       </div>
-      <div class="box">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>产品列表</strong>
-          <button type="button" class="g" id="addBtn">+ 新增</button>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>产品列表</span>
+          <button type="button" class="b-green" id="addBtn" style="padding:4px 9px;font-size:0.78rem;">+ 新增</button>
         </div>
-        <div id="pList" class="plist"></div>
+        <div id="pList" class="list"></div>
       </div>
     </div>
-    <div class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong id="edHead">编辑产品</strong>
-        <div>
-          <button type="button" class="r" id="delBtn">删除</button>
-          <button type="button" class="g" id="saveBtn">保存修改</button>
+
+    <div class="card">
+      <div class="card-hd">
+        <span id="edHead">编辑产品</span>
+        <div class="btns">
+          <button type="button" class="b-red" id="delBtn">删除</button>
+          <button type="button" class="b-green" id="saveBtn">保存修改</button>
         </div>
       </div>
-      <div class="pin">
-        <label style="margin:0;cursor:pointer;color:#92400e;">
-          <input type="checkbox" id="fPin" /> ★ 置顶推荐（勾选后优先出现在首页 Latest Product）
+
+      <div class="pin-row">
+        <label for="fPin">
+          <input type="checkbox" id="fPin" />
+          <span>★ 置顶推荐（勾选后优先出现在首页 Latest Product）</span>
         </label>
       </div>
+
       <label for="fTitle">产品名称</label>
       <input type="text" id="fTitle" />
+
       <label for="fSub">子分类</label>
       <input type="text" id="fSub" />
+
       <label for="fSum">简介 (Summary)</label>
-      <textarea id="fSum"></textarea>
+      <textarea id="fSum" style="min-height:56px;"></textarea>
+
       <label for="fDesc">详细描述 (Description)</label>
       <textarea id="fDesc"></textarea>
-      <label for="fImgs">图片链接（每行一个，第一张为主图）</label>
-      <textarea id="fImgs" placeholder="images/1.jpg"></textarea>
+
+      <label>产品图片（支持一次性多选、自动排序、点击图片放大）</label>
+      <div class="img-toolbar">
+        <input type="file" id="multiImgInput" accept="image/*" multiple style="display:none;" />
+        <button type="button" class="b-blue" id="pickImgsBtn">一次性选择多张图片</button>
+        <button type="button" class="b-amber" id="sortImgsBtn">按名称自动排序</button>
+        <button type="button" class="b-gray" id="resetSpecBtn">填入标准参数模板</button>
+      </div>
+      <textarea id="fImgs" placeholder="images/1.jpg&#10;images/2.jpg" style="margin-top:8px;"></textarea>
+      <div id="imgCards" class="img-cards"></div>
+
+      <label for="fSpecs">关键参数与包装（每行一条，格式 名称: 值）</label>
+      <textarea id="fSpecs" class="spec-ta"></textarea>
     </div>
   </div>
+
+  <div id="zoomModal" class="zoom-bg" title="点击关闭（滚轮或点击图片可缩放）">
+    <img id="zoomImg" src="" alt="放大预览" />
+  </div>
+
   <script>
-    let db = { categories: [] }, ci = 0, pi = 0;
-    function norm() {
-      if (!Array.isArray(db.categories)) db.categories = [];
-      while (db.categories.length < 6) db.categories.push({ name: "Category " + (db.categories.length + 1), description: "", image: "", products: [] });
-      db.categories.forEach(c => { if (!Array.isArray(c.products)) c.products = []; });
-    }
-    function draw() {
-      norm();
-      const sel = document.getElementById("catSel");
-      sel.innerHTML = db.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${c.name || "未命名"}</option>`).join("");
-      sel.value = String(ci);
-      const cat = db.categories[ci];
-      document.getElementById("catName").value = cat.name || "";
-      if (pi >= cat.products.length) pi = 0;
-      document.getElementById("pList").innerHTML = cat.products.map((p, i) => `<div class="pitem ${i === pi ? "on" : ""}" onclick="pickP(${i})"><span>${p.title || "产品 " + (i + 1)}</span><span>${p.pinned ? "★置顶" : ""}</span></div>`).join("") || "<small style='color:#64748b'>暂无产品</small>";
-      const p = cat.products[pi];
-      document.getElementById("edHead").textContent = p ? "编辑：" + (p.title || "") : "编辑产品";
-      document.getElementById("fPin").checked = Boolean(p && p.pinned);
-      document.getElementById("fTitle").value = p ? (p.title || "") : "";
-      document.getElementById("fSub").value = p ? (p.subcategory || "") : "";
-      document.getElementById("fSum").value = p ? (p.summary || "") : "";
-      document.getElementById("fDesc").value = p ? (p.description || "") : "";
-      const imgs = p ? (Array.isArray(p.images) ? p.images : (p.image ? [p.image] : [])) : [];
-      document.getElementById("fImgs").value = imgs.join("\n");
-    }
-    window.pickP = i => { pi = i; draw(); };
-    document.getElementById("catSel").onchange = e => { ci = +e.target.value || 0; pi = 0; draw(); };
-    document.getElementById("catName").oninput = e => { norm(); db.categories[ci].name = e.target.value; };
-    document.getElementById("addBtn").onclick = () => {
-      norm();
-      const cat = db.categories[ci];
-      cat.products.push({ title: "New Product " + (cat.products.length + 1), subcategory: cat.name, pinned: false, summary: "", description: "", images: [] });
-      pi = cat.products.length - 1;
-      draw();
-    };
-    document.getElementById("delBtn").onclick = () => {
-      const cat = db.categories[ci];
-      if (cat && cat.products[pi]) { cat.products.splice(pi, 1); pi = 0; draw(); }
-    };
-    document.getElementById("saveBtn").onclick = () => {
-      norm();
-      const cat = db.categories[ci];
-      const imgs = document.getElementById("fImgs").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const item = {
-        title: document.getElementById("fTitle").value.trim(),
-        subcategory: document.getElementById("fSub").value.trim(),
-        pinned: document.getElementById("fPin").checked,
-        summary: document.getElementById("fSum").value.trim(),
-        description: document.getElementById("fDesc").value.trim(),
-        image: imgs[0] || "",
-        images: imgs
+    (function () {
+      const SPEC_TEMPLATE = [
+        "=== Key attributes ===",
+        "Material:",
+        "Style:",
+        "Decoration:",
+        "Gender:",
+        "Place of Origin:",
+        "Model Number:",
+        "Size:",
+        "Unit Weight:",
+        "Custom Mold:",
+        "Sample Type:",
+        "=== Packaging and delivery ===",
+        "Selling Units:",
+        "Package / Specification:",
+        "Quantity Per Carton:",
+        "Carton Size:",
+        "Net Weight:",
+        "Gross Weight:"
+      ].join("\n");
+
+      let db = { categories: [] }, ci = 0, pi = 0;
+
+      function norm() {
+        if (!Array.isArray(db.categories)) db.categories = [];
+        while (db.categories.length < 6) {
+          db.categories.push({ name: "Category " + (db.categories.length + 1), description: "", image: "", products: [] });
+        }
+        db.categories.forEach(c => { if (!Array.isArray(c.products)) c.products = []; });
+      }
+
+      function buildSpecText(prod) {
+        const keyRows = Array.isArray(prod && prod.keyAttributes) ? prod.keyAttributes : [];
+        const pkgRows = Array.isArray(prod && prod.packagingAndDelivery) ? prod.packagingAndDelivery : [];
+        if (!keyRows.length && !pkgRows.length) return SPEC_TEMPLATE;
+
+        const lines = ["=== Key attributes ==="];
+        keyRows.forEach(r => lines.push(`${r.label || r.key || ""}: ${r.value || r.val || ""}`.trim()));
+        lines.push("=== Packaging and delivery ===");
+        pkgRows.forEach(r => lines.push(`${r.label || r.key || ""}: ${r.value || r.val || ""}`.trim()));
+        return lines.join("\n");
+      }
+
+      function parseSpecText(text) {
+        const keyAttributes = [];
+        const packagingAndDelivery = [];
+        let mode = "key";
+        (text || "").split(/\r?\n/).forEach(raw => {
+          const line = raw.trim();
+          if (!line) return;
+          if (/packaging/i.test(line) && line.includes("===")) { mode = "pkg"; return; }
+          if (/key attributes/i.test(line) && line.includes("===")) { mode = "key"; return; }
+          const idx = line.indexOf(":");
+          if (idx === -1) return;
+          const label = line.slice(0, idx).trim();
+          const value = line.slice(idx + 1).trim();
+          if (label || value) {
+            if (mode === "pkg") packagingAndDelivery.push({ label, value });
+            else keyAttributes.push({ label, value });
+          }
+        });
+        return { keyAttributes, packagingAndDelivery };
+      }
+
+      function getImgList() {
+        return document.getElementById("fImgs").value
+          .split(/\r?\n/)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function setImgList(arr) {
+        document.getElementById("fImgs").value = arr.join("\n");
+        renderImgCards(arr);
+      }
+
+      function renderImgCards(list) {
+        const wrap = document.getElementById("imgCards");
+        wrap.innerHTML = (list || []).map((src, idx) => `
+          <div class="img-tile">
+            <img src="${src.replace(/"/g, "&quot;")}" alt="图${idx + 1}" onclick="openZoom('${src.replace(/'/g, "\\'")}')" onerror="this.style.opacity='0.35'" />
+            <div class="img-name">#${idx + 1} ${src}</div>
+            <div class="img-ops">
+              <button type="button" class="b-gray" onclick="moveImg(${idx}, -1)">↑</button>
+              <button type="button" class="b-gray" onclick="moveImg(${idx}, 1)">↓</button>
+              <button type="button" class="b-red" onclick="removeImg(${idx})">删</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      window.moveImg = (idx, delta) => {
+        const arr = getImgList();
+        const target = idx + delta;
+        if (target < 0 || target >= arr.length) return;
+        const tmp = arr[idx];
+        arr[idx] = arr[target];
+        arr[target] = tmp;
+        setImgList(arr);
       };
-      if (cat.products[pi]) cat.products[pi] = Object.assign({}, cat.products[pi], item);
-      else { cat.products.push(item); pi = cat.products.length - 1; }
+
+      window.removeImg = (idx) => {
+        const arr = getImgList();
+        arr.splice(idx, 1);
+        setImgList(arr);
+      };
+
+      // 放大查看与缩放
+      const zoomModal = document.getElementById("zoomModal");
+      const zoomImg = document.getElementById("zoomImg");
+      let zoomScale = 1;
+      window.openZoom = (src) => {
+        if (!src) return;
+        zoomScale = 1;
+        zoomImg.style.transform = "scale(1)";
+        zoomImg.src = src;
+        zoomModal.classList.add("open");
+      };
+      zoomImg.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoomScale = zoomScale > 1 ? 1 : 1.8;
+        zoomImg.style.transform = `scale(${zoomScale})`;
+      });
+      zoomModal.addEventListener("click", () => zoomModal.classList.remove("open"));
+
+      function draw() {
+        norm();
+        const sel = document.getElementById("catSel");
+        sel.innerHTML = db.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${c.name || "未命名"}</option>`).join("");
+        sel.value = String(ci);
+        const cat = db.categories[ci];
+        document.getElementById("catName").value = cat.name || "";
+        document.getElementById("catDesc").value = cat.description || "";
+
+        if (pi >= cat.products.length) pi = 0;
+        document.getElementById("pList").innerHTML = cat.products.map((p, i) =>
+          `<div class="item ${i === pi ? "active" : ""}" onclick="pickP(${i})"><span>${p.title || "产品 " + (i + 1)}</span><span>${p.pinned ? "★置顶" : ""}</span></div>`
+        ).join("") || "<small style='color:#64748b'>暂无产品</small>";
+
+        const p = cat.products[pi];
+        document.getElementById("edHead").textContent = p ? "编辑：" + (p.title || "") : "编辑产品";
+        document.getElementById("fPin").checked = Boolean(p && p.pinned);
+        document.getElementById("fTitle").value = p ? (p.title || "") : "";
+        document.getElementById("fSub").value = p ? (p.subcategory || "") : "";
+        document.getElementById("fSum").value = p ? (p.summary || "") : "";
+        document.getElementById("fDesc").value = p ? (p.description || "") : "";
+
+        const imgs = p ? (Array.isArray(p.images) ? p.images : (p.image ? [p.image] : [])) : [];
+        setImgList(imgs);
+        document.getElementById("fSpecs").value = buildSpecText(p);
+      }
+
+      window.pickP = i => { pi = i; draw(); };
+      document.getElementById("catSel").onchange = e => { ci = +e.target.value || 0; pi = 0; draw(); };
+      document.getElementById("catName").oninput = e => { norm(); db.categories[ci].name = e.target.value; };
+      document.getElementById("catDesc").oninput = e => { norm(); db.categories[ci].description = e.target.value; };
+      document.getElementById("fImgs").oninput = () => renderImgCards(getImgList());
+      document.getElementById("resetSpecBtn").onclick = () => { document.getElementById("fSpecs").value = SPEC_TEMPLATE; };
+
+      // 一次性多选图片并自动排序
+      const fileInput = document.getElementById("multiImgInput");
+      document.getElementById("pickImgsBtn").onclick = () => fileInput.click();
+      fileInput.onchange = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+        const existing = getImgList();
+        const added = files.map(f => "images/" + f.name);
+        const merged = [...new Set([...existing, ...added])].sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+        );
+        setImgList(merged);
+        fileInput.value = "";
+        alert(`已添加 ${files.length} 张图片路径（images/文件名）并按名称自动排序；请确保这些图片已上传到仓库 images/ 文件夹。`);
+      };
+
+      document.getElementById("sortImgsBtn").onclick = () => {
+        const sorted = [...getImgList()].sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+        );
+        setImgList(sorted);
+      };
+
+      document.getElementById("addBtn").onclick = () => {
+        norm();
+        const cat = db.categories[ci];
+        cat.products.push({
+          title: "New Product " + (cat.products.length + 1),
+          subcategory: cat.name,
+          pinned: false,
+          summary: "",
+          description: "",
+          images: [],
+          keyAttributes: [],
+          packagingAndDelivery: []
+        });
+        pi = cat.products.length - 1;
+        draw();
+      };
+
+      document.getElementById("delBtn").onclick = () => {
+        const cat = db.categories[ci];
+        if (cat && cat.products[pi]) { cat.products.splice(pi, 1); pi = 0; draw(); }
+      };
+
+      document.getElementById("saveBtn").onclick = () => {
+        norm();
+        const cat = db.categories[ci];
+        const imgs = getImgList();
+        const specs = parseSpecText(document.getElementById("fSpecs").value);
+        const item = {
+          title: document.getElementById("fTitle").value.trim(),
+          subcategory: document.getElementById("fSub").value.trim(),
+          pinned: document.getElementById("fPin").checked,
+          summary: document.getElementById("fSum").value.trim(),
+          description: document.getElementById("fDesc").value.trim(),
+          image: imgs[0] || "",
+          images: imgs,
+          keyAttributes: specs.keyAttributes,
+          packagingAndDelivery: specs.packagingAndDelivery
+        };
+        if (cat.products[pi]) cat.products[pi] = Object.assign({}, cat.products[pi], item);
+        else { cat.products.push(item); pi = cat.products.length - 1; }
+        draw();
+        alert("已保存当前产品修改，记得点右上角「下载 data.json」更新仓库。");
+      };
+
+      document.getElementById("dlBtn").onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
+        a.download = "data.json";
+        a.click();
+      };
+
+      function loadRemote() {
+        fetch("/data.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d) db = d; draw(); }).catch(() => draw());
+      }
+      document.getElementById("loadBtn").onclick = loadRemote;
       draw();
-      alert("已保存，记得点右上角「下载 data.json」上传覆盖仓库文件。");
-    };
-    document.getElementById("dlBtn").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-      a.download = "data.json";
-      a.click();
-    };
-    function loadRemote() {
-      fetch("/data.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d) db = d; draw(); }).catch(() => draw());
-    }
-    document.getElementById("loadBtn").onclick = loadRemote;
-    draw();
-    loadRemote();
+      loadRemote();
+    })();
   </script>
 </body>
 </html>

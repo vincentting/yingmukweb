@@ -1,190 +1,800 @@
-{
-  "siteTitle": "YUYU toys | Custom Products & Global Supply",
-  "logoText": "YUYU toys",
-  "logoImage": "/images/ScreenShot_2026-12-06_094247_160.png",
-  "brandTagline": "OEM / ODM & Custom Supply",
-  "navItems": [
-    {
-      "label": "About Us",
-      "link": "#about"
-    },
-    {
-      "label": "Product",
-      "link": "#products"
-    },
-    {
-      "label": "News",
-      "link": "#news"
-    },
-    {
-      "label": "Contact Enquiry",
-      "link": "#contact"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUYU toys - 产品编辑与置顶管理工具</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
     }
-  ],
-  "bannerTitle": "Custom Products & Reliable Supply",
-  "bannerSubtitle": "Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.",
-  "bannerImage": "/images/pinterest_com_20261206-153131_image.jpg",
-  "aboutTitle": "About Us",
-  "aboutContent": "We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.",
-  "newsTitle": "News",
-  "newsContent": "New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.",
-  "productsTitle": "Product Showcase",
-  "productsSubtitle": "Click any of the categories below, filter subcategories, and click a product card to view details.",
-  "categories": [
-    {
-      "name": "Custom Shoe Charms",
-      "description": "Mix, match & create your own style with personalized designs and factory direct supply.",
-      "image": "/images/Hbb16be1505914df5abab0c4d8e18b7a8I.jpg",
-      "products": [
-        {
-          "subcategory": "cartoon character series",
-          "title": "chatoon character charms",
-          "specs": "Material PVC\nStyle Clog Charm\nDecoration cartoon\nGender Unisex\nPlace of Origin Fujian, China\nModel Number SK1041\nSIZE: Approx. 2.5~3 cm\nMOQ: 1,000 sets\nCustom Mold: Supported\nProducts weight:2~3g\nCarton:60*25*30cm\nNet weight:10.5kg\nGross weight:11.5kg",
-          "summary": "Asorted Cute Figures for clogs and DIY footwear.",
-          "detail": "Crafted with soft PVC and precision color-filling molds. Supports custom brand logos, seasonal characters, and retail card backing.",
-          "image": "/images/微信图片_20260622151738_165_22.jpg",
-          "image2": "/images/H57377e6b080a4063b643311a6f1a9367j.jpg",
-          "image3": "/images/ScreenShot_2026-03-20_150953_311.png",
-          "image4": "/images/ScreenShot_2026-03-13_214504_478.png",
-          "image5": "/images/ScreenShot_2026-03-13_214432_536.png",
-          "image6": "/images/H2f2c6554e4a3478a96c2efc9cd1118c2j.jpg",
-          "image7": "/images/Ha30c4f0e31a24060b29f974683b9b517t.png",
-          "image8": "/images/H16bd7dea5f754b4d92917248ddaf8459A.jpg"
-        },
-        {
-          "subcategory": "shoes charms",
-          "title": "Factory Direct Shoe Decoration Premium Material Charms Bulk Shoe Parts Accessories Women Shoes Accessories Shoe Decoration",
-          "specs": "Material PVC\nStyle Clog Charm\nDecoration cartoon\nGender Unisex\nPlace of Origin Fujian, China\nModel Number SK1041\nSIZE: Approx. 2.5~3 cm\nMOQ: 1,000 sets\nCustom Mold: Supported\nProducts weight:2~3g\nSpecification：6pcs/card(bags)\nCarton:60*25*30cm\nQuantity per carton：500cards\nNet weight:10.5kg\nGross weight:11.5kg",
-          "summary": "Popular team themes, cute icons, and bundled sets for high-turnover retail.",
-          "detail": "Designed for quick add-on sales and gift bundles. Button backs are reinforced for firm attachment and easy swapping.",
-          "image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg",
-          "image2": "/images/detail_1688_com_1774594520665.jpg",
-          "image3": "/images/ScreenShot_2026-03-20_152029_217.png",
-          "image4": "/images/ScreenShot_2026-03-20_152041_408.png",
-          "image5": "/images/H3d840eeb484647059ce7ec048686b00cM.png",
-          "image6": "/images/H0cbb9a42d5d94e089c5b70f3aa3e5738R.jpg"
-        }
-      ]
-    },
-    {
-      "name": "EVA Bags/Silicon Bags",
-      "description": "Convenient gear for the outdoors, adorable DIY-able bags, and clever storage solutions.",
-      "image": "/images/Hb5625683a5f2468b8485ac1d146e6231e.jpg",
-      "products": [
-        {
-          "subcategory": "EVA tote bags",
-          "title": "DIY Square EVA Beach/Outdoor Tote Bag for Kids",
-          "specs": "Material PVC\nStyle EVA tote\nDecoration cartoon\nGender Unisex\nPlace of Origin Fujian, China\nModel Number SD2081\nSIZE: Approx. 14~15 cm\nMOQ: 1,000 sets\nCustom Mold: Supported\nProducts weight:150~170g\nSpecification：OPP bag\nCarton:60*25*30cm\nQuantity per carton：48pcs/ctn\nNet weight:25.5kg\nGross weight:26.5kg",
-          "summary": "Compact collectible figures ideal for sets, mystery packs, and giveaways.",
-          "detail": "Full 3D sculpting support from your 2D sketches or reference images, with crisp paint details and stable standing bases.",
-          "image": "/images/H0c48585e17f8413da63c66a7903f3ad7M.jpg",
-          "image2": "/images/H8076f1a16ac045f8ba56447e05d74804Z.jpg",
-          "image3": "/images/Hd168c982e4c349a5bebc526d1c63e732H.jpg",
-          "image4": "/images/Hb6880d6d9056490f97c18740bf624bdaZ.jpg",
-          "image5": "/images/Hb5625683a5f2468b8485ac1d146e6231e.jpg",
-          "image6": "/images/Hde1b4e05d95b435492c30fa534b5835dd.jpg"
-        }
-      ]
-    },
-    {
-      "name": "decoration ",
-      "description": "Decorative charms, pins, and display accessories for bags and backpacks.",
-      "image": "/images/H092ff9e88a534cf699a74ec7a8cf8be3H (1).jpg",
-      "products": [
-        {
-          "subcategory": "Display & Pins",
-          "title": "Custom Enamel & PVC Bag Charms",
-          "specs": "Hardware: Metal clasp / split ring\nMOQ: 500 pcs\nLead Time: 10-15 days",
-          "summary": "Eye-catching bag charms and keychain accessories for youth and fan markets.",
-          "detail": "Available with lobster clasps, key rings, or pin backs to match different bag styles and display boards.",
-          "image": "/images/pic05.jpg"
-        }
-      ]
-    },
-    {
-      "name": "key chains & belts",
-      "description": "Durable everyday utility items for bulk orders and cross-border e-commerce.",
-      "image": "/images/O1CN01Ry38re1g19IPSe7eg_!!1015524081-0-cib.jpg",
-      "products": [
-        {
-          "subcategory": "Outdoor Gear",
-          "title": "Custom Outdoor Utility Accessories",
-          "specs": "Material: High-grade PP / ABS / TPE\nMOQ: 1,000 pcs\nOEM Logo: Silk screen / laser",
-          "summary": "Practical lightweight gear built for camping, travel, and daily errands.",
-          "detail": "Focused on structural durability, carton-friendly dimensions, and cost-effective bulk shipping.",
-          "image": "/images/P16976071731803271_473298767642693.jpg"
-        }
-      ]
-    },
-    {
-      "name": "DIY & Craft Sets",
-      "description": "Mix-and-match craft kits and retail-ready sets for gifting and hobby channels.",
-      "image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg",
-      "products": [
-        {
-          "subcategory": "stationary",
-          "title": "3D Printing Bubble Pen 6pcs Popcorn Pen Cotton Children Diy Expanding Effect",
-          "specs": "Material POLYETHENE\nStyle EVA tote\nDecoration cartoon\nGender Unisex\nPlace of Origin Fujian, China\nModel Number SD2081\nSIZE: Approx. 14~15 cm\nMOQ: 1,000 sets\nCustom Mold: Supported\nProducts weight:150~170g\nSpecification：OPP bag\nCarton:60*25*30cm\nQuantity per carton：48pcs/ctn\nNet weight:25.5kg\nGross weight:26.5kg",
-          "summary": "Develop your child’s creative talent and help them better enjoy a joyful childhood with these highly creative drawing products.",
-          "detail": "Ready for gift boxes, party favors, and e-commerce combo listings with customizable item counts.",
-          "image": "/images/H12013e04fbf445b396408a79801b0cabb.png",
-          "image2": "/images/Hbc6b7ba25e1447ff99e24d850aea7ce0X.png",
-          "image3": "/images/Hde3ffeb0f15b4944af843adb7c7b2aa6R.png",
-          "image4": "/images/Hbf3461f6b9104f79b2147f6c76e9cdbcf.jpg",
-          "image5": "/images/H205c6b21ac7b43e88c2688a9bf7dd652I.png",
-          "image6": "/images/Hbaffa86526954a81899f4b0aa963bd44a.jpg",
-          "image7": "/images/H70cdc2e1fb97420591987bf67b1156011.jpg",
-          "image8": "/images/H0cbb9a42d5d94e089c5b70f3aa3e5738R-1.jpg"
-        },
-        {
-          "subcategory": "stationary",
-          "title": "Cross-border Magic Pigment Water Elf Educational Toys Children DIY Handmade Magic Water Baby Tools Steam Set",
-          "specs": "=== Key attributes ===\nMaterial: \nStyle: \nDecoration: \nGender: \nPlace of Origin: \nModel Number: \nSize: \nUnit Weight: \nCustom Mold: \nSample Type: \n=== Packaging and delivery ===\nSelling Units: \nPackage / Specification: \nQuantity Per Carton: \nCarton Size: \nNet Weight: \nGross Weight: \nMOQ: \nLead Time: \nPayment Terms: \nPort: \n",
-          "summary": "Cross-border Magic Pigment Water Elf Educational Toys Children DIY Handmade Magic Water Baby Tools Steam Set",
-          "image": "/images/H005c66ff7e8c458eba6e5b03ca0f7ae0u.jpg",
-          "image2": "/images/H1a27b6dd095a41efad7d4d2357cfbd66w.jpg",
-          "image3": "/images/He355ee365c8844fbbd5121fa217e9845o.jpg",
-          "image4": "/images/Hc14d427fd4264b89979cace20708f2f8C.jpg",
-          "image5": "/images/H4c57f64d14694103aaa79fe70bbd0104i.jpg",
-          "image6": "/images/H4c57f64d14694103aaa79fe70bbd0104i-1.jpg"
-        }
-      ]
-    },
-    {
-      "name": "Rings &  accesories",
-      "description": "Cute Rings for children prize present ",
-      "image": "/images/O1CN01f4Xl552LiZI2Drg5G_!!3335969726-0-cib (2).jpg",
-      "products": [
-        {
-          "subcategory": "resin rings",
-          "title": "12/Box cute colorful Rings",
-          "specs": "=== Key attributes ===\nMaterial: Resin\nStyle: Cute\nDecoration: Daily\nGender: uni\nPlace of Origin: Fujian CN\nModel Number: SK2090\nSize: S/M/L\nUnit Weight: 30G\nCustom Mold: Support\nSample Type: Aviable\n=== Packaging and delivery ===\nSelling Units: Ctn\nPackage / Specification: Box\nQuantity Per Carton:144Box/Ctn\nCarton Size: 60*40*30\nNet Weight: 9KG\nGross Weight: 10KG\nMOQ: 1 Ctn\nLead Time: 30~35days\nPayment Terms: TT/Cash\nPort: Xiamen\n",
-          "image": "/images/O1CN01f4Xl552LiZI2Drg5G_!!3335969726-0-cib (2)-1.jpg",
-          "image2": "/images/O1CN01OeBaQJ2LiZI1zRLyj_!!3335969726-0-cib (1).jpg",
-          "image3": "/images/O1CN01tGdgzv2LiZI2NgQ1f_!!3335969726-0-cib (1).jpg",
-          "image4": "/images/O1CN01Xh3SFZ2LiZI28outM_!!3335969726-0-cib (1).jpg",
-          "image5": "/images/O1CN011JfQXZ2LiZI28oZx6_!!3335969726-0-cib (1).jpg",
-          "image6": "/images/O1CN011uWvOTbSOZE1chua_!!3335969726-0-cib.jpg",
-          "image7": "/images/O1CN011nmnJ82LiZI1x48dq_!!3335969726-0-cib (1).jpg"
-        }
-      ]
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-  ],
-  "contactTitle": "Contact Enquiry",
-  "contactSubtitle": "Reach out with your target product, order volume, and delivery destination for a fast quotation.",
-  "contacts": [
-    {
-      "label": "Email",
-      "value": "13958635635@139.com"
-    },
-    {
-      "label": "WhatsApp / WeChat",
-      "value": "+86 13958635635"
-    },
-    {
-      "label": "Location",
-      "value": "JiangTou industry zone,Jinjiang city,Fujian, China"
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-  ],
-  "copyright": "© YUYU toys. All rights reserved."
-}
+    .badge-pink {
+      background: #ff2e88;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn-link {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-light { background: #e2e8f0; color: #1e293b; }
+    .btn-light:hover { background: #cbd5e1; }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 18px 48px;
+    }
+    .notice-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+      margin-top: 12px;
+    }
+    label.field-label:first-child { margin-top: 0; }
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #0f172a;
+      background: #fff;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .pin-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pin-box label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-weight: 700;
+      color: #92400e;
+      cursor: pointer;
+    }
+    .pin-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #d97706;
+      cursor: pointer;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .prod-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+    }
+    .prod-item.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+    .prod-item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+    .prod-item-sub {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .tag-pinned {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kv-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .preview-strip img {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .status-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .status-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .json-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9998;
+    }
+    .json-modal-backdrop.open { display: flex; }
+    .json-modal {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+    .json-modal textarea {
+      flex: 1;
+      min-height: 320px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>YUYU toys 产品编辑与置顶中心</span>
+      <span class="badge-pink">Latest Product 置顶联动</span>
+    </h1>
+    <div class="header-actions">
+      <button type="button" class="btn-light" id="btn-load-remote">从网站重新读取 data.json</button>
+      <button type="button" class="btn-warning" id="btn-open-import">粘贴 / 导入 JSON</button>
+      <button type="button" class="btn-success" id="btn-download-json">下载 data.json</button>
+      <button type="button" class="btn-primary" id="btn-copy-json">复制 JSON</button>
+      <a href="index.html" target="_blank" class="btn-light">预览首页</a>
+      <a href="catalog.html?cat=0" target="_blank" class="btn-light">预览目录</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="notice-bar">
+      <strong>使用流程（Cloudflare Pages / 静态站点）：</strong>
+      1. 在左侧选择分类和产品，勾选<strong>「置顶推荐（显示在首页 Latest Product）」</strong>并填写图片/规格；
+      2. 点击<strong>「保存当前产品修改」</strong>；
+      3. 点击顶部<strong>「下载 data.json」</strong>，上传覆盖仓库根目录的 <code>data.json</code>（或直接在 GitHub 编辑 <code>data.json</code>），Pages 重新部署后首页与目录页就会同步更新。
+    </div>
+
+    <div class="workspace">
+      <!-- 左侧：分类与产品列表 -->
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>1. 选择分类</span>
+          </div>
+          <label class="field-label" for="cat-select">当前分类（共 6 个）</label>
+          <select id="cat-select"></select>
+
+          <label class="field-label" for="cat-name-input">分类名称</label>
+          <input type="text" id="cat-name-input" />
+
+          <label class="field-label" for="cat-desc-input">分类简介</label>
+          <textarea id="cat-desc-input" style="min-height:60px;"></textarea>
+
+          <label class="field-label" for="cat-img-input">分类封面图 URL</label>
+          <input type="text" id="cat-img-input" placeholder="images/cat-1.jpg 或 https://..." />
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>2. 分类下产品</span>
+            <button type="button" class="btn-success" id="btn-add-prod" style="padding:5px 10px;font-size:0.8rem;">+ 新增产品</button>
+          </div>
+          <div id="prod-list" class="product-list"></div>
+        </div>
+      </div>
+
+      <!-- 右侧：产品详情编辑表单 -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="editor-heading">3. 编辑产品信息</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-danger" id="btn-del-prod" style="padding:6px 12px;font-size:0.82rem;">删除产品</button>
+            <button type="button" class="btn-success" id="btn-save-prod">保存当前产品修改</button>
+          </div>
+        </div>
+
+        <div class="pin-box">
+          <label for="f-pinned">
+            <input type="checkbox" id="f-pinned" />
+            <span>★ 是否置顶推荐（勾选后优先展示在首页 Latest Product 区块）</span>
+          </label>
+          <span style="font-size:0.78rem;color:#92400e;">最多展示 3 款</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="f-title">产品标题 (Title) *</label>
+            <input type="text" id="f-title" placeholder="例如：Cute Cartoon PVC Shoe Charms" />
+          </div>
+          <div>
+            <label class="field-label" for="f-subcat">子分类 (Subcategory)</label>
+            <input type="text" id="f-subcat" placeholder="例如：Shoe Charms / EVA Bag" />
+          </div>
+        </div>
+
+        <label class="field-label" for="f-summary">产品摘要 (Summary - 卡片简介)</label>
+        <textarea id="f-summary" style="min-height:66px;" placeholder="简短介绍材质、工艺、MOQ 或适用场景..."></textarea>
+
+        <label class="field-label" for="f-desc">详细描述 (Description - 详情页正文)</label>
+        <textarea id="f-desc" placeholder="详细说明产品特点、定制选项、质检标准等..."></textarea>
+
+        <label class="field-label" for="f-images">产品图片链接（每行一个 URL 或相对路径，第一张为主图）</label>
+        <textarea id="f-images" placeholder="images/prod-1.jpg
+images/prod-2.jpg
+images/prod-3.jpg"></textarea>
+        <div id="img-preview-strip" class="preview-strip"></div>
+
+        <label class="field-label" for="f-video">产品视频链接（MP4 直链或 YouTube/Vimeo embed 链接，可选）</label>
+        <input type="text" id="f-video" placeholder="https://.../demo.mp4" />
+
+        <label class="field-label">
+          Key attributes（核心参数，双列展示）
+          <button type="button" class="btn-light" id="btn-add-key-attr" style="padding:3px 9px;font-size:0.76rem;margin-left:8px;">+ 添加参数行</button>
+        </label>
+        <div id="key-attr-list" class="kv-list"></div>
+
+        <label class="field-label">
+          Packaging and delivery（包装与交期参数，双列展示）
+          <button type="button" class="btn-light" id="btn-add-pkg-attr" style="padding:3px 9px;font-size:0.76rem;margin-left:8px;">+ 添加包装行</button>
+        </label>
+        <div id="pkg-attr-list" class="kv-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入/导出 JSON 弹窗 -->
+  <div id="json-modal-backdrop" class="json-modal-backdrop">
+    <div class="json-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>粘贴或编辑完整 data.json</strong>
+        <button type="button" class="btn-light" id="btn-close-modal">关闭</button>
+      </div>
+      <textarea id="json-modal-textarea"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-primary" id="btn-apply-modal-json">应用到当前编辑器</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status-toast" class="status-toast"></div>
+
+  <script>
+    (function () {
+      const DEFAULT_DATA = {
+        siteTitle: "YUYU toys | Custom Products & Global Supply",
+        logoText: "YUYU toys",
+        logoImage: "",
+        brandTagline: "OEM / ODM & Custom Supply",
+        bannerTitle: "Custom Products & Reliable Supply",
+        bannerSubtitle: "Tailored manufacturing, flexible MOQ, and direct factory support for global buyers.",
+        bannerPrimaryBtnText: "Contact Enquiry",
+        bannerPrimaryBtnLink: "#contact",
+        bannerSecondaryBtnText: "View Products",
+        bannerSecondaryBtnLink: "#latest-product",
+        aboutTitle: "About Us",
+        aboutSubtitle: "Direct Factory & Global Export",
+        aboutContent: "We focus on custom product development, quality control, and responsive export service for international brands, wholesalers, and e-commerce sellers.",
+        newsTitle: "News",
+        newsSubtitle: "Latest Updates & New Releases",
+        newsContent: "New seasonal molds, custom packaging options, and sample lead times are updated regularly for upcoming order cycles.",
+        productsTitle: "Product Showcase",
+        productsSubtitle: "Click any category to open its full catalog, filter subcategories, and view product details.",
+        contactTitle: "Contact Enquiry",
+        contactSubtitle: "Send your product requirements, target quantity, or inquiry details via email or instant messaging.",
+        copyright: "© YUYU toys. All rights reserved.",
+        contacts: [
+          { label: "Email", value: "info@yingmuk.com" },
+          { label: "Supply Base", value: "Jinjiang / Quanzhou, Fujian, China" }
+        ],
+        categories: [
+          {
+            name: "Shoe Charms",
+            description: "Custom PVC & silicone shoe charms for clogs, sandals, and DIY footwear.",
+            image: "",
+            products: [
+              {
+                title: "Custom PVC Shoe Charms Set",
+                subcategory: "PVC Charms",
+                pinned: true,
+                summary: "Soft eco-friendly PVC charms with sturdy backing button, custom 2D/3D molds available.",
+                description: "Designed for clog and sandal customization. Supports custom Pantone colors, OEM logo molds, retail blister cards, and bulk polybag packing.",
+                images: [],
+                video: "",
+                keyAttributes: [
+                  { label: "Material", value: "Eco-friendly Soft PVC" },
+                  { label: "MOQ", value: "500 pcs per design" }
+                ],
+                packagingAndDelivery: [
+                  { label: "Packaging", value: "OPP bag or custom backing card" },
+                  { label: "Lead Time", value: "7-12 working days" }
+                ]
+              }
+            ]
+          },
+          { name: "EVA & Silicone Bags", description: "Waterproof beach totes, mini bags, and customizable accessories.", image: "", products: [] },
+          { name: "Straw Caps & Drinkware", description: "Silicone straw toppers and custom drinkware accessories.", image: "", products: [] },
+          { name: "Wristbands & DIY", description: "Silicone wristbands, straps, and DIY craft components.", image: "", products: [] },
+          { name: "Pain Bag & Ita Accessories", description: "Display inserts, charms, and bag accessories.", image: "", products: [] },
+          { name: "Seasonal & Custom Molds", description: "OEM/ODM seasonal promotional items and custom tooling.", image: "", products: [] }
+        ]
+      };
+
+      let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      let currentCatIdx = 0;
+      let currentProdIdx = 0;
+
+      const showToast = (msg) => {
+        const el = document.getElementById('status-toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      };
+
+      const ensureSixCategories = () => {
+        if (!Array.isArray(siteData.categories)) siteData.categories = [];
+        while (siteData.categories.length < 6) {
+          siteData.categories.push({
+            name: `Category ${siteData.categories.length + 1}`,
+            description: "",
+            image: "",
+            products: []
+          });
+        }
+        siteData.categories.forEach((c) => {
+          if (!Array.isArray(c.products)) c.products = [];
+        });
+      };
+
+      const isPinned = (p) => Boolean(p && (p.pinned || p.featured || p.isLatest || p.pinToLatest));
+
+      const renderKvRows = (containerId, rows) => {
+        const container = document.getElementById(containerId);
+        const list = Array.isArray(rows) ? rows : [];
+        container.innerHTML = list
+          .map((r, idx) => `
+            <div class="kv-row" data-idx="${idx}">
+              <input type="text" class="kv-key" placeholder="属性名 (如 Material)" value="${(r.label || r.key || '').replace(/"/g, '"')}" />
+              <input type="text" class="kv-val" placeholder="属性值 (如 Soft PVC)" value="${(r.value || r.val || '').replace(/"/g, '"')}" />
+              <button type="button" class="btn-light btn-del-kv" style="padding:7px 10px;">✕</button>
+            </div>
+          `)
+          .join('');
+
+        container.querySelectorAll('.btn-del-kv').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btn.parentElement.remove();
+          });
+        });
+      };
+
+      const readKvRows = (containerId) => {
+        const rows = [];
+        document.querySelectorAll(`#${containerId} .kv-row`).forEach((row) => {
+          const label = row.querySelector('.kv-key').value.trim();
+          const value = row.querySelector('.kv-val').value.trim();
+          if (label || value) rows.push({ label, value });
+        });
+        return rows;
+      };
+
+      const renderImagePreview = (urls) => {
+        const strip = document.getElementById('img-preview-strip');
+        const valid = urls.filter(Boolean);
+        strip.innerHTML = valid
+          .map((u, i) => `<img src="${u.replace(/"/g, '"')}" alt="Preview ${i + 1}" onerror="this.style.opacity='0.35'" />`)
+          .join('');
+      };
+
+      const renderCategorySelectAndForm = () => {
+        ensureSixCategories();
+        const select = document.getElementById('cat-select');
+        select.innerHTML = siteData.categories
+          .slice(0, 6)
+          .map((c, idx) => `<option value="${idx}">${idx + 1}. ${c.name || '未命名分类'} (${c.products.length})</option>`)
+          .join('');
+        select.value = String(currentCatIdx);
+
+        const cat = siteData.categories[currentCatIdx];
+        document.getElementById('cat-name-input').value = cat.name || '';
+        document.getElementById('cat-desc-input').value = cat.description || '';
+        document.getElementById('cat-img-input').value = cat.image || '';
+
+        renderProductList();
+        renderProductEditor();
+      };
+
+      const renderProductList = () => {
+        const cat = siteData.categories[currentCatIdx];
+        const listEl = document.getElementById('prod-list');
+        if (!cat.products.length) {
+          listEl.innerHTML = '<div style="color:#64748b;font-size:0.85rem;">该分类暂无产品，点击右上角「+ 新增产品」。</div>';
+          return;
+        }
+        if (currentProdIdx >= cat.products.length) currentProdIdx = 0;
+
+        listEl.innerHTML = cat.products
+          .map((p, idx) => `
+            <div class="prod-item ${idx === currentProdIdx ? 'active' : ''}" data-idx="${idx}">
+              <div>
+                <div class="prod-item-title">${p.title || `未命名产品 #${idx + 1}`}</div>
+                <div class="prod-item-sub">${p.subcategory || cat.name || ''}</div>
+              </div>
+              ${isPinned(p) ? '<span class="tag-pinned">★ 已置顶</span>' : ''}
+            </div>
+          `)
+          .join('');
+
+        listEl.querySelectorAll('.prod-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            currentProdIdx = parseInt(item.getAttribute('data-idx'), 10) || 0;
+            renderProductList();
+            renderProductEditor();
+          });
+        });
+      };
+
+      const renderProductEditor = () => {
+        const cat = siteData.categories[currentCatIdx];
+        const prod = cat.products[currentProdIdx];
+        const heading = document.getElementById('editor-heading');
+
+        if (!prod) {
+          heading.textContent = '3. 编辑产品信息（当前无选中产品）';
+          document.getElementById('f-pinned').checked = false;
+          document.getElementById('f-title').value = '';
+          document.getElementById('f-subcat').value = '';
+          document.getElementById('f-summary').value = '';
+          document.getElementById('f-desc').value = '';
+          document.getElementById('f-images').value = '';
+          document.getElementById('f-video').value = '';
+          renderImagePreview([]);
+          renderKvRows('key-attr-list', []);
+          renderKvRows('pkg-attr-list', []);
+          return;
+        }
+
+        heading.textContent = `3. 编辑产品：${prod.title || `#${currentProdIdx + 1}`}`;
+        document.getElementById('f-pinned').checked = isPinned(prod);
+        document.getElementById('f-title').value = prod.title || '';
+        document.getElementById('f-subcat').value = prod.subcategory || '';
+        document.getElementById('f-summary').value = prod.summary || '';
+        document.getElementById('f-desc').value = prod.description || '';
+
+        const imgs = Array.isArray(prod.images)
+          ? prod.images
+          : (prod.image ? [prod.image] : []);
+        document.getElementById('f-images').value = imgs.join('\n');
+        renderImagePreview(imgs);
+
+        document.getElementById('f-video').value = prod.video || '';
+
+        const keyAttrs = Array.isArray(prod.keyAttributes)
+          ? prod.keyAttributes
+          : (Array.isArray(prod.attributes) ? prod.attributes : []);
+        const pkgAttrs = Array.isArray(prod.packagingAndDelivery)
+          ? prod.packagingAndDelivery
+          : (Array.isArray(prod.packaging) ? prod.packaging : []);
+
+        renderKvRows('key-attr-list', keyAttrs);
+        renderKvRows('pkg-attr-list', pkgAttrs);
+      };
+
+      const syncCategoryMetaFromInputs = () => {
+        const cat = siteData.categories[currentCatIdx];
+        if (!cat) return;
+        cat.name = document.getElementById('cat-name-input').value.trim();
+        cat.description = document.getElementById('cat-desc-input').value.trim();
+        cat.image = document.getElementById('cat-img-input').value.trim();
+      };
+
+      document.getElementById('cat-select').addEventListener('change', (e) => {
+        syncCategoryMetaFromInputs();
+        currentCatIdx = parseInt(e.target.value, 10) || 0;
+        currentProdIdx = 0;
+        renderCategorySelectAndForm();
+      });
+
+      ['cat-name-input', 'cat-desc-input', 'cat-img-input'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', syncCategoryMetaFromInputs);
+      });
+
+      document.getElementById('f-images').addEventListener('input', (e) => {
+        const lines = e.target.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        renderImagePreview(lines);
+      });
+
+      document.getElementById('btn-add-key-attr').addEventListener('click', () => {
+        const cur = readKvRows('key-attr-list');
+        cur.push({ label: '', value: '' });
+        renderKvRows('key-attr-list', cur);
+      });
+
+      document.getElementById('btn-add-pkg-attr').addEventListener('click', () => {
+        const cur = readKvRows('pkg-attr-list');
+        cur.push({ label: '', value: '' });
+        renderKvRows('pkg-attr-list', cur);
+      });
+
+      document.getElementById('btn-add-prod').addEventListener('click', () => {
+        syncCategoryMetaFromInputs();
+        const cat = siteData.categories[currentCatIdx];
+        cat.products.push({
+          title: `New Product ${cat.products.length + 1}`,
+          subcategory: cat.name || '',
+          pinned: false,
+          summary: '',
+          description: '',
+          images: [],
+          video: '',
+          keyAttributes: [],
+          packagingAndDelivery: []
+        });
+        currentProdIdx = cat.products.length - 1;
+        renderProductList();
+        renderProductEditor();
+        showToast('已新增产品，请填写内容并点击保存');
+      });
+
+      document.getElementById('btn-del-prod').addEventListener('click', () => {
+        const cat = siteData.categories[currentCatIdx];
+        if (!cat || !cat.products[currentProdIdx]) return;
+        cat.products.splice(currentProdIdx, 1);
+        if (currentProdIdx >= cat.products.length) currentProdIdx = Math.max(0, cat.products.length - 1);
+        renderProductList();
+        renderProductEditor();
+        showToast('已删除当前产品');
+      });
+
+      document.getElementById('btn-save-prod').addEventListener('click', () => {
+        syncCategoryMetaFromInputs();
+        const cat = siteData.categories[currentCatIdx];
+        if (!cat) return;
+
+        const imgLines = document.getElementById('f-images').value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const updatedProd = {
+          title: document.getElementById('f-title').value.trim(),
+          subcategory: document.getElementById('f-subcat').value.trim(),
+          pinned: document.getElementById('f-pinned').checked,
+          summary: document.getElementById('f-summary').value.trim(),
+          description: document.getElementById('f-desc').value.trim(),
+          image: imgLines[0] || '',
+          images: imgLines,
+          video: document.getElementById('f-video').value.trim(),
+          keyAttributes: readKvRows('key-attr-list'),
+          packagingAndDelivery: readKvRows('pkg-attr-list')
+        };
+
+        if (cat.products[currentProdIdx]) {
+          cat.products[currentProdIdx] = Object.assign({}, cat.products[currentProdIdx], updatedProd);
+        } else {
+          cat.products.push(updatedProd);
+          currentProdIdx = cat.products.length - 1;
+        }
+
+        renderCategorySelectAndForm();
+        showToast('已保存当前产品修改（别忘了下载/更新 data.json）');
+      });
+
+      const getFormattedJson = () => JSON.stringify(siteData, null, 2);
+
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        navigator.clipboard.writeText(getFormattedJson()).then(
+          () => showToast('已复制完整 data.json 到剪贴板'),
+          () => showToast('复制失败，请使用「下载 data.json」')
+        );
+      });
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        const blob = new Blob([getFormattedJson()], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'data.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('已下载 data.json');
+      });
+
+      const modalBackdrop = document.getElementById('json-modal-backdrop');
+      const modalTextarea = document.getElementById('json-modal-textarea');
+
+      document.getElementById('btn-open-import').addEventListener('click', () => {
+        modalTextarea.value = getFormattedJson();
+        modalBackdrop.classList.add('open');
+      });
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        modalBackdrop.classList.remove('open');
+      });
+      document.getElementById('btn-apply-modal-json').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(modalTextarea.value);
+          siteData = parsed;
+          currentCatIdx = 0;
+          currentProdIdx = 0;
+          renderCategorySelectAndForm();
+          modalBackdrop.classList.remove('open');
+          showToast('JSON 已成功载入编辑器');
+        } catch (err) {
+          alert('JSON 格式有误，请检查括号或逗号：\n' + err.message);
+        }
+      });
+
+      const loadRemoteData = () => {
+        fetch('/data.json?t=' + Date.now())
+          .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))))
+          .then((data) => {
+            siteData = Object.assign({}, DEFAULT_DATA, data);
+            currentCatIdx = 0;
+            currentProdIdx = 0;
+            renderCategorySelectAndForm();
+            showToast('已从网站读取最新 data.json');
+          })
+          .catch(() => {
+            renderCategorySelectAndForm();
+            showToast('未读取到线上 data.json，已使用内置模板初始化');
+          });
+      };
+
+      document.getElementById('btn-load-remote').addEventListener('click', loadRemoteData);
+
+      loadRemoteData();
+    })();
+  </script>
+</body>
+</html>

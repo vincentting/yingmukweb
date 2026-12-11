@@ -6,7 +6,7 @@ content:
   - name: site_data
     label: 网站数据与产品管理
     path: data.json
-    type: json
+    type: file
     fields:
       - name: categories
         label: 产品分类
@@ -58,6 +58,3 @@ content:
               - name: image
                 label: 主图
                 type: image
-              - name: images
-                label: 更多图片路径
-                type: code

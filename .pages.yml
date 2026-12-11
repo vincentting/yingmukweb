@@ -9,33 +9,32 @@ content:
     type: file
     format: json
     fields:
-      # 1. 网站基础信息与顶部导航（支持增加主菜单与子集下拉菜单）
       - name: site
-        label: 1. 网站标题与顶部导航栏（可增删主导航与子菜单）
+        label: 1. 网站标题与顶部导航栏
         type: object
         fields:
           - name: title
-            label: 网站浏览器标题 (Site Title)
+            label: 网站浏览器标题
             type: string
           - name: brand
-            label: 网站左上角品牌名称 / Logo 文字
+            label: 品牌名称 / Logo 文字
             type: string
           - name: logo
-            label: 品牌 Logo 图片（可选）
+            label: 品牌 Logo 图片
             type: image
           - name: nav
-            label: 顶部导航菜单（点击下方 + Add 添加新导航项）
+            label: 顶部导航菜单
             type: object
             list: true
             fields:
               - name: label
-                label: 导航菜单名称（例如：Home / Products / About Us）
+                label: 导航菜单名称
                 type: string
               - name: url
-                label: 跳转链接（例如：#showcase 或 catalog.html）
+                label: 跳转链接
                 type: string
               - name: children
-                label: 下拉子菜单 / 子集（可选，点 + Add 添加子菜单 Item）
+                label: 下拉子菜单（子集 Item）
                 type: object
                 list: true
                 fields:
@@ -46,7 +45,6 @@ content:
                     label: 子菜单跳转链接
                     type: string
 
-      # 2. 网站横幅大图 (Hero Banner)
       - name: hero
         label: 2. 首页横幅大图 (Banner)
         type: object
@@ -55,26 +53,25 @@ content:
             label: 横幅大标题
             type: string
           - name: subtitle
-            label: 横幅副标题 / 简介
+            label: 横幅副标题
             type: text
           - name: image
-            label: 横幅大图（点选择/上传）
+            label: 横幅大图
             type: image
           - name: buttonText
             label: 横幅按钮文字
             type: string
           - name: buttonUrl
-            label: 横幅按钮跳转链接
+            label: 横幅按钮链接
             type: string
 
-      # 3. 6 个产品分类 -> 子分类 -> 产品列表（层层递进，无限加 Item）
       - name: categories
-        label: 3. 产品分类与产品库（点分类展开 -> 往下添加产品 Item）
+        label: 3. 产品分类与产品库（1 ~ 6 号分类统一结构）
         type: object
         list: true
         fields:
           - name: name
-            label: 大分类名称（Category 1 ~ 6）
+            label: 分类名称（Category 1 ~ 6）
             type: string
           - name: description
             label: 分类简介
@@ -82,74 +79,50 @@ content:
           - name: image
             label: 分类封面主图
             type: image
-          - name: subcategories
-            label: 该分类下的子分类标签（可选，点 + Add 增加子分类）
-            type: string
-            list: true
           - name: products
-            label: 该分类下的具体产品列表（点 + Add 新增产品 Item）
+            label: 产品列表（点 + 添加项目 新增产品）
             type: object
             list: true
             fields:
               - name: pinned
-                label: ★ 置顶推荐（勾选后优先显示在首页 Latest Product）
+                label: ★ 置顶推荐（勾选后优先出现在首页 Latest Product）
                 type: boolean
                 default: false
               - name: title
                 label: 产品名称
                 type: string
               - name: subcategory
-                label: 所属子分类名称
+                label: 子分类
                 type: string
               - name: summary
-                label: 产品简短卖点 (Summary)
+                label: 简介 (Summary)
                 type: text
               - name: description
-                label: 产品详细描述 (Description)
+                label: 详细描述 (Description)
                 type: text
               - name: image
-                label: 产品主图（第 1 张封面图）
+                label: 产品主图（第 1 张）
                 type: image
               - name: images
-                label: 产品图库（不限张数，点 + Add 继续传 6张/8张/10张）
+                label: 更多产品图片（不限张数，点 + 添加项目 连续上传）
                 type: image
                 list: true
-              - name: keyAttributes
-                label: 产品核心参数（MOQ / 克重 / 尺寸 / 材质等，点 + Add 逐条添加）
-                type: object
-                list: true
-                fields:
-                  - name: label
-                    label: 参数名（如 MOQ / Unit Weight / Size / Material）
-                    type: string
-                  - name: value
-                    label: 参数值（如 500 pcs / 12g / PVC）
-                    type: string
-              - name: packagingAndDelivery
-                label: 包装与物流参数（装箱数 / 箱规 / 净重 / 毛重，点 + Add 添加）
-                type: object
-                list: true
-                fields:
-                  - name: label
-                    label: 包装项名称
-                    type: string
-                  - name: value
-                    label: 包装项数值
-                    type: string
+              - name: specsText
+                label: 关键参数与包装（整块留空自己填，格式 名称: 值）
+                type: text
 
-      # 4. 网站底部 About Us 与 Contact & Inquire（联系与询盘）
       - name: contact
-        label: 4. 网站结尾：About Us 与 Contact & Inquire（联系与询盘）
+        label: 4. 网站结尾：About Us 与 Contact & Inquire
         type: object
         fields:
           - name: aboutTitle
             label: About Us 标题
             type: string
           - name: aboutText
-            label: About Us 正文介绍
+            label: About Us 正文
             type: text
           - name: inquireTitle
-            label: Contact & Inquire 模块大标题（例如：Contact Us & Send Inquiry）
+            label: Contact & Inquire 标题
             type: string
           - name: inquireSubtitle
             label: 询盘引导语
@@ -158,14 +131,14 @@ content:
             label: 公司名称
             type: string
           - name: email
-            label: 接收询盘邮箱 (Email)
+            label: 联系邮箱
             type: string
           - name: phone
             label: 电话 / WhatsApp / 微信
             type: string
           - name: address
-            label: 公司/工厂地址
+            label: 地址
             type: string
           - name: buttonText
-            label: 询盘提交按钮文字（例如：Send Inquiry Now）
+            label: 询盘按钮文字
             type: string

@@ -1,33 +1,47 @@
 {
-  "categories": [
-    {
-      "name": "Category 1",
-      "description": "Shoes Pins",
-      "image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg"
-    },
-    {
-      "name": "Category 2"
-    },
-    {
-      "name": "Category 3"
-    },
-    {
-      "name": "Category 4"
-    },
-    {
-      "name": "Category 5"
-    },
-    {
-      "name": "Category 6",
-      "products": [
-        {
-          "pinned": false,
-          "title": "3D POPCORN PENS",
-          "subcategory": "PEN",
-          "summary": "LATEST",
-          "image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg"
-        }
-      ]
-    }
-  ]
+  "site": {
+    "title": "YUYU toys - Product Showcase",
+    "brand": "YUYU TOYS",
+    "logo": "",
+    "nav": [
+      { "label": "Home", "url": "#top", "children": [] },
+      { "label": "Products", "url": "#showcase", "children": [] },
+      { "label": "Contact", "url": "#contact", "children": [] }
+    ]
+  },
+  "hero": {
+    "title": "Custom Toys, Shoe Charms & Creative Gifts",
+    "subtitle": "",
+    "image": "",
+    "buttonText": "Browse Catalog",
+    "buttonUrl": "#showcase"
+  },
+  "categories": [1, 2, 3, 4, 5, 6].map((n) => ({
+    "name": "Category " + n,
+    "description": "",
+    "image": "",
+    "products": [
+      {
+        "pinned": false,
+        "title": "",
+        "subcategory": "",
+        "summary": "",
+        "description": "",
+        "image": "",
+        "images": [],
+        "specsText": "=== Key attributes ===\nMaterial:\nStyle:\nDecoration:\nGender:\nPlace of Origin:\nModel Number:\nSize:\nUnit Weight:\nCustom Mold:\nSample Type:\n=== Packaging and delivery ===\nSelling Units:\nPackage / Specification:\nQuantity Per Carton:\nCarton Size:\nNet Weight:\nGross Weight:"
+      }
+    ]
+  })),
+  "contact": {
+    "aboutTitle": "About Us",
+    "aboutText": "",
+    "inquireTitle": "Contact & Inquire",
+    "inquireSubtitle": "",
+    "companyName": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "buttonText": "Send Inquiry"
+  }
 }

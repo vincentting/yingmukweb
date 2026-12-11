@@ -3,56 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YUYU toys - 产品编辑与置顶中心</title>
+  <title>YUYU toys - 产品编辑与置顶</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", sans-serif; background: #f1f5f9; color: #0f172a; }
-    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
     header h1 { margin: 0; font-size: 1.05rem; }
     .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { border: 0; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .b-blue { background: #0284c7; color: #fff; }
     .b-green { background: #16a34a; color: #fff; }
     .b-amber { background: #d97706; color: #fff; }
     .b-red { background: #dc2626; color: #fff; }
     .b-gray { background: #e2e8f0; color: #0f172a; }
 
-    .wrap { max-width: 1160px; margin: 18px auto; padding: 0 16px 48px; display: grid; grid-template-columns: 290px 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
-    .card-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
-    label { display: block; font-size: 0.84rem; font-weight: 600; color: #334155; margin: 12px 0 5px; }
-    label:first-child { margin-top: 0; }
-    input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; color: #0f172a; }
-    textarea { min-height: 70px; resize: vertical; }
-    .spec-ta { min-height: 270px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.5; }
+    .wrap {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 16px 56px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .wrap { grid-template-columns: 1fr; } }
 
-    .pin-row { margin: 12px 0; padding: 10px 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; }
-    .pin-row label { margin: 0; color: #92400e; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 14px;
+    }
+    .card-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 700;
+    }
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 11px 0 4px;
+    }
+    label:first-child { margin-top: 0; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #0f172a;
+      background: #fff;
+    }
+    textarea { min-height: 66px; resize: vertical; }
+    .spec-ta {
+      min-height: 230px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .pin-row {
+      margin: 12px 0;
+      padding: 10px 12px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+    }
+    .pin-row label {
+      margin: 0;
+      color: #92400e;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .pin-row input { width: 17px; height: 17px; }
 
     .list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; margin-top: 8px; }
-    .item { padding: 9px 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; background: #f8fafc; }
+    .item {
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      background: #f8fafc;
+    }
     .item.active { border-color: #0284c7; background: #e0f2fe; font-weight: 600; }
 
-    .img-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-    .img-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-top: 10px; }
-    .img-tile { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; background: #f8fafc; display: flex; flex-direction: column; gap: 6px; }
-    .img-tile img { width: 100%; height: 92px; object-fit: cover; border-radius: 6px; background: #e2e8f0; cursor: zoom-in; }
-    .img-name { font-size: 0.72rem; color: #475569; word-break: break-all; }
-    .img-ops { display: flex; justify-content: space-between; gap: 4px; }
-    .img-ops button { padding: 3px 6px; font-size: 0.72rem; }
+    .img-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+    .slots-8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 960px) { .slots-8 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .slots-8 { grid-template-columns: 1fr; } }
 
-    .zoom-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.86); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; cursor: zoom-out; }
+    .slot-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .slot-thumb {
+      width: 100%;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #e2e8f0;
+      cursor: zoom-in;
+      border: 1px solid #cbd5e1;
+    }
+    .slot-empty {
+      width: 100%;
+      height: 88px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-ops { display: flex; justify-content: space-between; gap: 4px; }
+    .slot-ops button { padding: 3px 6px; font-size: 0.72rem; }
+
+    .zoom-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 18px;
+    }
     .zoom-bg.open { display: flex; }
-    .zoom-bg img { max-width: 92vw; max-height: 90vh; object-fit: contain; border-radius: 8px; transition: transform 0.2s ease; }
+    .zoom-bar { display: flex; gap: 8px; margin-bottom: 12px; z-index: 2; }
+    .zoom-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .zoom-stage img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 998;
+      padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 760px;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 86vh;
+    }
+    .modal-box textarea { min-height: 280px; font-family: monospace; font-size: 0.82rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>YUYU toys 产品与置顶管理</h1>
+    <h1>YUYU toys 产品编辑与置顶</h1>
     <div class="btns">
       <button type="button" class="b-gray" id="loadBtn">读取线上 data.json</button>
+      <button type="button" class="b-blue" id="jsonBtn">导入/查看 JSON</button>
       <button type="button" class="b-green" id="dlBtn">下载 data.json</button>
     </div>
   </header>
@@ -94,41 +287,87 @@
         </label>
       </div>
 
-      <label for="fTitle">产品名称</label>
-      <input type="text" id="fTitle" />
+      <div class="grid-3">
+        <div>
+          <label for="fTitle">产品名称</label>
+          <input type="text" id="fTitle" />
+        </div>
+        <div>
+          <label for="fSub">子分类</label>
+          <input type="text" id="fSub" />
+        </div>
+        <div>
+          <label for="fMoq">MOQ（起订量）</label>
+          <input type="text" id="fMoq" placeholder="例如：500 pcs" />
+        </div>
+      </div>
 
-      <label for="fSub">子分类</label>
-      <input type="text" id="fSub" />
+      <div class="grid-3">
+        <div>
+          <label for="fUnitWeight">克重 / 单件重量</label>
+          <input type="text" id="fUnitWeight" placeholder="例如：12g / 0.012kg" />
+        </div>
+        <div>
+          <label for="fSize">尺寸 / 规格</label>
+          <input type="text" id="fSize" placeholder="例如：3.5cm x 2.8cm" />
+        </div>
+        <div>
+          <label for="fMaterial">材质 / 工艺</label>
+          <input type="text" id="fMaterial" placeholder="例如：Eco PVC / Silicone" />
+        </div>
+      </div>
 
       <label for="fSum">简介 (Summary)</label>
-      <textarea id="fSum" style="min-height:56px;"></textarea>
+      <textarea id="fSum" style="min-height:54px;"></textarea>
 
       <label for="fDesc">详细描述 (Description)</label>
       <textarea id="fDesc"></textarea>
 
-      <label>产品图片（支持一次性多选、自动排序、点击图片放大）</label>
+      <label>产品图片（最多 8 张：可分批选图、填路径、调序、点图放大缩放）</label>
       <div class="img-toolbar">
         <input type="file" id="multiImgInput" accept="image/*" multiple style="display:none;" />
-        <button type="button" class="b-blue" id="pickImgsBtn">一次性选择多张图片</button>
-        <button type="button" class="b-amber" id="sortImgsBtn">按名称自动排序</button>
-        <button type="button" class="b-gray" id="resetSpecBtn">填入标准参数模板</button>
+        <button type="button" class="b-blue" id="pickImgsBtn">选择图片（可多选）</button>
+        <button type="button" class="b-amber" id="sortImgsBtn">按名称排序</button>
+        <button type="button" class="b-gray" id="syncSpecBtn">把上方 MOQ/重量/材质 填入参数模板</button>
       </div>
-      <textarea id="fImgs" placeholder="images/1.jpg&#10;images/2.jpg" style="margin-top:8px;"></textarea>
-      <div id="imgCards" class="img-cards"></div>
+      <div id="slots8" class="slots-8"></div>
 
       <label for="fSpecs">关键参数与包装（每行一条，格式 名称: 值）</label>
       <textarea id="fSpecs" class="spec-ta"></textarea>
     </div>
   </div>
 
-  <div id="zoomModal" class="zoom-bg" title="点击关闭（滚轮或点击图片可缩放）">
-    <img id="zoomImg" src="" alt="放大预览" />
+  <div id="zoomModal" class="zoom-bg">
+    <div class="zoom-bar">
+      <button type="button" class="b-gray" id="zoomOutBtn">缩小 (-)</button>
+      <button type="button" class="b-gray" id="zoomInBtn">放大 (+)</button>
+      <button type="button" class="b-amber" id="zoomResetBtn">100% 还原</button>
+      <button type="button" class="b-red" id="zoomCloseBtn">关闭</button>
+    </div>
+    <div class="zoom-stage" id="zoomStage">
+      <img id="zoomImg" src="" alt="放大预览" />
+    </div>
+  </div>
+
+  <div id="jsonModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>导入 / 查看 data.json</strong>
+        <button type="button" class="b-gray" id="closeJsonBtn">关闭</button>
+      </div>
+      <textarea id="jsonTa"></textarea>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="b-blue" id="applyJsonBtn">应用 JSON</button>
+      </div>
+    </div>
   </div>
 
   <script>
     (function () {
+      const MAX_IMGS = 8;
       const SPEC_TEMPLATE = [
         "=== Key attributes ===",
+        "MOQ:",
         "Material:",
         "Style:",
         "Decoration:",
@@ -136,7 +375,7 @@
         "Place of Origin:",
         "Model Number:",
         "Size:",
-        "Unit Weight:",
+        "Unit Weight (克重):",
         "Custom Mold:",
         "Sample Type:",
         "=== Packaging and delivery ===",
@@ -144,11 +383,13 @@
         "Package / Specification:",
         "Quantity Per Carton:",
         "Carton Size:",
-        "Net Weight:",
-        "Gross Weight:"
+        "Net Weight (净重):",
+        "Gross Weight (毛重):"
       ].join("\n");
 
       let db = { categories: [] }, ci = 0, pi = 0;
+      let currentSlots = Array(MAX_IMGS).fill("");
+      let localPreviewMap = {};
 
       function norm() {
         if (!Array.isArray(db.categories)) db.categories = [];
@@ -156,6 +397,27 @@
           db.categories.push({ name: "Category " + (db.categories.length + 1), description: "", image: "", products: [] });
         }
         db.categories.forEach(c => { if (!Array.isArray(c.products)) c.products = []; });
+      }
+
+      function natCompare(a, b) {
+        return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+      }
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&")
+          .replace(/"/g, """)
+          .replace(/</g, "<")
+          .replace(/>/g, ">");
+      }
+
+      function findAttrVal(rows, keys) {
+        if (!Array.isArray(rows)) return "";
+        for (const r of rows) {
+          const lbl = String((r && (r.label || r.key)) || "").toLowerCase();
+          if (keys.some(k => lbl.includes(k))) return String((r && (r.value || r.val)) || "");
+        }
+        return "";
       }
 
       function buildSpecText(prod) {
@@ -191,79 +453,106 @@
         return { keyAttributes, packagingAndDelivery };
       }
 
-      function getImgList() {
-        return document.getElementById("fImgs").value
-          .split(/\r?\n/)
-          .map(s => s.trim())
-          .filter(Boolean);
+      function upsertLine(text, labelPrefix, val) {
+        if (!val) return text;
+        const lines = (text || SPEC_TEMPLATE).split(/\r?\n/);
+        let found = false;
+        const next = lines.map(l => {
+          if (l.toLowerCase().startsWith(labelPrefix.toLowerCase() + ":")) {
+            found = true;
+            return `${labelPrefix}: ${val}`;
+          }
+          return l;
+        });
+        if (!found) next.splice(1, 0, `${labelPrefix}: ${val}`);
+        return next.join("\n");
       }
 
-      function setImgList(arr) {
-        document.getElementById("fImgs").value = arr.join("\n");
-        renderImgCards(arr);
+      function getPreviewSrc(pathVal) {
+        if (!pathVal) return "";
+        return localPreviewMap[pathVal] || pathVal;
       }
 
-      function renderImgCards(list) {
-        const wrap = document.getElementById("imgCards");
-        wrap.innerHTML = (list || []).map((src, idx) => `
-          <div class="img-tile">
-            <img src="${src.replace(/"/g, "&quot;")}" alt="图${idx + 1}" onclick="openZoom('${src.replace(/'/g, "\\'")}')" onerror="this.style.opacity='0.35'" />
-            <div class="img-name">#${idx + 1} ${src}</div>
-            <div class="img-ops">
-              <button type="button" class="b-gray" onclick="moveImg(${idx}, -1)">↑</button>
-              <button type="button" class="b-gray" onclick="moveImg(${idx}, 1)">↓</button>
-              <button type="button" class="b-red" onclick="removeImg(${idx})">删</button>
+      function renderSlots8() {
+        const wrap = document.getElementById("slots8");
+        wrap.innerHTML = currentSlots.map((src, idx) => {
+          const preview = getPreviewSrc(src);
+          return `
+            <div class="slot-card">
+              <div class="slot-top">
+                <span>图 ${idx + 1}${idx === 0 ? "（主图）" : ""}</span>
+                <span>${src ? "已填" : "空"}</span>
+              </div>
+              ${src
+                ? `<img class="slot-thumb" src="${esc(preview)}" alt="图${idx + 1}" onclick="openZoom('${esc(preview).replace(/'/g, "\\'")}')" onerror="this.style.opacity='0.35'" />`
+                : `<div class="slot-empty">空位 ${idx + 1}</div>`
+              }
+              <input type="text" placeholder="images/${idx + 1}.jpg" value="${esc(src)}" oninput="setSlot(${idx}, this.value)" />
+              <div class="slot-ops">
+                <button type="button" class="b-gray" onclick="moveSlot(${idx}, -1)">↑</button>
+                <button type="button" class="b-gray" onclick="moveSlot(${idx}, 1)">↓</button>
+                <button type="button" class="b-red" onclick="setSlot(${idx}, '')">清空</button>
+              </div>
             </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
-      window.moveImg = (idx, delta) => {
-        const arr = getImgList();
+      window.setSlot = (idx, val) => {
+        currentSlots[idx] = String(val || "").trim();
+        renderSlots8();
+      };
+
+      window.moveSlot = (idx, delta) => {
         const target = idx + delta;
-        if (target < 0 || target >= arr.length) return;
-        const tmp = arr[idx];
-        arr[idx] = arr[target];
-        arr[target] = tmp;
-        setImgList(arr);
+        if (target < 0 || target >= MAX_IMGS) return;
+        const tmp = currentSlots[idx];
+        currentSlots[idx] = currentSlots[target];
+        currentSlots[target] = tmp;
+        renderSlots8();
       };
 
-      window.removeImg = (idx) => {
-        const arr = getImgList();
-        arr.splice(idx, 1);
-        setImgList(arr);
-      };
-
-      // 放大查看与缩放
       const zoomModal = document.getElementById("zoomModal");
       const zoomImg = document.getElementById("zoomImg");
+      const zoomStage = document.getElementById("zoomStage");
       let zoomScale = 1;
+
+      function applyZoom() {
+        zoomScale = Math.min(4, Math.max(0.4, Number(zoomScale.toFixed(2))));
+        zoomImg.style.transform = `scale(${zoomScale})`;
+      }
+
       window.openZoom = (src) => {
         if (!src) return;
         zoomScale = 1;
-        zoomImg.style.transform = "scale(1)";
+        applyZoom();
         zoomImg.src = src;
         zoomModal.classList.add("open");
       };
-      zoomImg.addEventListener("click", (e) => {
-        e.stopPropagation();
-        zoomScale = zoomScale > 1 ? 1 : 1.8;
-        zoomImg.style.transform = `scale(${zoomScale})`;
-      });
-      zoomModal.addEventListener("click", () => zoomModal.classList.remove("open"));
+
+      document.getElementById("zoomInBtn").onclick = () => { zoomScale += 0.25; applyZoom(); };
+      document.getElementById("zoomOutBtn").onclick = () => { zoomScale -= 0.25; applyZoom(); };
+      document.getElementById("zoomResetBtn").onclick = () => { zoomScale = 1; applyZoom(); };
+      document.getElementById("zoomCloseBtn").onclick = () => zoomModal.classList.remove("open");
+      zoomStage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        zoomScale += e.deltaY < 0 ? 0.2 : -0.2;
+        applyZoom();
+      }, { passive: false });
 
       function draw() {
         norm();
         const sel = document.getElementById("catSel");
-        sel.innerHTML = db.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${c.name || "未命名"}</option>`).join("");
+        sel.innerHTML = db.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${esc(c.name || "未命名")}</option>`).join("");
         sel.value = String(ci);
+
         const cat = db.categories[ci];
         document.getElementById("catName").value = cat.name || "";
         document.getElementById("catDesc").value = cat.description || "";
 
         if (pi >= cat.products.length) pi = 0;
         document.getElementById("pList").innerHTML = cat.products.map((p, i) =>
-          `<div class="item ${i === pi ? "active" : ""}" onclick="pickP(${i})"><span>${p.title || "产品 " + (i + 1)}</span><span>${p.pinned ? "★置顶" : ""}</span></div>`
+          `<div class="item ${i === pi ? "active" : ""}" onclick="pickP(${i})"><span>${esc(p.title || ("产品 " + (i + 1)))}</span><span>${p.pinned ? "★置顶" : ""}</span></div>`
         ).join("") || "<small style='color:#64748b'>暂无产品</small>";
 
         const p = cat.products[pi];
@@ -274,8 +563,16 @@
         document.getElementById("fSum").value = p ? (p.summary || "") : "";
         document.getElementById("fDesc").value = p ? (p.description || "") : "";
 
-        const imgs = p ? (Array.isArray(p.images) ? p.images : (p.image ? [p.image] : [])) : [];
-        setImgList(imgs);
+        const keyRows = (p && Array.isArray(p.keyAttributes)) ? p.keyAttributes : [];
+        document.getElementById("fMoq").value = (p && p.moq) || findAttrVal(keyRows, ["moq"]);
+        document.getElementById("fUnitWeight").value = (p && p.unitWeight) || findAttrVal(keyRows, ["weight", "克重"]);
+        document.getElementById("fSize").value = (p && p.size) || findAttrVal(keyRows, ["size", "尺寸"]);
+        document.getElementById("fMaterial").value = (p && p.material) || findAttrVal(keyRows, ["material", "材质"]);
+
+        const rawImgs = p ? (Array.isArray(p.images) ? p.images : (p.image ? [p.image] : [])) : [];
+        currentSlots = Array(MAX_IMGS).fill("").map((_, idx) => rawImgs[idx] || "");
+        renderSlots8();
+
         document.getElementById("fSpecs").value = buildSpecText(p);
       }
 
@@ -283,31 +580,39 @@
       document.getElementById("catSel").onchange = e => { ci = +e.target.value || 0; pi = 0; draw(); };
       document.getElementById("catName").oninput = e => { norm(); db.categories[ci].name = e.target.value; };
       document.getElementById("catDesc").oninput = e => { norm(); db.categories[ci].description = e.target.value; };
-      document.getElementById("fImgs").oninput = () => renderImgCards(getImgList());
-      document.getElementById("resetSpecBtn").onclick = () => { document.getElementById("fSpecs").value = SPEC_TEMPLATE; };
 
-      // 一次性多选图片并自动排序
+      document.getElementById("syncSpecBtn").onclick = () => {
+        let txt = document.getElementById("fSpecs").value;
+        txt = upsertLine(txt, "MOQ", document.getElementById("fMoq").value.trim());
+        txt = upsertLine(txt, "Unit Weight (克重)", document.getElementById("fUnitWeight").value.trim());
+        txt = upsertLine(txt, "Size", document.getElementById("fSize").value.trim());
+        txt = upsertLine(txt, "Material", document.getElementById("fMaterial").value.trim());
+        document.getElementById("fSpecs").value = txt;
+      };
+
       const fileInput = document.getElementById("multiImgInput");
       document.getElementById("pickImgsBtn").onclick = () => fileInput.click();
       fileInput.onchange = (e) => {
-        const files = Array.from(e.target.files || []);
+        const files = Array.from(e.target.files || []).sort((a, b) => natCompare(a.name, b.name));
         if (!files.length) return;
-        files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-        const existing = getImgList();
-        const added = files.map(f => "images/" + f.name);
-        const merged = [...new Set([...existing, ...added])].sort((a, b) =>
-          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
-        );
-        setImgList(merged);
+        let fIdx = 0;
+        for (let i = 0; i < MAX_IMGS && fIdx < files.length; i++) {
+          const f = files[fIdx];
+          const pathStr = "images/" + f.name;
+          localPreviewMap[pathStr] = URL.createObjectURL(f);
+          if (!currentSlots[i]) {
+            currentSlots[i] = pathStr;
+          }
+          fIdx++;
+        }
         fileInput.value = "";
-        alert(`已添加 ${files.length} 张图片路径（images/文件名）并按名称自动排序；请确保这些图片已上传到仓库 images/ 文件夹。`);
+        renderSlots8();
       };
 
       document.getElementById("sortImgsBtn").onclick = () => {
-        const sorted = [...getImgList()].sort((a, b) =>
-          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
-        );
-        setImgList(sorted);
+        const filled = currentSlots.filter(Boolean).sort(natCompare);
+        currentSlots = Array(MAX_IMGS).fill("").map((_, i) => filled[i] || "");
+        renderSlots8();
       };
 
       document.getElementById("addBtn").onclick = () => {
@@ -335,39 +640,14 @@
       document.getElementById("saveBtn").onclick = () => {
         norm();
         const cat = db.categories[ci];
-        const imgs = getImgList();
+        const imgs = currentSlots.map(s => s.trim()).filter(Boolean).slice(0, MAX_IMGS);
         const specs = parseSpecText(document.getElementById("fSpecs").value);
+
+        const moq = document.getElementById("fMoq").value.trim();
+        const unitWeight = document.getElementById("fUnitWeight").value.trim();
+        const size = document.getElementById("fSize").value.trim();
+        const material = document.getElementById("fMaterial").value.trim();
+
         const item = {
           title: document.getElementById("fTitle").value.trim(),
-          subcategory: document.getElementById("fSub").value.trim(),
-          pinned: document.getElementById("fPin").checked,
-          summary: document.getElementById("fSum").value.trim(),
-          description: document.getElementById("fDesc").value.trim(),
-          image: imgs[0] || "",
-          images: imgs,
-          keyAttributes: specs.keyAttributes,
-          packagingAndDelivery: specs.packagingAndDelivery
-        };
-        if (cat.products[pi]) cat.products[pi] = Object.assign({}, cat.products[pi], item);
-        else { cat.products.push(item); pi = cat.products.length - 1; }
-        draw();
-        alert("已保存当前产品修改，记得点右上角「下载 data.json」更新仓库。");
-      };
-
-      document.getElementById("dlBtn").onclick = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-        a.download = "data.json";
-        a.click();
-      };
-
-      function loadRemote() {
-        fetch("/data.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d) db = d; draw(); }).catch(() => draw());
-      }
-      document.getElementById("loadBtn").onclick = loadRemote;
-      draw();
-      loadRemote();
-    })();
-  </script>
-</body>
-</html>
+          subcategory: document.getElementById("

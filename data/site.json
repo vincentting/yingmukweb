@@ -1,12 +1,6 @@
 {
-  "site_title": "YINGMUK",
-  "nav_items": [
-    { "label": "首页", "url": "index.html" },
-    { "label": "左侧栏", "url": "left-sidebar.html" },
-    { "label": "右侧栏", "url": "right-sidebar.html" },
-    { "label": "无侧边栏", "url": "no-sidebar.html" }
-  ],
-  "hero_heading": "Hi. This is YINGMUK.",
+  "site_title": "Yuyu Toys",
+  "hero_heading": "Welcome",
   "hero_subtext": "全新模板已上线，可在后台直接可视化修改文案与图片。",
   "hero_button_text": "立即查看",
   "hero_button_link": "#main",
@@ -14,7 +8,7 @@
     {
       "title": "产品分类一",
       "subtitle": "核心主打系列",
-      "image": "/images/pic01.jpg",
+      "image": "/images/40509635d6d22b035169233a548af736-1.png",
       "description": "在这里填写产品特点与介绍。",
       "link": "left-sidebar.html"
     },
@@ -33,7 +27,5 @@
       "link": "no-sidebar.html"
     }
   ],
-  "main_heading": "关于我们的新站点",
-  "main_text": "所有首页文案、导航与图片均由 Pages CMS 统一管理，保存后自动更新页面。",
   "footer_about": "这里是页脚说明，支持在 Pages CMS 中直接修改。"
 }

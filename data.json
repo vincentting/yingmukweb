@@ -4,7 +4,9 @@
   "brandTagline": "One-stop Toy Center",
   "categories": [
     {
-      "name": "Category 1"
+      "name": "Category 1",
+      "description": "Shoes Pins",
+      "image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg"
     },
     {
       "name": "Category 2"

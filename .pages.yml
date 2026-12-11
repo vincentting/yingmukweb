@@ -1,29 +1,28 @@
 media:
   input: images
   output: /images
-
 content:
   - name: site_config
-    label: 网站首页可视化编辑（导航 / 横幅 / 分类 / 产品 / Contact & Inquire）
+    label: "网站配置可编辑字段（首页 / 导航 / 分类 / 产品 / Contact & Inquire）"
     path: data.json
     type: file
     format: json
     fields:
       - name: site
-        label: 1. 网站标题与顶部导航栏
+        label: "1. 网站基础信息"
         type: object
         fields:
           - name: title
-            label: 网站浏览器标题
+            label: 网站标题
             type: string
           - name: brand
-            label: 品牌名称 / Logo 文字
+            label: 品牌名 / Logo 文字
             type: string
           - name: logo
             label: 品牌 Logo 图片
             type: image
           - name: nav
-            label: 顶部导航菜单
+            label: 导航菜单配置
             type: object
             list: true
             fields:
@@ -31,10 +30,10 @@ content:
                 label: 导航菜单名称
                 type: string
               - name: url
-                label: 跳转链接
+                label: 链接地址
                 type: string
               - name: children
-                label: 下拉子菜单（子集 Item）
+                label: 子菜单 Item
                 type: object
                 list: true
                 fields:
@@ -42,90 +41,87 @@ content:
                     label: 子菜单名称
                     type: string
                   - name: url
-                    label: 子菜单跳转链接
+                    label: 子菜单链接地址
                     type: string
-
       - name: hero
-        label: 2. 首页横幅大图 (Banner)
+        label: "2. 首页首屏大图 (Banner)"
         type: object
         fields:
           - name: title
-            label: 横幅大标题
+            label: 首页大标题
             type: string
           - name: subtitle
-            label: 横幅副标题
+            label: 首页大标题副标题
             type: text
           - name: image
-            label: 横幅大图
+            label: 首页大图
             type: image
           - name: buttonText
-            label: 横幅按钮文字
+            label: 按钮文字
             type: string
           - name: buttonUrl
-            label: 横幅按钮链接
+            label: 按钮链接地址
             type: string
-
       - name: categories
-        label: 3. 产品分类与产品库（1 ~ 6 号分类统一结构）
+        label: "3. 分类（可编辑 1 ~ 6 个分类）"
         type: object
         list: true
         fields:
           - name: name
-            label: 分类名称（Category 1 ~ 6）
+            label: 分类名称（Category 1 ~ 2）
             type: string
           - name: description
-            label: 分类简介
+            label: 分类描述
             type: text
           - name: image
-            label: 分类封面主图
+            label: 分类封面图片
             type: image
           - name: products
-            label: 产品列表（点 + 添加项目 新增产品）
+            label: 产品列表（产品 + 添加更多商品信息）
             type: object
             list: true
             fields:
               - name: pinned
-                label: ★ 置顶推荐（勾选后优先出现在首页 Latest Product）
+                label: "📌 置顶商品（置顶后优先展示在首页 Latest Product）"
                 type: boolean
                 default: false
               - name: title
-                label: 产品名称
+                label: 产品标题
                 type: string
               - name: subcategory
                 label: 子分类
                 type: string
               - name: summary
-                label: 简介 (Summary)
+                label: 摘要 (Summary)
                 type: text
               - name: description
                 label: 详细描述 (Description)
                 type: text
               - name: image
-                label: 产品主图（第 1 张）
+                label: 产品主图（示意 1 张）
                 type: image
               - name: images
-                label: 更多产品图片（不限张数，点 + 添加项目 连续上传）
+                label: 多张产品图片（不限制张数，产品 + 添加更多图片）
                 type: image
                 list: true
               - name: specsText
-                label: 关键参数与包装（整块留空自己填，格式 名称: 值）
+                label: "规格参数文本（直接复制粘贴，格式示例：每行一项）"
                 type: text
-
       - name: contact
-        label: 4. 网站结尾：About Us 与 Contact & Inquire
+        label: "4. 关于我们 / Contact & Inquire"
         type: object
         fields:
           - name: aboutTitle
             label: About Us 标题
             type: string
           - name: aboutText
-            label: About Us 正文
+            label: About Us 内容
             type: text
           - name: inquireTitle
             label: Contact & Inquire 标题
             type: string
           - name: inquireSubtitle
-            label: 询盘引导语
+            label: 联系副标题
             type: text
           - name: companyName
             label: 公司名称
@@ -140,5 +136,5 @@ content:
             label: 地址
             type: string
           - name: buttonText
-            label: 询盘按钮文字
+            label: 联系按钮文字
             type: string

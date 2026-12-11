@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUYU toys - 产品编辑与置顶</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { border: 0; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .b-blue { background: #0284c7; color: #fff; }
+    .b-green { background: #16a34a; color: #fff; }
+    .b-amber { background: #d97706; color: #fff; }
+    .b-red { background: #dc2626; color: #fff; }
+    .b-gray { background: #e2e8f0; color: #0f172a; }
+
+    .wrap { max-width: 1120px; margin: 18px auto; padding: 0 16px 40px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
+    .card-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin: 10px 0 4px; }
+    label:first-child { margin-top: 0; }
+    input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; }
+    textarea { min-height: 72px; resize: vertical; }
+
+    .pin-row { margin: 12px 0; padding: 10px 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+    .pin-row label { margin: 0; color: #92400e; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .pin-row input { width: 17px; height: 17px; }
+
+    .list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+    .item { padding: 9px 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; background: #f8fafc; }
+    .item.active { border-color: #0284c7; background: #e0f2fe; font-weight: 600; }
+    .pin-tag { background: #f59e0b; color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 999px; }
+
+    .kv { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 6px; margin-bottom: 6px; }
+    .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .thumbs img { width: 68px; height: 68px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 720px; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-box textarea { min-height: 280px; font-family: monospace; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>YUYU toys 产品与置顶管理</h1>
+    <div class="btns">
+      <button type="button" class="b-gray" id="btn-reload">读取线上 data.json</button>
+      <button type="button" class="b-amber" id="btn-import">导入/查看 JSON</button>
+      <button type="button" class="b-green" id="btn-download">下载 data.json</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div>
+      <div class="card">
+        <div class="card-hd">分类（6 个）</div>
+        <label for="cat-sel">选择分类</label>
+        <select id="cat-sel"></select>
+        <label for="cat-name">分类名称</label>
+        <input type="text" id="cat-name" />
+        <label for="cat-desc">分类简介</label>
+        <textarea id="cat-desc" style="min-height:54px;"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>产品列表</span>
+          <button type="button" class="b-green" id="btn-add" style="padding:4px 9px;font-size:0.78rem;">+ 新增</button>
+        </div>
+        <div id="prod-list" class="list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span id="ed-title">编辑产品</span>
+        <div class="btns">
+          <button type="button" class="b-red" id="btn-del">删除</button>
+          <button type="button" class="b-green" id="btn-save">保存修改</button>
+        </div>
+      </div>
+
+      <div class="pin-row">
+        <label for="f-pin">
+          <input type="checkbox" id="f-pin" />
+          <span>★ 置顶推荐（勾选后优先出现在首页 Latest Product）</span>
+        </label>
+      </div>
+
+      <label for="f-title">产品名称</label>
+      <input type="text" id="f-title" />
+
+      <label for="f-sub">子分类</label>
+      <input type="text" id="f-sub" />
+
+      <label for="f-sum">卡片简介 (Summary)</label>
+      <textarea id="f-sum" style="min-height:56px;"></textarea>
+
+      <label for="f-desc">详细描述 (Description)</label>
+      <textarea id="f-desc"></textarea>
+
+      <label for="f-imgs">图片地址（每行一个，第一张为主图）</label>
+      <textarea id="f-imgs" placeholder="images/1.jpg
+images/2.jpg"></textarea>
+      <div id="thumbs" class="thumbs"></div>
+
+      <label>
+        核心参数 (Key attributes)
+        <button type="button" class="b-gray" id="btn-add-attr" style="padding:2px 8px;font-size:0.75rem;margin-left:6px;">+ 添加行</button>
+      </label>
+      <div id="attr-box"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>data.json 源码</strong>
+        <button type="button" class="b-gray" id="btn-close">关闭</button>
+      </div>
+      <textarea id="modal-ta"></textarea>
+      <div style="text-align:right;">
+        <button type="button" class="b-blue" id="btn-apply">应用 JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let data = { categories: [] };
+      let cIdx = 0;
+      let pIdx = 0;
+
+      const initEmptyCats = () => {
+        if (!Array.isArray(data.categories)) data.categories = [];
+        while (data.categories.length < 6) {
+          data.categories.push({ name: `Category ${data.categories.length + 1}`, description: "", image: "", products: [] });
+        }
+        data.categories.forEach((c) => { if (!Array.isArray(c.products)) c.products = []; });
+      };
+
+      const isPinned = (p) => Boolean(p && (p.pinned || p.featured || p.isLatest));
+
+      const renderAttrs = (rows) => {
+        const box = document.getElementById("attr-box");
+        box.innerHTML = (rows || []).map((r) => `
+          <div class="kv">
+            <input type="text" class="ak" placeholder="参数名" value="${(r.label || r.key || "").replace(/"/g, """)}" />
+            <input type="text" class="av" placeholder="参数值" value="${(r.value || r.val || "").replace(/"/g, """)}" />
+            <button type="button" class="b-gray rm" style="padding:6px 9px;">✕</button>
+          </div>
+        `).join("");
+        box.querySelectorAll(".rm").forEach((b) => b.addEventListener("click", () => b.parentElement.remove()));
+      };
+
+      const readAttrs = () => {
+        const out = [];
+        document.querySelectorAll("#attr-box .kv").forEach((row) => {
+          const label = row.querySelector(".ak").value.trim();
+          const value = row.querySelector(".av").value.trim();
+          if (label || value) out.push({ label, value });
+        });
+        return out;
+      };
+
+      const renderThumbs = (list) => {
+        document.getElementById("thumbs").innerHTML = (list || [])
+          .map((u) => `<img src="${u.replace(/"/g, """)}" onerror="this.style.opacity='0.3'" />`)
+          .join("");
+      };
+
+      const renderAll = () => {
+        initEmptyCats();
+        const sel = document.getElementById("cat-sel");
+        sel.innerHTML = data.categories.slice(0, 6).map((c, i) => `<option value="${i}">${i + 1}. ${c.name || "未命名"}</option>`).join("");
+        sel.value = String(cIdx);
+
+        const cat = data.categories[cIdx];
+        document.getElementById("cat-name").value = cat.name || "";
+        document.getElementById("cat-desc").value = cat.description || "";
+
+        if (pIdx >= cat.products.length) pIdx = 0;
+        document.getElementById("prod-list").innerHTML = cat.products.map((p, i) => `
+          <div class="item ${i === pIdx ? "active" : ""}" data-i="${i}">
+            <span>${p.title || `产品 ${i + 1}`}</span>
+            ${isPinned(p) ? '<span class="pin-tag">★ 置顶</span>' : ""}
+          </div>
+        `).join("") || '<div style="color:#64748b;font-size:0.82rem;">暂无产品</div>';
+
+        document.querySelectorAll("#prod-list .item").forEach((el) => {
+          el.addEventListener("click", () => { pIdx = +el.dataset.i || 0; renderAll(); });
+        });
+
+        const prod = cat.products[pIdx];
+        document.getElementById("ed-title").textContent = prod ? `编辑：${prod.title || ""}` : "编辑产品";
+        document.getElementById("f-pin").checked = isPinned(prod);
+        document.getElementById("f-title").value = prod ? (prod.title || "") : "";
+        document.getElementById("f-sub").value = prod ? (prod.subcategory || "") : "";
+        document.getElementById("f-sum").value = prod ? (prod.summary || "") : "";
+        document.getElementById("f-desc").value = prod ? (prod.description || "") : "";
+
+        const imgs = prod ? (Array.isArray(prod.images) ? prod.images : (prod.image ? [prod.image] : [])) : [];
+        document.getElementById("f-imgs").value = imgs.join("\n");
+        renderThumbs(imgs);
+        renderAttrs(prod ? (prod.keyAttributes || prod.attributes || []) : []);
+      };
+
+      const syncCat = () => {
+        const cat = data.categories[cIdx];
+        if (!cat) return;
+        cat.name = document.getElementById("cat-name").value.trim();
+        cat.description = document.getElementById("cat-desc").value.trim();
+      };
+
+      document.getElementById("cat-sel").addEventListener("change", (e) => { syncCat(); cIdx = +e.target.value || 0; pIdx = 0; renderAll(); });
+      document.getElementById("cat-name").addEventListener("input", syncCat);
+      document.getElementById("cat-desc").addEventListener("input", syncCat);
+      document.getElementById("f-imgs").addEventListener("input", (e) => {
+        renderThumbs(e.target.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean));
+      });
+      document.getElementById("btn-add-attr").addEventListener("click", () => {
+        const cur = readAttrs();
+        cur.push({ label: "", value: "" });
+        renderAttrs(cur);
+      });
+
+      document.getElementById("btn-add").addEventListener("click", () => {
+        syncCat();
+        const cat = data.categories[cIdx];
+        cat.products.push({ title: `New Product ${cat.products.length + 1}`, subcategory: cat.name || "", pinned: false, summary: "", description: "", images: [], keyAttributes: [] });
+        pIdx = cat.products.length - 1;
+        renderAll();
+      });
+
+      document.getElementById("btn-del").addEventListener("click", () => {
+        const cat = data.categories[cIdx];
+        if (!cat || !cat.products[pIdx]) return;
+        cat.products.splice(pIdx, 1);
+        renderAll();
+      });
+
+      document.getElementById("btn-save").addEventListener("click", () => {
+        syncCat();
+        const cat = data.categories[cIdx];
+        const imgs = document.getElementById("f-imgs").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        const item = {
+          title: document.getElementById("f-title").value.trim(),
+          subcategory: document.getElementById("f-sub").value.trim(),
+          pinned: document.getElementById("f-pin").checked,
+          summary: document.getElementById("f-sum").value.trim(),
+          description: document.getElementById("f-desc").value.trim(),
+          image: imgs[0] || "",
+          images: imgs,
+          keyAttributes: readAttrs()
+        };
+        if (cat.products[pIdx]) cat.products

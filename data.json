@@ -1,116 +1,31 @@
 {
+  "siteTitle": "Yuyu Toys Collection",
+  "logoText": "Yuyu",
+  "brandTagline": "One-stop Toy Center",
   "categories": [
     {
-      "name": "Category 1",
-      "description": "",
-      "image": "",
-      "products": []
+      "name": "Category 1"
     },
     {
-      "name": "Category 2",
-      "description": "",
-      "image": "",
-      "products": []
+      "name": "Category 2"
     },
     {
-      "name": "Category 3",
-      "description": "",
-      "image": "",
-      "products": []
+      "name": "Category 3"
     },
     {
-      "name": "Category 4",
-      "description": "",
-      "image": "",
-      "products": []
+      "name": "Category 4"
     },
     {
-      "name": "Category 5",
-      "description": "",
-      "image": "",
-      "products": []
+      "name": "Category 5"
     },
     {
       "name": "Category 6",
-      "description": "",
-      "image": "",
       "products": [
         {
-          "title": "3D POPCORN PENS",
           "subcategory": "PEN",
-          "pinned": false,
-          "summary": "LATEST",
-          "description": "",
-          "image": "",
-          "images": [],
-          "keyAttributes": [
-            {
-              "label": "Material",
-              "value": ""
-            },
-            {
-              "label": "Style",
-              "value": ""
-            },
-            {
-              "label": "Decoration",
-              "value": ""
-            },
-            {
-              "label": "Gender",
-              "value": ""
-            },
-            {
-              "label": "Place of Origin",
-              "value": ""
-            },
-            {
-              "label": "Model Number",
-              "value": ""
-            },
-            {
-              "label": "Size",
-              "value": ""
-            },
-            {
-              "label": "Unit Weight",
-              "value": ""
-            },
-            {
-              "label": "Custom Mold",
-              "value": ""
-            },
-            {
-              "label": "Sample Type",
-              "value": ""
-            }
-          ],
-          "packagingAndDelivery": [
-            {
-              "label": "Selling Units",
-              "value": ""
-            },
-            {
-              "label": "Package / Specification",
-              "value": ""
-            },
-            {
-              "label": "Quantity Per Carton",
-              "value": ""
-            },
-            {
-              "label": "Carton Size",
-              "value": ""
-            },
-            {
-              "label": "Net Weight",
-              "value": ""
-            },
-            {
-              "label": "Gross Weight",
-              "value": ""
-            }
-          ]
+          "title": "3D POPCORN PENS",
+          "specs": "=== Key attributes ===\nMaterial: \nStyle: \nDecoration: \nGender: \nPlace of Origin: \nModel Number: \nSize: \nUnit Weight: \nCustom Mold: \nSample Type: \n=== Packaging and delivery ===\nSelling Units: \nPackage / Specification: \nQuantity Per Carton: \nCarton Size: \nNet Weight: \nGross Weight: \nMOQ: \nLead Time: \nPayment Terms: \nPort: \n",
+          "summary": "LATEST"
         }
       ]
     }

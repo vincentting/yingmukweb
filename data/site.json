@@ -89,16 +89,22 @@
   ],
   "product_shoot_categories": [
     {
-      "category_name": "Shoot 01",
-      "category_image": "/images/shoot1.jpg",
+      "category_name": "shoes charms",
+      "category_image": "/images/Ha30c4f0e31a24060b29f974683b9b517t.png",
       "category_desc": "实拍图集 1",
       "sub_categories": [
         {
-          "sub_name": "子分类 1-A",
-          "product_title": "实拍样品 101",
-          "product_image": "/images/shoot1.jpg",
+          "sub_name": "authorized",
+          "product_title": "ip",
+          "product_image": "/images/ScreenShot_2026-03-20_150953_311.png",
           "parameters": "编号：S-101；表面处理：哑光/亮面可选；重量：约 35g；支持定制 Logo",
           "description": "自然光实拍展示，点击图片可放大查看纹理与细节。"
+        },
+        {
+          "sub_name": "assortment",
+          "product_title": "pin",
+          "product_image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg",
+          "parameters": "moq 1000pcs"
         }
       ]
     },

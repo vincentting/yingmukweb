@@ -1,23 +1,53 @@
 {
   "social_links": [
-    { "platform": "Facebook", "url": "https://facebook.com" },
-    { "platform": "Instagram", "url": "https://instagram.com" },
-    { "platform": "TikTok", "url": "https://tiktok.com" },
-    { "platform": "YouTube", "url": "https://youtube.com" },
-    { "platform": "WhatsApp", "url": "https://wa.me/8613800000000" }
+    {
+      "platform": "Facebook",
+      "url": "https://facebook.com"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "platform": "TikTok",
+      "url": "https://tiktok.com"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://youtube.com"
+    },
+    {
+      "platform": "WhatsApp",
+      "url": "https://wa.me/8613800000000"
+    }
   ],
-  "logo_image": "",
-  "site_name": "YOYO TOY",
+  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
+  "site_name": "Yuyu Toys",
   "nav_links": [
-    { "label": "Home", "url": "#home" },
-    { "label": "About Us", "url": "#about" },
-    { "label": "Products", "url": "#products" },
-    { "label": "News", "url": "#news" },
-    { "label": "Contact", "url": "#contact" }
+    {
+      "label": "Home",
+      "url": "#home"
+    },
+    {
+      "label": "About Us",
+      "url": "#about"
+    },
+    {
+      "label": "Products",
+      "url": "#products"
+    },
+    {
+      "label": "News",
+      "url": "#news"
+    },
+    {
+      "label": "Contact",
+      "url": "#contact"
+    }
   ],
   "banner_slides": [
     {
-      "image": "",
+      "image": "/images/6bdd3637-ac58-4c22-80a0-36caebd44ce9 (1).png",
       "title": "New Collection 2026",
       "subtitle": "Custom designs & fast OEM/ODM sample turnaround",
       "link_text": "Explore Products",
@@ -25,7 +55,7 @@
     }
   ],
   "products_entry_banner": {
-    "image": "",
+    "image": "/images/40509635d6d22b035169233a548af736-1.png",
     "title": "Explore Our Full Product Catalog",
     "subtitle": "Click anywhere on this banner to enter the Products Center"
   },
@@ -34,31 +64,28 @@
     "content": "We specialize in creative product development, strict quality control, and global export supply with flexible OEM/ODM customization."
   },
   "inquiry_section": {
-    "bg_image": "",
+    "bg_image": "/images/6e790fbd1a0166e5b40338d024628330.jpg",
     "heading": "Need Custom Samples or Bulk Quotation?",
     "button_text": "Inquiry Now",
-    "quick_email": "info@yingmuk.com",
-    "form_endpoint": ""
+    "quick_email": "info@yingmuk.com"
   },
   "news_list": [
     {
       "date": "2026-12",
       "title": "2026 New Product Catalog Launched",
-      "image": "",
       "summary": "Browse our latest arrivals, specifications, and custom packaging options online."
     },
     {
       "date": "2026-12",
       "title": "Fast Sample Development Service",
-      "image": "",
       "summary": "Send us your artwork or specifications for rapid prototyping and competitive factory pricing."
     }
   ],
   "footer_contact": {
-    "footer_logo": "",
-    "company_name": "YOYO TOY",
+    "footer_logo": "/images/66d0f0ef-6c35-492d-b4cb-9fc09193eae6.png",
+    "company_name": "Yuyu toys",
     "address": "Fujian, China",
-    "phone": "+86 / WhatsApp / WeChat",
+    "phone": "+86 -13958635635",
     "email": "info@yingmuk.com",
     "extra_info": "© 2026 YOYO TOY. All rights reserved."
   }

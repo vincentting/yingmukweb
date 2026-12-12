@@ -4,197 +4,219 @@ media:
 
 content:
   - name: site_config
-    label: 全站首页与基础设置
+    label: Site Settings & Homepage
     path: data/site.json
     type: file
     fields:
       - name: social_links
-        label: 顶部社媒图标链接
+        label: Top Social Media Links
         type: object
         list: true
         fields:
           - name: platform
-            label: 平台名称
+            label: Platform Name
             type: string
           - name: url
-            label: 跳转链接
+            label: URL
             type: string
       - name: logo_image
-        label: 顶部 Logo 图片
+        label: Header Logo Image
         type: image
       - name: site_name
-        label: 网站名称
+        label: Site Name
         type: string
       - name: nav_links
-        label: 导航栏（Home / About Us / Products / News / Contact）
+        label: Navigation Menu (5 Items)
         type: object
         list: true
         fields:
           - name: label
-            label: 导航名称
+            label: Label
             type: string
           - name: url
-            label: 跳转链接
+            label: Link
             type: string
       - name: banner_slides
-        label: 横幅轮播图
+        label: Hero Carousel Banners
         type: object
         list: true
         fields:
           - name: image
-            label: 轮播图片
+            label: Banner Image
             type: image
           - name: title
-            label: 标题
+            label: Heading
             type: string
           - name: subtitle
-            label: 副标题
+            label: Subheading
             type: string
           - name: link_text
-            label: 按钮文字
+            label: Button Text
             type: string
           - name: link_url
-            label: 按钮链接
+            label: Button URL
+            type: string
+      - name: products_entry_banner
+        label: Homepage Products Center Entry Image (Click to Enter)
+        type: object
+        fields:
+          - name: image
+            label: Entry Banner Image
+            type: image
+          - name: title
+            label: Overlay Title (Optional)
+            type: string
+          - name: subtitle
+            label: Overlay Subtitle (Optional)
             type: string
       - name: about_section
-        label: About Us 板块
+        label: About Us Section
         type: object
         fields:
           - name: title
-            label: 标题
+            label: Title
             type: string
           - name: content
-            label: 介绍内容
+            label: Content
             type: text
       - name: inquiry_section
-        label: 询盘板块
+        label: Inquiry Banner Section
         type: object
         fields:
           - name: bg_image
-            label: 背景图片
+            label: Background Image
             type: image
           - name: heading
-            label: 提示标题
+            label: Heading
             type: string
           - name: button_text
-            label: 按钮文字
+            label: Button Text
             type: string
           - name: quick_email
-            label: 接收邮箱
+            label: Receiver Email
             type: string
           - name: form_endpoint
-            label: 表单提交接口（可选）
+            label: Form Endpoint URL (Optional)
             type: string
       - name: news_list
-        label: News 新闻动态
+        label: News Section
         type: object
         list: true
         fields:
           - name: date
-            label: 日期
+            label: Date
             type: string
           - name: title
-            label: 标题
+            label: Title
             type: string
           - name: image
-            label: 配图
+            label: Image
             type: image
           - name: summary
-            label: 摘要
+            label: Summary
             type: text
       - name: footer_contact
-        label: 底部联系板块
+        label: Footer Contact Section
         type: object
         fields:
           - name: footer_logo
-            label: 底部 Logo
+            label: Footer Logo
             type: image
           - name: company_name
-            label: 公司名称
+            label: Company Name
             type: string
           - name: address
-            label: 地址
+            label: Address
             type: string
           - name: phone
-            label: 电话 / WhatsApp / WeChat
+            label: Phone / WhatsApp / WeChat
             type: string
           - name: email
-            label: 邮箱
+            label: Email
             type: string
           - name: extra_info
-            label: 补充信息
+            label: Extra Info / Copyright
             type: text
 
-  - name: products_catalog
-    label: 产品中心管理（6大分类/多主图/参数/推荐）
-    path: data/products.json
+  - name: product_categories
+    label: Product Categories (6 Categories)
+    path: data/categories.json
     type: file
     fields:
       - name: categories
-        label: 左侧产品分类（建议6个类别，可增减）
+        label: Categories List
         type: object
         list: true
         fields:
           - name: id
-            label: 分类英文标识（如 cat-1，唯一即可）
+            label: Category ID (e.g. cat-1)
             type: string
           - name: name
-            label: 分类显示名称
+            label: Category Name
             type: string
 
-      - name: items
-        label: 产品列表（每行3个卡片，点击进详情）
+  - name: products
+    label: Products (Add / Edit Products)
+    path: content/products
+    type: collection
+    format: json
+    filename: "{fields.sku}.json"
+    view:
+      fields: [title, sku, category_id, latest, recommended]
+    fields:
+      - name: title
+        label: Product Title
+        type: string
+        required: true
+      - name: sku
+        label: Product SKU / ID (Used as filename, e.g. YM-001)
+        type: string
+        required: true
+      - name: category_id
+        label: Category ID (cat-1 to cat-6)
+        type: string
+        default: cat-1
+      - name: short_desc
+        label: Card Short Summary
+        type: text
+      - name: images
+        label: Product Images (Unlimited Batch Upload / Multi-select)
+        type: image
+        options:
+          multiple: true
+      - name: description_lead
+        label: Description Bold Lead Paragraph
+        type: text
+      - name: description_body
+        label: Description Details & Key Features
+        type: rich-text
+      - name: specs
+        label: Product Specifications
         type: object
-        list: true
         fields:
-          - name: id
-            label: 产品编号（如 prod-1，唯一即可）
+          - name: moq
+            label: MOQ
             type: string
-          - name: category_id
-            label: 所属分类标识（对应上方分类 id）
+          - name: weight
+            label: Weight
             type: string
-          - name: title
-            label: 产品标题
+          - name: lead_time
+            label: Lead Time
             type: string
-          - name: short_desc
-            label: 卡片下方简短介绍
-            type: text
-          - name: description
-            label: 详情页完整 Description
-            type: text
-          - name: gallery_images
-            label: 产品主图集（可连续添加多张，不限数量，用于轮播与多图展示）
-            type: object
-            list: true
-            fields:
-              - name: image
-                label: 图片文件
-                type: image
-              - name: caption
-                label: 图片说明（可选）
-                type: string
-          - name: specs
-            label: 产品参数
-            type: object
-            fields:
-              - name: moq
-                label: MOQ（起订量）
-                type: string
-              - name: weight
-                label: 重量（Weight）
-                type: string
-              - name: lead_time
-                label: 货期（Lead Time）
-                type: string
-              - name: size
-                label: 尺寸（Size）
-                type: string
-              - name: carton_spec
-                label: 箱规（Carton Spec）
-                type: string
-              - name: extra_desc
-                label: 补充参数说明
-                type: text
-          - name: recommended
-            label: 是否加入底部 Recommend 推荐系列
-            type: boolean
+          - name: size
+            label: Size
+            type: string
+          - name: carton_spec
+            label: Carton Spec
+            type: string
+          - name: material
+            label: Material / Finish
+            type: string
+      - name: latest
+        label: Show in Homepage "Latest Products"
+        type: boolean
+        default: true
+      - name: recommended
+        label: Show in Bottom "Recommend" Section
+        type: boolean
+        default: true

@@ -12,156 +12,61 @@
       "id": "prod-1",
       "category_id": "cat-1",
       "title": "Product No.1",
-      "short_desc": "卡片下方简介 1：主打款式，支持多色定制。",
-      "description": "这里是 Product No.1 的完整产品描述，可详细介绍材质工艺、适用场景、包装定制与出货标准。",
+      "short_desc": "Featured item with custom color and packaging options.",
+      "description": "Full product description for Product No.1, including craftsmanship, usage scenarios, and customization support.",
       "gallery_images": [
-        { "image": "images/p1.jpg", "caption": "主图 1" },
-        { "image": "images/p2.jpg", "caption": "主图 2" },
-        { "image": "images/p3.jpg", "caption": "主图 3" }
+        { "image": "", "caption": "Main Image 1" },
+        { "image": "", "caption": "Main Image 2" }
       ],
       "specs": {
         "moq": "500 pcs",
         "weight": "45g / pc",
         "lead_time": "10-15 days",
         "size": "12 x 8 x 3 cm",
-        "carton_spec": "200 pcs / carton, 55 x 40 x 35 cm, GW 10.5 kg",
-        "extra_desc": "支持定制 Logo、彩盒包装与打样确认。"
+        "carton_spec": "200 pcs / carton",
+        "extra_desc": "Custom logo and retail packaging available."
       },
+      "latest": true,
       "recommended": true
     },
     {
       "id": "prod-2",
-      "category_id": "cat-1",
+      "category_id": "cat-2",
       "title": "Product No.2",
-      "short_desc": "卡片下方简介 2：高复购热销款。",
-      "description": "这里是 Product No.2 的完整产品描述，适合批量采购与渠道铺货。",
+      "short_desc": "Popular model ready for batch orders.",
+      "description": "Full product description for Product No.2.",
       "gallery_images": [
-        { "image": "images/p2.jpg", "caption": "主图 1" },
-        { "image": "images/p1.jpg", "caption": "主图 2" }
+        { "image": "", "caption": "Main Image 1" }
       ],
       "specs": {
         "moq": "300 pcs",
         "weight": "60g / pc",
         "lead_time": "7-12 days",
         "size": "15 x 10 x 4 cm",
-        "carton_spec": "150 pcs / carton, 50 x 38 x 32 cm, GW 10.0 kg",
-        "extra_desc": "常规色现货充足，定制色可按色卡调配。"
+        "carton_spec": "150 pcs / carton",
+        "extra_desc": "Sample available upon request."
       },
+      "latest": true,
       "recommended": true
     },
     {
       "id": "prod-3",
-      "category_id": "cat-1",
+      "category_id": "cat-3",
       "title": "Product No.3",
-      "short_desc": "卡片下方简介 3：轻巧便携设计。",
-      "description": "这里是 Product No.3 的完整产品描述，结构紧凑，便于运输与陈列。",
+      "short_desc": "Compact design for retail and promotions.",
+      "description": "Full product description for Product No.3.",
       "gallery_images": [
-        { "image": "images/p3.jpg", "caption": "主图 1" }
+        { "image": "", "caption": "Main Image 1" }
       ],
       "specs": {
         "moq": "1000 pcs",
         "weight": "28g / pc",
         "lead_time": "12-18 days",
         "size": "9 x 6 x 2 cm",
-        "carton_spec": "400 pcs / carton, 52 x 36 x 30 cm, GW 12.2 kg",
-        "extra_desc": "适合促销套装、赠品与组合装。"
+        "carton_spec": "400 pcs / carton",
+        "extra_desc": "Strict quality check before shipment."
       },
-      "recommended": false
-    },
-    {
-      "id": "prod-4",
-      "category_id": "cat-2",
-      "title": "Product No.4",
-      "short_desc": "第二分类产品介绍示例。",
-      "description": "第二分类下的详细产品说明，支持多张主图浏览与放大查看细节。",
-      "gallery_images": [
-        { "image": "images/shoot1.jpg", "caption": "实拍主图 1" },
-        { "image": "images/shoot2.jpg", "caption": "实拍主图 2" }
-      ],
-      "specs": {
-        "moq": "500 pcs",
-        "weight": "80g / pc",
-        "lead_time": "15 days",
-        "size": "18 x 12 x 5 cm",
-        "carton_spec": "120 pcs / carton, 60 x 40 x 35 cm, GW 11.0 kg",
-        "extra_desc": "可按客户要求调整配件组合。"
-      },
-      "recommended": true
-    },
-    {
-      "id": "prod-5",
-      "category_id": "cat-3",
-      "title": "Product No.5",
-      "short_desc": "第三分类产品介绍示例。",
-      "description": "第三分类下的详细产品说明。",
-      "gallery_images": [
-        { "image": "images/shoot3.jpg", "caption": "主图 1" }
-      ],
-      "specs": {
-        "moq": "500 pcs",
-        "weight": "50g / pc",
-        "lead_time": "10-14 days",
-        "size": "14 x 9 x 3 cm",
-        "carton_spec": "200 pcs / carton",
-        "extra_desc": "出货前逐批质检。"
-      },
-      "recommended": false
-    },
-    {
-      "id": "prod-6",
-      "category_id": "cat-4",
-      "title": "Product No.6",
-      "short_desc": "第四分类产品介绍示例。",
-      "description": "第四分类下的详细产品说明。",
-      "gallery_images": [
-        { "image": "images/shoot4.jpg", "caption": "主图 1" }
-      ],
-      "specs": {
-        "moq": "600 pcs",
-        "weight": "75g / pc",
-        "lead_time": "14 days",
-        "size": "16 x 11 x 4 cm",
-        "carton_spec": "160 pcs / carton",
-        "extra_desc": "支持 OEM 包装定制。"
-      },
-      "recommended": true
-    },
-    {
-      "id": "prod-7",
-      "category_id": "cat-5",
-      "title": "Product No.7",
-      "short_desc": "第五分类产品介绍示例。",
-      "description": "第五分类下的详细产品说明。",
-      "gallery_images": [
-        { "image": "images/shoot5.jpg", "caption": "主图 1" }
-      ],
-      "specs": {
-        "moq": "500 pcs",
-        "weight": "40g / pc",
-        "lead_time": "10 days",
-        "size": "11 x 7 x 3 cm",
-        "carton_spec": "250 pcs / carton",
-        "extra_desc": "交期稳定。"
-      },
-      "recommended": false
-    },
-    {
-      "id": "prod-8",
-      "category_id": "cat-6",
-      "title": "Product No.8",
-      "short_desc": "第六分类产品介绍示例。",
-      "description": "第六分类下的详细产品说明。",
-      "gallery_images": [
-        { "image": "images/shoot6.jpg", "caption": "主图 1" }
-      ],
-      "specs": {
-        "moq": "500 pcs",
-        "weight": "90g / pc",
-        "lead_time": "15-20 days",
-        "size": "20 x 14 x 5 cm",
-        "carton_spec": "100 pcs / carton",
-        "extra_desc": "支持整柜或拼箱安排。"
-      },
+      "latest": true,
       "recommended": true
     }
   ]

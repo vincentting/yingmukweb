@@ -1,0 +1,19 @@
+{
+  "title": "Classic Series Item 01",
+  "sku": "YM-001",
+  "category_id": "cat-1",
+  "short_desc": "Durable custom design with multi-color options and retail packaging.",
+  "images": [],
+  "description_lead": "Engineered for durability and everyday appeal, this item supports custom Pantone colors, private-label logos, and tailored retail packaging.",
+  "description_body": "<p><strong>Key Features:</strong></p><ul><li>Eco-friendly non-toxic materials compliant with international safety standards</li><li>Custom logo molding, printing, and color matching available</li><li>Fast sample turnaround within 5–7 working days</li><li>Strict pre-shipment inspection for every batch</li></ul>",
+  "specs": {
+    "moq": "500 pcs",
+    "weight": "45g / pc",
+    "lead_time": "10–15 days",
+    "size": "12 x 8 x 3 cm",
+    "carton_spec": "200 pcs / carton, 55 x 40 x 35 cm, GW 10.5 kg",
+    "material": "Eco-friendly PVC / Silicone"
+  },
+  "latest": true,
+  "recommended": true
+}

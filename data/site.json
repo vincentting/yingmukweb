@@ -63,10 +63,10 @@
   ],
   "about_section": {
     "title": "About Us",
-    "content": "我们专注产品开发、供应链整合与海外市场供应，提供灵活的定制方案与稳定交付。"
+    "content": "We create fun, trendy and personalized toys that inspire play and spark imagination. With our own manufacturing capabilities and professional OEM & ODM services, we turn your ideas into unique products."
   },
   "inquiry_section": {
-    "bg_image": "/images/inquiry-bg.jpg",
+    "bg_image": "/images/chatgpt_com_20261212-080943_image.png",
     "heading": "Need Custom Samples or Quotation?",
     "button_text": "Inquiry Now",
     "quick_email": "info@yingmuk.com"
@@ -74,14 +74,14 @@
   "news_list": [
     {
       "date": "2026-12",
-      "title": "新网站与产品展示中心上线",
-      "image": "/images/news1.jpg",
+      "title": "Latest fashion trend",
+      "image": "/images/6bdd3637-ac58-4c22-80a0-36caebd44ce9 (1).png",
       "summary": "我们将持续在这里更新最新产品实拍、展会动态与合作资讯。"
     },
     {
       "date": "2026-12",
       "title": "开放新一批定制打样排期",
-      "image": "/images/news2.jpg",
+      "image": "/images/8a910e6664f114cb96709801681407d4.jpg",
       "summary": "欢迎通过询盘按钮联系我们获取最新目录与报价。"
     }
   ],

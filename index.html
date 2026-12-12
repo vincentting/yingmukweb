@@ -15,130 +15,92 @@
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-    /* 顶部社媒 & 导航 */
+    /* 1. 顶部社媒栏 */
     .topbar { background: #0f172a; color: #f8fafc; padding: 8px 0; font-size: 13px; }
     .topbar-inner { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; }
     .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); transition: 0.2s; }
     .social-pill:hover { background: var(--accent); color: #fff; }
 
-    header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60; }
-    .logo-bar { text-align: center; padding: 16px 0 8px; }
-    .logo-bar img { max-height: 60px; margin: 0 auto; }
+    /* 2. Logo 与 3. 五块导航 */
+    header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+    .logo-bar { text-align: center; padding: 18px 0 10px; }
+    .logo-bar img { max-height: 64px; margin: 0 auto; }
     .logo-text { font-size: 28px; font-weight: 800; letter-spacing: 1px; color: var(--primary); }
-    nav.main-nav { display: flex; justify-content: center; gap: 8px; padding: 8px 0 14px; flex-wrap: wrap; }
-    nav.main-nav a { padding: 7px 16px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
-    nav.main-nav a:hover, nav.main-nav a.active-link { background: var(--accent); color: #fff; }
+    nav.main-nav { display: flex; justify-content: center; gap: 8px; padding: 10px 0 16px; flex-wrap: wrap; }
+    nav.main-nav a { padding: 8px 18px; border-radius: 6px; font-weight: 600; color: var(--text); transition: 0.2s; }
+    nav.main-nav a:hover { background: var(--accent); color: #fff; }
 
-    /* 首页轮播与通用区块 */
-    .hero-slider { position: relative; overflow: hidden; background: #111827; max-height: 500px; }
+    /* 4. 横幅轮播 */
+    .hero-slider { position: relative; overflow: hidden; background: #111827; max-height: 520px; }
     .slide { display: none; position: relative; }
     .slide.active { display: block; }
-    .slide img { width: 100%; height: 480px; object-fit: cover; opacity: 0.82; }
+    .slide img { width: 100%; height: 500px; object-fit: cover; opacity: 0.82; }
     .slide-caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 24px; background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)); }
-    .slide-caption h2 { font-size: 36px; margin-bottom: 10px; }
-    .slide-caption p { font-size: 16px; max-width: 680px; margin-bottom: 18px; }
-    .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; font-size: 14px; }
-    .btn:hover { opacity: 0.92; }
-    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    .btn-secondary:hover { border-color: var(--primary); }
-    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; z-index: 5; }
+    .slide-caption h2 { font-size: 38px; margin-bottom: 10px; }
+    .slide-caption p { font-size: 17px; max-width: 680px; margin-bottom: 18px; }
+    .btn { display: inline-block; padding: 11px 24px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 20px; z-index: 5; }
     .slider-btn.prev { left: 16px; }
     .slider-btn.next { right: 16px; }
     .slider-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
     .slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.5); cursor: pointer; }
     .slider-dots button.active { background: #fff; transform: scale(1.2); }
 
-    section.block { padding: 56px 0; }
-    .block-title { font-size: 26px; font-weight: 700; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    /* 通用区块 */
+    section.block { padding: 64px 0; }
+    .block-title { font-size: 28px; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
 
-    /* 首页可点击图片进入产品中心 */
-    .entry-img-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; margin-bottom: 34px; background: #f1f5f9; }
-    .entry-img-card img { width: 100%; max-height: 360px; object-fit: cover; }
-
-    /* 产品中心布局：左侧6分类 + 右侧3列轮播卡片 */
-    .catalog-layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
-    @media (max-width: 860px) { .catalog-layout { grid-template-columns: 1fr; } }
-
-    .cat-sidebar { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; position: sticky; top: 118px; }
-    .cat-sidebar h3 { font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; padding: 0 8px; }
-    .cat-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 4px; transition: 0.15s; }
-    .cat-btn:hover { background: #f3f4f6; }
-    .cat-btn.active { background: var(--accent); color: #fff; }
-
-    /* 一排3个产品卡片 */
-    .prod-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    @media (max-width: 960px) { .prod-grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .prod-grid-3 { grid-template-columns: 1fr; } }
-
-    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-    .prod-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,0.06); }
-
-    .card-carousel { position: relative; height: 220px; background: #f3f4f6; overflow: hidden; }
-    .card-carousel img { width: 100%; height: 220px; object-fit: cover; cursor: pointer; }
-    .mini-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-    .mini-arrow.prev { left: 8px; }
-    .mini-arrow.next { right: 8px; }
-    .mini-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
-    .mini-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.6); }
-    .mini-dots span.active { background: #fff; }
-
-    .prod-card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-    .prod-card-body h4 { font-size: 16px; margin-bottom: 6px; color: var(--primary); }
-    .prod-card-body p { font-size: 13.5px; color: var(--muted); }
-
-    /* 1 ~ N 序号与 Previous / Next */
-    .seq-bar { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
-    .seq-nums { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .seq-btn { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; font-size: 13px; }
-    .seq-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* 产品详情页 */
-    .detail-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
-    .detail-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .detail-main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
-    @media (max-width: 860px) { .detail-main-grid { grid-template-columns: 1fr; } }
-
-    .detail-stage { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #f8fafc; min-height: 360px; display: flex; align-items: center; justify-content: center; }
-    .detail-stage img { max-height: 440px; width: auto; max-width: 100%; transition: transform 0.25s ease; cursor: zoom-in; }
-    .detail-stage img.zoomed { cursor: zoom-out; }
-    .zoom-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-
-    .multi-gallery-title { font-size: 15px; font-weight: 700; margin: 22px 0 10px; }
-    .multi-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-    .multi-gallery-grid img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
-    .multi-gallery-grid img.selected { border-color: var(--accent); }
-
-    .spec-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
-    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-    .spec-table th { width: 130px; background: #f9fafb; color: #374151; font-weight: 600; }
-
-    .rec-section { margin-top: 44px; padding-top: 32px; border-top: 2px solid var(--border); }
-
+    /* 5. Latest Products（支持置顶） */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card img { width: 100%; height: 220px; object-fit: cover; cursor: pointer; }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .pin-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .sku-tag { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .spec-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; color: #374151; }
+
+    /* 6. Product Shoot（6个起步，可增加，支持子分类、参数、放大缩小） */
+    .shoot-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .shoot-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .shoot-card img { width: 100%; height: 200px; object-fit: cover; }
+    .shoot-card .info { padding: 14px; }
+
+    /* 7. 询盘板块 */
+    .inquiry-banner { position: relative; min-height: 320px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background-size: cover; background-position: center; background-color: #1e293b; }
+    .inquiry-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); }
+    .inquiry-content { position: relative; z-index: 2; padding: 36px 20px; max-width: 720px; }
+    .inquiry-content h2 { font-size: 32px; margin-bottom: 18px; }
+    .inquiry-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline { background: rgba(255,255,255,0.15); border: 1px solid #fff; color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 600; }
+
+    /* 8. News */
     .news-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
     .news-card img { width: 100%; height: 180px; object-fit: cover; }
     .news-card .body { padding: 16px; }
     .news-date { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
 
-    .inquiry-banner { position: relative; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background-size: cover; background-position: center; background-color: #1e293b; }
-    .inquiry-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); }
-    .inquiry-content { position: relative; z-index: 2; padding: 36px 20px; max-width: 720px; }
-    .inquiry-content h2 { font-size: 30px; margin-bottom: 16px; }
-
+    /* 9. 底部联系板块 */
     footer.site-footer { background: #111827; color: #e5e7eb; padding: 48px 0 28px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; align-items: start; }
     .footer-logo img { max-height: 54px; margin-bottom: 12px; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    /* 弹窗 & 图片放大缩小 */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; color: var(--text); border-radius: 12px; max-width: 520px; width: 100%; padding: 24px; position: relative; }
-    .modal-close { position: absolute; top: 14px; right: 16px; background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+    .modal-box { background: #fff; color: var(--text); border-radius: 12px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: #f3f4f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+    .sub-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; background: #fafafa; }
+    .zoom-wrap { overflow: hidden; border-radius: 8px; border: 1px solid var(--border); background: #f3f4f6; text-align: center; margin: 10px 0; }
+    .zoom-wrap img { max-height: 360px; margin: 0 auto; transition: transform 0.25s ease; cursor: zoom-in; }
+    .zoom-wrap img.zoomed { transform: scale(1.85); cursor: zoom-out; }
+    .zoom-controls { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+    .zoom-controls button { padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
     .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
@@ -146,10 +108,12 @@
 </head>
 <body>
 
+  <!-- 1. 顶部社媒图标栏 -->
   <div class="topbar">
     <div class="container topbar-inner" id="cms-social"></div>
   </div>
 
+  <!-- 2. Logo & 3. 五块导航 -->
   <header class="site-header" id="home">
     <div class="container">
       <div class="logo-bar" id="cms-logo"></div>
@@ -157,90 +121,62 @@
     </div>
   </header>
 
-  <div id="home-view">
-    <section class="hero-slider" id="hero-slider">
-      <div id="cms-slides"></div>
-      <button class="slider-btn prev" onclick="moveHeroSlide(-1)">‹</button>
-      <button class="slider-btn next" onclick="moveHeroSlide(1)">›</button>
-      <div class="slider-dots" id="cms-dots"></div>
-    </section>
+  <!-- 4. 图片轮播横幅 -->
+  <section class="hero-slider" id="hero-slider">
+    <div id="cms-slides"></div>
+    <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="上一张">‹</button>
+    <button class="slider-btn next" onclick="moveSlide(1)" aria-label="下一张">›</button>
+    <div class="slider-dots" id="cms-dots"></div>
+  </section>
 
-    <section class="block" id="about">
-      <div class="container">
-        <div class="block-title"><span id="cms-about-title">About Us</span></div>
-        <p id="cms-about-content" style="max-width:860px; color:#374151;"></p>
-      </div>
-    </section>
-
-    <section class="block" id="home-products-preview" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-      <div class="container">
-        <div class="block-title">
-          <span>Products</span>
-          <button class="btn" onclick="switchToProductsView()">Products Center ›</button>
-        </div>
-        <div class="entry-img-card" id="cms-products-entry" onclick="switchToProductsView()"></div>
-
-        <div class="block-title" style="font-size:22px;">
-          <span>Latest Products</span>
-        </div>
-        <div class="prod-grid-3" id="cms-home-preview-grid"></div>
-      </div>
-    </section>
-
-    <section class="block" id="news">
-      <div class="container">
-        <div class="block-title"><span>News</span></div>
-        <div class="grid-3" id="cms-news"></div>
-      </div>
-    </section>
-  </div>
-
-  <section class="block" id="products-view" style="display:none; min-height:65vh;">
+  <!-- 5. Latest Products（支持置顶） -->
+  <section class="block" id="products">
     <div class="container">
       <div class="block-title">
-        <span>Products Center</span>
-        <button class="btn-secondary" onclick="switchToHomeView()">‹ Back to Home</button>
+        <span>Latest Products</span>
       </div>
-
-      <div id="products-list-mode">
-        <div class="catalog-layout">
-          <aside class="cat-sidebar">
-            <h3>Categories</h3>
-            <div id="cms-cat-list"></div>
-          </aside>
-
-          <div>
-            <div class="prod-grid-3" id="cms-products-grid"></div>
-            <div class="seq-bar">
-              <button class="btn-secondary" id="btn-prev-prod" onclick="stepListPage(-1)">‹ Previous</button>
-              <div class="seq-nums" id="cms-seq-list"></div>
-              <button class="btn-secondary" id="btn-next-prod" onclick="stepListPage(1)">Next ›</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="products-detail-mode" style="display:none;">
-        <div class="detail-box" id="cms-product-detail"></div>
-      </div>
-
-      <div class="rec-section" id="recommend-block">
-        <div class="block-title"><span>Recommend</span></div>
-        <div class="prod-grid-3" id="cms-recommend-grid"></div>
-      </div>
+      <div class="grid-3" id="cms-latest-products"></div>
     </div>
   </section>
 
+  <!-- 6. Product Shoot（6个起步，可增加，支持子分类、参数与图片放大缩小） -->
+  <section class="block" id="product-shoot" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="block-title">
+        <span>Product Shoot</span>
+      </div>
+      <div class="grid-3" id="cms-shoot-categories"></div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="block" id="about">
+    <div class="container">
+      <div class="block-title"><span id="cms-about-title">About Us</span></div>
+      <p id="cms-about-content" style="max-width:860px; color:#374151;"></p>
+    </div>
+  </section>
+
+  <!-- 7. 询盘板块（图片 + 居中按钮 + 快捷邮件/表单） -->
   <section class="inquiry-banner" id="inquiry">
     <div class="inquiry-content">
       <h2 id="cms-inquiry-heading">Need Custom Samples or Quotation?</h2>
-      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <div class="inquiry-actions">
         <button class="btn" id="cms-inquiry-btn" onclick="openInquiryModal()">Inquiry Now</button>
-        <a id="cms-quick-mailto" href="mailto:info@yingmuk.com" style="background:rgba(255,255,255,0.16); border:1px solid #fff; color:#fff; padding:10px 20px; border-radius:6px; font-weight:600;">Send Email</a>
+        <a class="btn-outline" id="cms-quick-mailto" href="mailto:info@yingmuk.com">Send Email Directly</a>
       </div>
     </div>
   </section>
 
+  <!-- 8. News 板块 -->
+  <section class="block" id="news">
+    <div class="container">
+      <div class="block-title"><span>News</span></div>
+      <div class="grid-3" id="cms-news"></div>
+    </div>
+  </section>
+
+  <!-- 9. 底部联系板块（Logo + 联系信息） -->
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-logo" id="cms-footer-logo"></div>
@@ -248,22 +184,31 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
+  <!-- Product Shoot 子分类 & 参数 & 放大缩小弹窗 -->
+  <div class="modal-backdrop" id="shootModal" onclick="if(event.target===this) closeShootModal()">
     <div class="modal-box">
+      <button class="modal-close" onclick="closeShootModal()">×</button>
+      <div id="shootModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 询盘表单弹窗 -->
+  <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
+    <div class="modal-box" style="max-width:520px;">
       <button class="modal-close" onclick="closeInquiryModal()">×</button>
       <h3 style="margin-bottom:14px;">Send Inquiry</h3>
       <form id="inquiryForm">
         <div class="form-group">
-          <label>Name / Company</label>
-          <input type="text" name="name" required />
+          <label>Your Name / Company</label>
+          <input type="text" name="name" required placeholder="Name or Company" />
         </div>
         <div class="form-group">
           <label>Email / WhatsApp / WeChat</label>
-          <input type="text" name="contact" required />
+          <input type="text" name="contact" required placeholder="your@email.com or WhatsApp" />
         </div>
         <div class="form-group">
-          <label>Product & Requirements</label>
-          <textarea name="message" rows="4" required></textarea>
+          <label>Product / Requirements</label>
+          <textarea name="message" rows="4" required placeholder="Product name, quantity, customization details..."></textarea>
         </div>
         <button type="submit" class="btn" style="width:100%;">Submit Inquiry</button>
         <p id="inquiryStatus" style="margin-top:10px; font-size:13px; color:#059669;"></p>
@@ -272,393 +217,229 @@
   </div>
 
   <script>
-    const INITIAL_TITLE = document.title;
-    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
-      '<rect width="800" height="500" fill="#e2e8f0"/>' +
-      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="22">Select Image in CMS</text>' +
-      '</svg>'
-    );
-
-    const DEFAULT_PROD = {
-      categories: [
-        { id: "cat-1", name: "Category 01" },
-        { id: "cat-2", name: "Category 02" },
-        { id: "cat-3", name: "Category 03" },
-        { id: "cat-4", name: "Category 04" },
-        { id: "cat-5", name: "Category 05" },
-        { id: "cat-6", name: "Category 06" }
-      ],
-      items: [
-        {
-          id: "prod-1",
-          category_id: "cat-1",
-          title: "Product No.1",
-          short_desc: "Featured item with custom options.",
-          description: "Full product description for Product No.1.",
-          gallery_images: [{ image: "", caption: "Main 1" }, { image: "", caption: "Main 2" }],
-          specs: { moq: "500 pcs", weight: "45g", lead_time: "10-15 days", size: "12x8x3cm", carton_spec: "200 pcs/ctn", extra_desc: "" },
-          latest: true,
-          recommended: true
-        }
-      ]
-    };
-
-    let SITE_DATA = {};
-    let PROD_DATA = DEFAULT_PROD;
-    let activeCategoryId = 'ALL';
-    let currentPage = 1;
-    const perPage = 6;
-    let activeDetailProductId = null;
-    let detailImgIdx = 0;
-    let detailZoom = 1;
-    let cardSlideIndices = {};
-    let heroIdx = 0;
+    let SITE_DATA = null;
+    let slideIndex = 0;
+    let slideTimer = null;
 
     function fixImg(url) {
-      if (!url) return FALLBACK_IMG;
-      if (String(url).startsWith('data:')) return url;
-      return String(url).replace(/^\/+/, '');
+      if (!url) return '';
+      return url.replace(/^\/+/, '');
     }
-    function esc(str) {
+
+    function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
 
-    Promise.all([
-      fetch('data/site.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch('data/products.json?t=' + Date.now()).then(r => r.ok ? r.json() : DEFAULT_PROD).catch(() => DEFAULT_PROD)
-    ]).then(([site, prod]) => {
-      SITE_DATA = site || {};
-      PROD_DATA = {
-        categories: Array.isArray(prod.categories) && prod.categories.length ? prod.categories : DEFAULT_PROD.categories,
-        items: Array.isArray(prod.items) && prod.items.length ? prod.items : DEFAULT_PROD.items
-      };
-      renderSite(SITE_DATA);
-      renderProductsCenter();
+    fetch('data/site.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        SITE_DATA = data;
+        renderAll(data);
+      })
+      .catch(err => console.error('加载 site.json 失败:', err));
 
-      if (window.location.hash === '#products' || window.location.hash.startsWith('#product-')) {
-        switchToProductsView(false);
-        if (window.location.hash.startsWith('#product-')) {
-          const pid = decodeURIComponent(window.location.hash.replace('#product-', ''));
-          if (PROD_DATA.items.some(x => x.id === pid)) openProductDetail(pid, false);
-        }
-      }
-    });
+    function renderAll(data) {
+      document.title = data.site_name || 'YINGMUK';
 
-    function renderSite(data) {
-      document.title = data.site_name || INITIAL_TITLE;
-
-      document.getElementById('cms-social').innerHTML = (data.social_links || []).map(s =>
-        `<a class="social-pill" href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.platform)}</a>`
+      // 1. 社媒图标
+      const socialEl = document.getElementById('cms-social');
+      socialEl.innerHTML = (data.social_links || []).map(item =>
+        `<a class="social-pill" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener">${escapeHtml(item.platform)}</a>`
       ).join('');
 
+      // 2. Logo
       const logoEl = document.getElementById('cms-logo');
-      logoEl.innerHTML = data.logo_image
-        ? `<a href="#home" onclick="switchToHomeView()"><img src="${esc(fixImg(data.logo_image))}" alt="Logo" /></a>`
-        : `<a href="#home" class="logo-text" onclick="switchToHomeView()">${esc(data.site_name || INITIAL_TITLE)}</a>`;
+      if (data.logo_image) {
+        logoEl.innerHTML = `<a href="#home"><img src="${escapeHtml(fixImg(data.logo_image))}" alt="${escapeHtml(data.site_name || 'Logo')}" /></a>`;
+      } else {
+        logoEl.innerHTML = `<a href="#home" class="logo-text">${escapeHtml(data.site_name || 'YINGMUK')}</a>`;
+      }
 
-      const navItems = (data.nav_links && data.nav_links.length) ? data.nav_links : [
-        { label: 'Home', url: '#home' },
-        { label: 'About Us', url: '#about' },
-        { label: 'Products', url: '#products' },
-        { label: 'News', url: '#news' },
-        { label: 'Contact', url: '#contact' }
-      ];
-      document.getElementById('cms-nav').innerHTML = navItems.map(n => {
-        const isProd = (n.url || '').includes('product');
-        return `<a href="${esc(n.url || '#')}" onclick="${isProd ? 'event.preventDefault(); switchToProductsView();' : 'switchToHomeView();'}">${esc(n.label)}</a>`;
-      }).join('');
+      // 3. 五块导航
+      const navEl = document.getElementById('cms-nav');
+      navEl.innerHTML = (data.nav_links || []).map(nav =>
+        `<a href="${escapeHtml(nav.url || '#')}">${escapeHtml(nav.label)}</a>`
+      ).join('');
 
+      // 4. 轮播横幅
       const slides = data.banner_slides || [];
-      if (slides.length) {
-        document.getElementById('cms-slides').innerHTML = slides.map((s, i) => `
-          <div class="slide ${i === 0 ? 'active' : ''}">
-            <img src="${esc(fixImg(s.image))}" alt="${esc(s.title || '')}" />
+      const slidesEl = document.getElementById('cms-slides');
+      const dotsEl = document.getElementById('cms-dots');
+      if (slides.length > 0) {
+        slidesEl.innerHTML = slides.map((s, idx) => `
+          <div class="slide ${idx === 0 ? 'active' : ''}">
+            <img src="${escapeHtml(fixImg(s.image))}" alt="${escapeHtml(s.title || '')}" />
             <div class="slide-caption">
-              ${s.title ? `<h2>${esc(s.title)}</h2>` : ''}
-              ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ''}
-              ${s.link_text ? `<a class="btn" href="${esc(s.link_url || '#products')}" onclick="${(s.link_url || '').includes('product') ? 'event.preventDefault(); switchToProductsView();' : ''}">${esc(s.link_text)}</a>` : ''}
+              ${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ''}
+              ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ''}
+              ${s.link_text ? `<a class="btn" href="${escapeHtml(s.link_url || '#products')}">${escapeHtml(s.link_text)}</a>` : ''}
             </div>
           </div>
         `).join('');
-        document.getElementById('cms-dots').innerHTML = slides.map((_, i) =>
-          `<button class="${i === 0 ? 'active' : ''}" onclick="goHeroSlide(${i})"></button>`
+        dotsEl.innerHTML = slides.map((_, idx) =>
+          `<button class="${idx === 0 ? 'active' : ''}" onclick="goSlide(${idx})" aria-label="第${idx+1}张"></button>`
         ).join('');
+        startAutoSlide(slides.length);
       }
 
+      // 5. Latest Products（置顶优先）
+      const products = [...(data.latest_products || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      document.getElementById('cms-latest-products').innerHTML = products.map(p => `
+        <article class="card">
+          ${p.pinned ? '<span class="pin-badge">PINNED / 置顶</span>' : ''}
+          <img src="${escapeHtml(fixImg(p.image))}" alt="${escapeHtml(p.name)}" onclick="openSingleZoom('${escapeHtml(fixImg(p.image))}', '${escapeHtml(p.name)}')" title="点击放大查看" />
+          <div class="card-body">
+            <div>
+              <div class="sku-tag">${escapeHtml(p.sku || '')}</div>
+              <h3 style="margin-bottom:6px;">${escapeHtml(p.name)}</h3>
+              <p style="font-size:14px; color:#4b5563;">${escapeHtml(p.summary || '')}</p>
+            </div>
+            ${p.specs ? `<div class="spec-box"><strong>参数：</strong>${escapeHtml(p.specs)}</div>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      // 6. Product Shoot 分类（6个起步，可增加）
+      const shootCats = data.product_shoot_categories || [];
+      document.getElementById('cms-shoot-categories').innerHTML = shootCats.map((cat, idx) => `
+        <div class="shoot-card" onclick="openShootCategory(${idx})">
+          <img src="${escapeHtml(fixImg(cat.category_image))}" alt="${escapeHtml(cat.category_name)}" />
+          <div class="info">
+            <h3>${escapeHtml(cat.category_name)}</h3>
+            <p style="font-size:13px; color:var(--muted); margin-top:4px;">${escapeHtml(cat.category_desc || '')}</p>
+            <p style="font-size:12px; color:var(--accent); margin-top:8px; font-weight:600;">查看子分类与参数 ›</p>
+          </div>
+        </div>
+      `).join('');
+
+      // About Us
       if (data.about_section) {
         document.getElementById('cms-about-title').textContent = data.about_section.title || 'About Us';
         document.getElementById('cms-about-content').textContent = data.about_section.content || '';
       }
 
-      document.getElementById('cms-products-entry').innerHTML =
-        `<img src="${esc(fixImg(data.products_entry_image))}" alt="Products Center" />`;
+      // 7. 询盘板块
+      const inq = data.inquiry_section || {};
+      const inqBanner = document.getElementById('inquiry');
+      if (inq.bg_image) inqBanner.style.backgroundImage = `url('${fixImg(inq.bg_image)}')`;
+      document.getElementById('cms-inquiry-heading').textContent = inq.heading || 'Need Custom Samples or Quotation?';
+      document.getElementById('cms-inquiry-btn').textContent = inq.button_text || 'Inquiry Now';
+      const mailtoLink = document.getElementById('cms-quick-mailto');
+      const targetEmail = inq.quick_email || (data.footer_contact && data.footer_contact.email) || 'info@yingmuk.com';
+      mailtoLink.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent('Website Inquiry - ' + (data.site_name || 'YINGMUK'))}`;
 
-      const latestItems = PROD_DATA.items.filter(p => p.latest);
-      const showLatest = (latestItems.length ? latestItems : PROD_DATA.items).slice(0, 3);
-      document.getElementById('cms-home-preview-grid').innerHTML = showLatest.map(p => renderProductCardHtml(p, 'latest')).join('');
-
+      // 8. News
       document.getElementById('cms-news').innerHTML = (data.news_list || []).map(n => `
         <article class="news-card">
-          ${n.image ? `<img src="${esc(fixImg(n.image))}" alt="${esc(n.title)}" />` : ''}
+          ${n.image ? `<img src="${escapeHtml(fixImg(n.image))}" alt="${escapeHtml(n.title)}" />` : ''}
           <div class="body">
-            <div class="news-date">${esc(n.date || '')}</div>
-            <h3 style="margin-bottom:8px;">${esc(n.title)}</h3>
-            <p style="font-size:14px; color:#4b5563;">${esc(n.summary || '')}</p>
+            <div class="news-date">${escapeHtml(n.date || '')}</div>
+            <h3 style="margin-bottom:8px;">${escapeHtml(n.title)}</h3>
+            <p style="font-size:14px; color:#4b5563;">${escapeHtml(n.summary || '')}</p>
           </div>
         </article>
       `).join('');
 
-      const inq = data.inquiry_section || {};
-      if (inq.bg_image) document.getElementById('inquiry').style.backgroundImage = `url('${fixImg(inq.bg_image)}')`;
-      document.getElementById('cms-inquiry-heading').textContent = inq.heading || 'Need Custom Samples or Quotation?';
-      document.getElementById('cms-inquiry-btn').textContent = inq.button_text || 'Inquiry Now';
-      const mail = inq.quick_email || (data.footer_contact && data.footer_contact.email) || 'info@yingmuk.com';
-      document.getElementById('cms-quick-mailto').href = `mailto:${encodeURIComponent(mail)}?subject=Product%20Inquiry`;
-
+      // 9. 底部联系板块
       const fc = data.footer_contact || {};
       const fLogo = fc.footer_logo || data.logo_image || '';
       document.getElementById('cms-footer-logo').innerHTML = fLogo
-        ? `<img src="${esc(fixImg(fLogo))}" alt="Footer Logo" /><p style="font-weight:700;">${esc(fc.company_name || data.site_name || INITIAL_TITLE)}</p>`
-        : `<h3 style="margin-bottom:8px;">${esc(fc.company_name || data.site_name || INITIAL_TITLE)}</h3>`;
+        ? `<img src="${escapeHtml(fixImg(fLogo))}" alt="Footer Logo" /><p style="font-weight:700;">${escapeHtml(fc.company_name || data.site_name || '')}</p>`
+        : `<h3 style="margin-bottom:8px;">${escapeHtml(fc.company_name || data.site_name || 'YINGMUK')}</h3>`;
+
       document.getElementById('cms-footer-info').innerHTML = `
-        <h4 style="margin-bottom:10px; font-size:16px;">Contact</h4>
-        ${fc.address ? `<p style="font-size:14px; margin-bottom:6px;">Address: ${esc(fc.address)}</p>` : ''}
-        ${fc.phone ? `<p style="font-size:14px; margin-bottom:6px;">Tel / IM: ${esc(fc.phone)}</p>` : ''}
-        ${fc.email ? `<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:${esc(fc.email)}" style="text-decoration:underline;">${esc(fc.email)}</a></p>` : ''}
-        ${fc.extra_info ? `<p style="font-size:13px; color:#9ca3af; margin-top:10px;">${esc(fc.extra_info)}</p>` : ''}
+        <h4 style="margin-bottom:10px; font-size:16px;">Contact Info</h4>
+        ${fc.address ? `<p style="font-size:14px; margin-bottom:6px;">Address: ${escapeHtml(fc.address)}</p>` : ''}
+        ${fc.phone ? `<p style="font-size:14px; margin-bottom:6px;">Tel / IM: ${escapeHtml(fc.phone)}</p>` : ''}
+        ${fc.email ? `<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:${escapeHtml(fc.email)}" style="text-decoration:underline;">${escapeHtml(fc.email)}</a></p>` : ''}
+        ${fc.extra_info ? `<p style="font-size:13px; color:#9ca3af; margin-top:10px;">${escapeHtml(fc.extra_info)}</p>` : ''}
       `;
     }
 
-    function goHeroSlide(i) {
+    // 轮播控制
+    function goSlide(idx) {
       const slides = document.querySelectorAll('#cms-slides .slide');
       const dots = document.querySelectorAll('#cms-dots button');
       if (!slides.length) return;
-      heroIdx = (i + slides.length) % slides.length;
-      slides.forEach((s, idx) => s.classList.toggle('active', idx === heroIdx));
-      dots.forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+      slideIndex = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === slideIndex));
+      dots.forEach((d, i) => d.classList.toggle('active', i === slideIndex));
     }
-    function moveHeroSlide(step) { goHeroSlide(heroIdx + step); }
-
-    function switchToProductsView(scrollTop = true) {
-      document.getElementById('home-view').style.display = 'none';
-      document.getElementById('products-view').style.display = 'block';
-      showListMode();
-      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    function moveSlide(step) { goSlide(slideIndex + step); }
+    function startAutoSlide(total) {
+      if (slideTimer) clearInterval(slideTimer);
+      if (total > 1) slideTimer = setInterval(() => moveSlide(1), 4500);
     }
 
-    function switchToHomeView() {
-      document.getElementById('products-view').style.display = 'none';
-      document.getElementById('home-view').style.display = 'block';
-    }
-
-    function showListMode() {
-      activeDetailProductId = null;
-      document.getElementById('products-detail-mode').style.display = 'none';
-      document.getElementById('products-list-mode').style.display = 'block';
-      renderProductsCenter();
-    }
-
-    function getFilteredProducts() {
-      if (activeCategoryId === 'ALL') return PROD_DATA.items;
-      return PROD_DATA.items.filter(p => p.category_id === activeCategoryId);
-    }
-
-    function selectCategory(catId) {
-      activeCategoryId = catId;
-      currentPage = 1;
-      showListMode();
-    }
-
-    function renderProductsCenter() {
-      const cats = PROD_DATA.categories.slice(0, 6);
-      let catHtml = `<button class="cat-btn ${activeCategoryId === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')"><span>All Categories</span><span>${PROD_DATA.items.length}</span></button>`;
-      catHtml += cats.map(c => {
-        const count = PROD_DATA.items.filter(p => p.category_id === c.id).length;
-        return `<button class="cat-btn ${activeCategoryId === c.id ? 'active' : ''}" onclick="selectCategory('${esc(c.id)}')"><span>${esc(c.name)}</span><span>${count}</span></button>`;
-      }).join('');
-      document.getElementById('cms-cat-list').innerHTML = catHtml;
-
-      const filtered = getFilteredProducts();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const start = (currentPage - 1) * perPage;
-      const pageItems = filtered.slice(start, start + perPage);
-      document.getElementById('cms-products-grid').innerHTML = pageItems.map(p => renderProductCardHtml(p, 'grid')).join('');
-
-      const totalN = PROD_DATA.items.length;
-      let seqHtml = '';
-      for (let i = 1; i <= totalN; i++) {
-        const item = PROD_DATA.items[i - 1];
-        const isCurrent = activeDetailProductId === item.id;
-        seqHtml += `<button class="seq-btn ${isCurrent ? 'active' : ''}" onclick="openProductByIndex(${i - 1})">${i}</button>`;
-      }
-      document.getElementById('cms-seq-list').innerHTML = seqHtml;
-
-      const recItems = PROD_DATA.items.filter(p => p.recommended);
-      const recShow = recItems.length ? recItems : PROD_DATA.items.slice(0, 3);
-      document.getElementById('cms-recommend-grid').innerHTML = recShow.map(p => renderProductCardHtml(p, 'rec')).join('');
-    }
-
-    function renderProductCardHtml(p, prefix) {
-      const imgs = (p.gallery_images && p.gallery_images.length) ? p.gallery_images.map(g => fixImg(g.image)) : [FALLBACK_IMG];
-      const key = prefix + '-' + p.id;
-      const idx = (cardSlideIndices[key] || 0) % imgs.length;
-      return `
-        <article class="prod-card">
-          <div class="card-carousel">
-            <img id="card-img-${esc(key)}" src="${esc(imgs[idx])}" alt="${esc(p.title)}" onclick="switchToProductsView(false); openProductDetail('${esc(p.id)}')" />
-            ${imgs.length > 1 ? `
-              <button type="button" class="mini-arrow prev" onclick="event.stopPropagation(); stepCardSlide('${esc(key)}', '${esc(p.id)}', -1)">‹</button>
-              <button type="button" class="mini-arrow next" onclick="event.stopPropagation(); stepCardSlide('${esc(key)}', '${esc(p.id)}', 1)">›</button>
-              <div class="mini-dots">${imgs.map((_, i) => `<span class="${i === idx ? 'active' : ''}"></span>`).join('')}</div>
-            ` : ''}
-          </div>
-          <div class="prod-card-body" onclick="switchToProductsView(false); openProductDetail('${esc(p.id)}')">
-            <div>
-              <h4>${esc(p.title)}</h4>
-              <p>${esc(p.short_desc || '')}</p>
+    // Product Shoot 子分类 + 参数 + 放大缩小
+    function openShootCategory(catIdx) {
+      const cat = (SITE_DATA && SITE_DATA.product_shoot_categories && SITE_DATA.product_shoot_categories[catIdx]) || null;
+      if (!cat) return;
+      const subs = cat.sub_categories || [];
+      const html = `
+        <h2 style="margin-bottom:6px;">${escapeHtml(cat.category_name)}</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">${escapeHtml(cat.category_desc || '')}</p>
+        ${subs.length === 0 ? '<p>该栏目暂无子分类产品，可在 Pages CMS 中添加。</p>' : subs.map((item, sIdx) => {
+          const imgId = `zoom-img-${catIdx}-${sIdx}`;
+          return `
+            <div class="sub-item">
+              <div style="font-size:12px; color:var(--accent); font-weight:700;">子分类：${escapeHtml(item.sub_name || '默认子分类')}</div>
+              <h3 style="margin:4px 0 8px;">${escapeHtml(item.product_title || '')}</h3>
+              <div class="zoom-wrap">
+                <img id="${imgId}" src="${escapeHtml(fixImg(item.product_image || cat.category_image))}" alt="${escapeHtml(item.product_title || '')}" onclick="toggleZoom('${imgId}')" />
+              </div>
+              <div class="zoom-controls">
+                <button type="button" onclick="setZoom('${imgId}', 1)">还原 (100%)</button>
+                <button type="button" onclick="setZoom('${imgId}', 1.5)">放大 (150%)</button>
+                <button type="button" onclick="setZoom('${imgId}', 2.2)">深度放大 (220%)</button>
+              </div>
+              ${item.parameters ? `<div class="spec-box"><strong>产品参数：</strong><br/>${escapeHtml(item.parameters).replace(/\n/g, '<br/>')}</div>` : ''}
+              ${item.description ? `<p style="margin-top:8px; font-size:14px; color:#374151;">${escapeHtml(item.description)}</p>` : ''}
             </div>
-          </div>
-        </article>
+          `;
+        }).join('')}
       `;
+      document.getElementById('shootModalContent').innerHTML = html;
+      document.getElementById('shootModal').classList.add('open');
     }
 
-    function stepCardSlide(key, prodId, delta) {
-      const item = PROD_DATA.items.find(x => x.id === prodId);
-      if (!item) return;
-      const imgs = (item.gallery_images && item.gallery_images.length) ? item.gallery_images.map(g => fixImg(g.image)) : [FALLBACK_IMG];
-      const next = ((cardSlideIndices[key] || 0) + delta + imgs.length) % imgs.length;
-      cardSlideIndices[key] = next;
-      const imgEl = document.getElementById('card-img-' + key);
-      if (imgEl) imgEl.src = imgs[next];
-    }
-
-    function stepListPage(delta) {
-      if (activeDetailProductId) {
-        const idx = PROD_DATA.items.findIndex(x => x.id === activeDetailProductId);
-        if (idx >= 0) {
-          const nextIdx = (idx + delta + PROD_DATA.items.length) % PROD_DATA.items.length;
-          openProductByIndex(nextIdx);
-        }
-        return;
-      }
-      const totalPages = Math.max(1, Math.ceil(getFilteredProducts().length / perPage));
-      currentPage = ((currentPage - 1 + delta + totalPages) % totalPages) + 1;
-      renderProductsCenter();
-    }
-
-    function openProductByIndex(index) {
-      const item = PROD_DATA.items[index];
-      if (!item) return;
-      switchToProductsView(false);
-      openProductDetail(item.id, true);
-    }
-
-    function openProductDetail(prodId, scrollTop = true) {
-      const item = PROD_DATA.items.find(x => x.id === prodId);
-      if (!item) return;
-      activeDetailProductId = item.id;
-      detailImgIdx = 0;
-      detailZoom = 1;
-
-      const imgs = (item.gallery_images && item.gallery_images.length) ? item.gallery_images : [{ image: '', caption: item.title }];
-      const specs = item.specs || {};
-      const seqNum = PROD_DATA.items.findIndex(x => x.id === item.id) + 1;
-
-      document.getElementById('products-list-mode').style.display = 'none';
-      document.getElementById('products-detail-mode').style.display = 'block';
-
-      document.getElementById('cms-product-detail').innerHTML = `
-        <div class="detail-top-bar">
-          <button class="btn-secondary" onclick="showListMode()">‹ Back to Products</button>
-          <span style="font-size:13px; color:var(--muted);">Item #${seqNum} of ${PROD_DATA.items.length}</span>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-secondary" onclick="stepListPage(-1)">‹ Previous</button>
-            <button class="btn-secondary" onclick="stepListPage(1)">Next ›</button>
-          </div>
+    function openSingleZoom(imgUrl, title) {
+      document.getElementById('shootModalContent').innerHTML = `
+        <h3 style="margin-bottom:10px;">${escapeHtml(title || '产品大图')}</h3>
+        <div class="zoom-wrap">
+          <img id="single-zoom-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title || '')}" onclick="toggleZoom('single-zoom-img')" />
         </div>
-
-        <div class="detail-main-grid">
-          <div>
-            <div class="detail-stage">
-              <img id="detail-main-img" src="${esc(fixImg(imgs[0].image))}" alt="${esc(item.title)}" onclick="toggleDetailZoom()" />
-            </div>
-            <div class="zoom-toolbar">
-              <button type="button" class="btn-secondary" onclick="stepDetailImg(-1)">‹ Prev Image</button>
-              <button type="button" class="btn-secondary" onclick="stepDetailImg(1)">Next Image ›</button>
-              <button type="button" class="btn-secondary" onclick="setDetailZoom(1)">100%</button>
-              <button type="button" class="btn-secondary" onclick="setDetailZoom(1.6)">Zoom 1.6x</button>
-              <button type="button" class="btn-secondary" onclick="setDetailZoom(2.4)">Zoom 2.4x</button>
-            </div>
-
-            <div class="multi-gallery-title">Gallery (${imgs.length})</div>
-            <div class="multi-gallery-grid" id="detail-multi-thumbs">
-              ${imgs.map((g, i) => `
-                <img src="${esc(fixImg(g.image))}" alt="${esc(g.caption || item.title)}" class="${i === 0 ? 'selected' : ''}" onclick="selectDetailImg(${i})" />
-              `).join('')}
-            </div>
-          </div>
-
-          <div>
-            <h2 style="font-size:26px; margin-bottom:10px;">${esc(item.title)}</h2>
-            <p style="color:#374151; margin-bottom:18px; white-space:pre-line;">${esc(item.description || item.short_desc || '')}</p>
-
-            <h3 style="font-size:16px; margin-bottom:6px;">Specifications</h3>
-            <table class="spec-table">
-              <tr><th>MOQ</th><td>${esc(specs.moq || '-')}</td></tr>
-              <tr><th>Weight</th><td>${esc(specs.weight || '-')}</td></tr>
-              <tr><th>Lead Time</th><td>${esc(specs.lead_time || '-')}</td></tr>
-              <tr><th>Size</th><td>${esc(specs.size || '-')}</td></tr>
-              <tr><th>Carton Spec</th><td>${esc(specs.carton_spec || '-')}</td></tr>
-              <tr><th>Details</th><td>${esc(specs.extra_desc || '-')}</td></tr>
-            </table>
-
-            <div style="margin-top:20px;">
-              <button class="btn" onclick="openInquiryModal()">Inquiry This Product</button>
-            </div>
-          </div>
+        <div class="zoom-controls">
+          <button type="button" onclick="setZoom('single-zoom-img', 1)">还原 (100%)</button>
+          <button type="button" onclick="setZoom('single-zoom-img', 1.6)">放大 (160%)</button>
+          <button type="button" onclick="setZoom('single-zoom-img', 2.4)">放大 (240%)</button>
         </div>
       `;
-
-      renderProductsCenter();
-      if (scrollTop) window.scrollTo({ top: 90, behavior: 'smooth' });
+      document.getElementById('shootModal').classList.add('open');
     }
 
-    function selectDetailImg(idx) {
-      const item = PROD_DATA.items.find(x => x.id === activeDetailProductId);
-      if (!item) return;
-      const imgs = (item.gallery_images && item.gallery_images.length) ? item.gallery_images : [{ image: '' }];
-      detailImgIdx = (idx + imgs.length) % imgs.length;
-      detailZoom = 1;
-      const mainImg = document.getElementById('detail-main-img');
-      if (mainImg) {
-        mainImg.src = fixImg(imgs[detailImgIdx].image);
-        mainImg.style.transform = 'scale(1)';
-      }
-      document.querySelectorAll('#detail-multi-thumbs img').forEach((el, i) => {
-        el.classList.toggle('selected', i === detailImgIdx);
-      });
+    function setZoom(imgId, scale) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      img.style.transform = `scale(${scale})`;
+      img.style.transformOrigin = 'center center';
     }
 
-    function stepDetailImg(delta) { selectDetailImg(detailImgIdx + delta); }
-
-    function setDetailZoom(scale) {
-      detailZoom = scale;
-      const mainImg = document.getElementById('detail-main-img');
-      if (!mainImg) return;
-      mainImg.style.transform = `scale(${detailZoom})`;
-      mainImg.style.transformOrigin = 'center center';
-      mainImg.classList.toggle('zoomed', detailZoom > 1);
+    function toggleZoom(imgId) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      const isZoomed = img.dataset.zoomed === '1';
+      img.dataset.zoomed = isZoomed ? '0' : '1';
+      setZoom(imgId, isZoomed ? 1 : 2);
     }
 
-    function toggleDetailZoom() {
-      setDetailZoom(detailZoom > 1 ? 1 : 2);
+    function closeShootModal() {
+      document.getElementById('shootModal').classList.remove('open');
     }
 
+    // 询盘表单提交
     function openInquiryModal() {
       document.getElementById('inquiryStatus').textContent = '';
       document.getElementById('inquiryModal').classList.add('open');
@@ -673,22 +454,34 @@
       const name = fd.get('name');
       const contact = fd.get('contact');
       const message = fd.get('message');
-      const inq = SITE_DATA.inquiry_section || {};
+      const inq = (SITE_DATA && SITE_DATA.inquiry_section) || {};
       const endpoint = (inq.form_endpoint || '').trim();
-      const email = inq.quick_email || (SITE_DATA.footer_contact && SITE_DATA.footer_contact.email) || 'info@yingmuk.com';
+      const targetEmail = inq.quick_email || (SITE_DATA && SITE_DATA.footer_contact && SITE_DATA.footer_contact.email) || 'info@yingmuk.com';
       const statusEl = document.getElementById('inquiryStatus');
 
       if (endpoint) {
         statusEl.textContent = 'Submitting...';
-        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd
+        })
           .then(res => {
-            statusEl.textContent = res.ok ? 'Submitted successfully!' : 'Submit failed.';
-            if (res.ok) this.reset();
+            if (res.ok) {
+              statusEl.textContent = 'Submitted successfully! We will reply soon.';
+              this.reset();
+            } else {
+              statusEl.textContent = 'Submission failed, please check form endpoint or email directly.';
+            }
           })
-          .catch(() => { statusEl.textContent = 'Network error.'; });
+          .catch(() => {
+            statusEl.textContent = 'Network error, please try direct email.';
+          });
       } else {
-        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Inquiry from ' + name)}&body=${encodeURIComponent('Name/Company: ' + name + '\nContact: ' + contact + '\n\n' + message)}`;
-        statusEl.textContent = email;
+        const subject = encodeURIComponent(`Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name/Company: ${name}\nContact: ${contact}\n\nRequirements:\n${message}`);
+        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${subject}&body=${body}`;
+        statusEl.textContent = `Opening your mail client to ${targetEmail}...`;
       }
     });
   </script>

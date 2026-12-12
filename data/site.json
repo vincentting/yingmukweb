@@ -1,51 +1,75 @@
 {
   "social_links": [
-    { "platform": "Facebook", "url": "https://facebook.com" },
-    { "platform": "Instagram", "url": "https://instagram.com" },
-    { "platform": "TikTok", "url": "https://tiktok.com" },
-    { "platform": "YouTube", "url": "https://youtube.com" },
-    { "platform": "WhatsApp", "url": "https://wa.me/8613800000000" }
+    {
+      "platform": "Facebook",
+      "url": "https://facebook.com"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "platform": "TikTok",
+      "url": "https://tiktok.com"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://youtube.com"
+    },
+    {
+      "platform": "WhatsApp",
+      "url": "https://wa.me/8613800000000"
+    }
   ],
-  "logo_image": "",
   "site_name": "YINGMUK",
   "nav_links": [
-    { "label": "Home", "url": "#home" },
-    { "label": "About Us", "url": "#about" },
-    { "label": "Products", "url": "#products" },
-    { "label": "News", "url": "#news" },
-    { "label": "Contact", "url": "#contact" }
+    {
+      "label": "Home",
+      "url": "#home"
+    },
+    {
+      "label": "About Us",
+      "url": "#about"
+    },
+    {
+      "label": "Products",
+      "url": "#products"
+    },
+    {
+      "label": "News",
+      "url": "#news"
+    },
+    {
+      "label": "Contact",
+      "url": "#contact"
+    }
   ],
   "banner_slides": [
     {
-      "image": "",
       "title": "New Collection 2026",
       "subtitle": "Custom designs & fast sample turnaround",
       "link_text": "Explore Products",
       "link_url": "#products"
     }
   ],
-  "products_entry_image": "",
+  "products_entry_image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg",
   "about_section": {
     "title": "About Us",
     "content": "We focus on product development, reliable supply, and custom solutions for global buyers."
   },
   "inquiry_section": {
-    "bg_image": "",
     "heading": "Need Custom Samples or Quotation?",
     "button_text": "Inquiry Now",
-    "quick_email": "info@yingmuk.com",
-    "form_endpoint": ""
+    "quick_email": "info@yingmuk.com"
   },
   "news_list": [
     {
       "date": "2026-12",
       "title": "New Catalog & Sample Updates",
-      "image": "",
       "summary": "Check out our latest product lines and custom packaging options."
     }
   ],
   "footer_contact": {
-    "footer_logo": "",
     "company_name": "YINGMUK",
     "address": "Fujian, China",
     "phone": "+86 / WhatsApp / WeChat",

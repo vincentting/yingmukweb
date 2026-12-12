@@ -48,16 +48,11 @@
   "banner_slides": [
     {
       "image": "/images/66d0f0ef-6c35-492d-b4cb-9fc09193eae6.png",
-      "title": "New Collection 2026",
-      "subtitle": "Custom designs & fast sample turnaround",
-      "link_text": "Explore Products",
       "link_url": "#products"
     },
     {
       "image": "/images/40509635d6d22b035169233a548af736.png",
       "title": "OEM & ODM Solutions",
-      "subtitle": "Reliable quality for global buyers",
-      "link_text": "Send Inquiry",
       "link_url": "#inquiry"
     }
   ],

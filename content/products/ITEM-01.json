@@ -1,0 +1,19 @@
+{
+  "title": "Product 01",
+  "sku": "ITEM-01",
+  "category_id": "cat-1",
+  "short_desc": "Product summary",
+  "images": [],
+  "description_lead": "Product overview",
+  "description_body": "<p>Key features and details.</p>",
+  "specs": {
+    "moq": "",
+    "weight": "",
+    "lead_time": "",
+    "size": "",
+    "carton_spec": "",
+    "material": ""
+  },
+  "latest": true,
+  "recommended": true
+}

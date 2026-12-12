@@ -4,29 +4,29 @@ media:
 
 content:
   - name: site_config
-    label: Site Settings & Homepage
+    label: Site & Homepage Settings
     path: data/site.json
     type: file
     fields:
+      - name: site_name
+        label: Website Title
+        type: string
+      - name: logo_image
+        label: Logo Image
+        type: image
       - name: social_links
-        label: Top Social Media Links
+        label: Social Links
         type: object
         list: true
         fields:
           - name: platform
-            label: Platform Name
+            label: Platform
             type: string
           - name: url
             label: URL
             type: string
-      - name: logo_image
-        label: Header Logo Image
-        type: image
-      - name: site_name
-        label: Site Name
-        type: string
       - name: nav_links
-        label: Navigation Menu (5 Items)
+        label: Navigation (5 Items)
         type: object
         list: true
         fields:
@@ -37,40 +37,30 @@ content:
             label: Link
             type: string
       - name: banner_slides
-        label: Hero Carousel Banners
+        label: Banner Slides
         type: object
         list: true
         fields:
           - name: image
-            label: Banner Image
+            label: Slide Image
             type: image
           - name: title
-            label: Heading
+            label: Title
             type: string
           - name: subtitle
-            label: Subheading
+            label: Subtitle
             type: string
           - name: link_text
             label: Button Text
             type: string
           - name: link_url
-            label: Button URL
+            label: Button Link
             type: string
-      - name: products_entry_banner
-        label: Homepage Products Center Entry Image (Click to Enter)
-        type: object
-        fields:
-          - name: image
-            label: Entry Banner Image
-            type: image
-          - name: title
-            label: Overlay Title (Optional)
-            type: string
-          - name: subtitle
-            label: Overlay Subtitle (Optional)
-            type: string
+      - name: products_entry_image
+        label: Homepage Clickable Image to Enter Products
+        type: image
       - name: about_section
-        label: About Us Section
+        label: About Us
         type: object
         fields:
           - name: title
@@ -80,7 +70,7 @@ content:
             label: Content
             type: text
       - name: inquiry_section
-        label: Inquiry Banner Section
+        label: Inquiry Section
         type: object
         fields:
           - name: bg_image
@@ -93,13 +83,13 @@ content:
             label: Button Text
             type: string
           - name: quick_email
-            label: Receiver Email
+            label: Email
             type: string
           - name: form_endpoint
-            label: Form Endpoint URL (Optional)
+            label: Form Endpoint (Optional)
             type: string
       - name: news_list
-        label: News Section
+        label: News
         type: object
         list: true
         fields:
@@ -116,7 +106,7 @@ content:
             label: Summary
             type: text
       - name: footer_contact
-        label: Footer Contact Section
+        label: Footer Contact
         type: object
         fields:
           - name: footer_logo
@@ -135,7 +125,7 @@ content:
             label: Email
             type: string
           - name: extra_info
-            label: Extra Info / Copyright
+            label: Extra Info
             type: text
 
   - name: product_categories
@@ -144,19 +134,19 @@ content:
     type: file
     fields:
       - name: categories
-        label: Categories List
+        label: Categories
         type: object
         list: true
         fields:
           - name: id
-            label: Category ID (e.g. cat-1)
+            label: ID (cat-1 to cat-6)
             type: string
           - name: name
-            label: Category Name
+            label: Name
             type: string
 
   - name: products
-    label: Products (Add / Edit Products)
+    label: Products
     path: content/products
     type: collection
     format: json
@@ -169,7 +159,7 @@ content:
         type: string
         required: true
       - name: sku
-        label: Product SKU / ID (Used as filename, e.g. YM-001)
+        label: SKU / ID
         type: string
         required: true
       - name: category_id
@@ -177,21 +167,21 @@ content:
         type: string
         default: cat-1
       - name: short_desc
-        label: Card Short Summary
+        label: Short Summary
         type: text
       - name: images
-        label: Product Images (Unlimited Batch Upload / Multi-select)
+        label: Product Images (Multi-select / Unlimited)
         type: image
         options:
           multiple: true
       - name: description_lead
-        label: Description Bold Lead Paragraph
+        label: Description Lead
         type: text
       - name: description_body
-        label: Description Details & Key Features
+        label: Description Details
         type: rich-text
       - name: specs
-        label: Product Specifications
+        label: Specifications
         type: object
         fields:
           - name: moq
@@ -210,13 +200,13 @@ content:
             label: Carton Spec
             type: string
           - name: material
-            label: Material / Finish
+            label: Material
             type: string
       - name: latest
-        label: Show in Homepage "Latest Products"
+        label: Latest Product
         type: boolean
         default: true
       - name: recommended
-        label: Show in Bottom "Recommend" Section
+        label: Recommend
         type: boolean
         default: true

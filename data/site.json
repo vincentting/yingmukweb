@@ -53,6 +53,13 @@
     "quick_email": "wenyuanding2@gmail.com",
     "form_endpoint": "wenyuanding2@gmail.com"
   },
+  "news_list": [
+    {
+      "date": "12 12",
+      "title": "12 Dec promotion",
+      "image": "/images/1797140787938_kyc6p_25670f5712b4acfb61c5d2a1bce79225.jpg"
+    }
+  ],
   "footer_contact": {
     "company_name": "vincenttrade",
     "address": "siming district",

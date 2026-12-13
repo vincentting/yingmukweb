@@ -63,7 +63,12 @@
         {
           "sub_name": "assortment",
           "product_title": "pin",
-          "product_image": "/images/_20260622150701_150_22.jpg"
+          "product_image": "/images/_20260622150701_150_22.jpg",
+          "gallery": [
+            {
+              "image": "/images/_20260622150732_151_22.jpg"
+            }
+          ]
         },
         {
           "sub_name": "ip",

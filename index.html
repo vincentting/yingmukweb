@@ -33,7 +33,7 @@
     .logo-wrap img { max-height: 64px; margin: 0 auto; }
     .logo-text { font-size: 28px; font-weight: 800; color: var(--dark); }
     nav.main-nav { display: flex; justify-content: center; gap: 8px; padding: 8px 0 14px; flex-wrap: wrap; }
-    nav.main-nav a { padding: 7px 16px; border-radius: 6px; font-weight: 600; color: var(--text); }
+    nav.main-nav a { padding: 7px 16px; border-radius: 6px; font-weight: 600; color: var(--text); cursor: pointer; }
     nav.main-nav a:hover, nav.main-nav a.active { background: var(--accent); color: #fff; }
 
     /* 横幅 Banner */
@@ -74,7 +74,7 @@
 
     /* 面包屑层级导航 */
     .breadcrumb { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .breadcrumb a { color: var(--accent); font-weight: 600; }
+    .breadcrumb a { color: var(--accent); font-weight: 600; cursor: pointer; }
     .breadcrumb a:hover { text-decoration: underline; }
 
     /* 三级：具体产品详情页 */
@@ -118,14 +118,14 @@
   <header class="site-header" id="home">
     <div class="container">
       <div class="logo-wrap" id="siteLogo">
-        <a href="#home" class="logo-text" onclick="event.preventDefault(); goHome();">YUYU TOYS</a>
+        <a href="#home" class="logo-text" data-nav="home">YUYU TOYS</a>
       </div>
       <nav class="main-nav" id="mainNav">
-        <a href="#home" onclick="event.preventDefault(); goHome();">Home</a>
-        <a href="#about" onclick="goHome();">About Us</a>
-        <a href="#products" onclick="event.preventDefault(); goCategory('ALL');">Products</a>
-        <a href="#news" onclick="goHome();">News</a>
-        <a href="#contact" onclick="goHome();">Contact Us</a>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="home">About Us</a>
+        <a href="#products" data-cat="ALL">Products</a>
+        <a href="#news" data-nav="home">News</a>
+        <a href="#contact" data-nav="home">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -151,7 +151,7 @@
       <div class="container">
         <div class="sec-title">
           <span>Latest Products</span>
-          <a href="#products" class="btn" onclick="event.preventDefault(); goCategory('ALL');">All Products ›</a>
+          <a href="#products" class="btn" data-cat="ALL">All Products ›</a>
         </div>
         <div class="grid-3" id="latestGrid"></div>
       </div>
@@ -162,7 +162,7 @@
       <div class="container">
         <div class="sec-title">
           <span>Product Show</span>
-          <a href="#products" class="btn-outline" onclick="event.preventDefault(); goCategory('ALL');">All Categories ›</a>
+          <a href="#products" class="btn-outline" data-cat="ALL">All Categories ›</a>
         </div>
         <div class="grid-3" id="shootGrid"></div>
       </div>
@@ -183,7 +183,7 @@
 
       <div class="sec-title">
         <span id="viewTitle">Products</span>
-        <button class="btn-outline" onclick="goHome()">‹ Back to Home</button>
+        <button type="button" class="btn-outline" data-nav="home">‹ Back to Home</button>
       </div>
 
       <!-- 第二层：左侧品类字母菜单 + 右侧该品类下逐张排列的产品 -->
@@ -271,22 +271,15 @@
 
     function fixUrl(u) {
       if (!u) return "";
-      if (String(u).indexOf("data:") === 0 || String(u).indexOf("http") === 0) return u;
-      return String(u).replace(/^\/+/, "");
-    }
-
-    function fallbackImgBox(el) {
-      if (!el || !el.parentNode) return;
-      var div = document.createElement("div");
-      div.className = "card-empty";
-      div.textContent = "No Image";
-      el.parentNode.replaceChild(div, el);
+      var str = String(u);
+      if (str.indexOf("data:") === 0 || str.indexOf("http") === 0) return str;
+      return str.replace(/^\/+/, "");
     }
 
     function renderImg(src, alt, cls) {
       var clean = fixUrl(src);
       if (!clean) return '<div class="card-empty">No Image</div>';
-      return '<img class="' + (cls || "card-img") + '" src="' + esc(clean) + '" alt="' + esc(alt || "") + '" onerror="fallbackImgBox(this)" />';
+      return '<img class="' + (cls || "card-img") + '" src="' + esc(clean) + '" alt="' + esc(alt || "") + '" />';
     }
 
     function getPriority(p) {
@@ -371,253 +364,3 @@
         fetch("data.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       ]).then(function (results) {
         var sJson = results[0];
-        var dJson = results[1];
-        var combined = Object.assign({}, dJson || {}, sJson || {});
-        if ((!combined.products || !combined.products.length) && dJson && Array.isArray(dJson.items)) {
-          combined.items = dJson.items;
-        }
-        var parsed = parseData(combined);
-        SITE = parsed.site;
-        CATEGORIES = parsed.categories;
-        PRODUCTS = parsed.products;
-
-        renderTopAndBanner();
-        renderHome();
-        renderCategoryListView();
-        renderFooter();
-      });
-    }
-
-    function renderTopAndBanner() {
-      if (SITE.site_name) document.title = SITE.site_name;
-
-      var socials = (Array.isArray(SITE.social_links) && SITE.social_links.length) ? SITE.social_links : DEFAULT_DATA.social_links;
-      document.getElementById("topSocial").innerHTML = socials.map(function (s) {
-        return '<a class="social-pill" href="' + esc(s.url || "#contact") + '">' + esc(s.platform || "Link") + '</a>';
-      }).join("");
-
-      var logoSrc = fixUrl(SITE.logo_image || "");
-      document.getElementById("siteLogo").innerHTML = logoSrc
-        ? '<a href="#home" onclick="event.preventDefault(); goHome();"><img src="' + esc(logoSrc) + '" alt="Logo" /></a>'
-        : '<a href="#home" class="logo-text" onclick="event.preventDefault(); goHome();">' + esc(SITE.site_name || "YUYU TOYS") + '</a>';
-
-      var b = SITE.banner || (Array.isArray(SITE.banner_slides) && SITE.banner_slides[0]) || {};
-      document.getElementById("heroTitle").textContent = b.title || "Welcome to YUYU TOYS";
-      document.getElementById("heroSub").textContent = b.subtitle || "";
-      var heroImg = document.getElementById("heroImg");
-      var bImg = fixUrl(b.image || "");
-      if (bImg) {
-        heroImg.src = bImg;
-        heroImg.style.display = "block";
-      } else {
-        heroImg.style.display = "none";
-      }
-
-      var about = SITE.about_section || {};
-      document.getElementById("aboutTitle").textContent = about.title || "About Us";
-      document.getElementById("aboutContent").textContent = about.content || "";
-    }
-
-    function productCardHtml(p) {
-      var cat = CATEGORIES.find(function (c) { return c.id === p.category_id; });
-      var safeId = esc(p.id);
-      return '<article class="card">' +
-        '<a href="#product/' + safeId + '" onclick="event.preventDefault(); goProductDetail(\'' + safeId + '\');">' + renderImg(p.images[0] || "", p.title) + '</a>' +
-        '<div class="card-body">' +
-          '<div>' +
-            (cat ? '<div class="card-meta">' + esc((cat.code ? cat.code + ". " : "") + cat.name) + '</div>' : '') +
-            '<div class="card-title"><a href="#product/' + safeId + '" onclick="event.preventDefault(); goProductDetail(\'' + safeId + '\');">' + esc(p.title) + '</a></div>' +
-            '<div class="card-desc">' + esc(p.short_desc) + '</div>' +
-          '</div>' +
-          '<a class="card-link" href="#product/' + safeId + '" onclick="event.preventDefault(); goProductDetail(\'' + safeId + '\');">View Details ›</a>' +
-        '</div>' +
-      '</article>';
-    }
-
-    function renderHome() {
-      var latestCandidates = PRODUCTS.filter(function (p) { return p.is_latest; });
-      var latestList = (latestCandidates.length ? latestCandidates : PRODUCTS).slice(0, 3);
-      document.getElementById("latestGrid").innerHTML = latestList.map(productCardHtml).join("");
-
-      document.getElementById("shootGrid").innerHTML = CATEGORIES.map(function (c) {
-        var found = PRODUCTS.find(function (p) { return p.category_id === c.id && p.images.length; });
-        var cover = c.cover_image || (found && found.images[0]) || "";
-        var cnt = PRODUCTS.filter(function (p) { return p.category_id === c.id; }).length;
-        var safeCid = esc(c.id);
-        return '<article class="card">' +
-          '<a href="#category/' + safeCid + '" onclick="event.preventDefault(); goCategory(\'' + safeCid + '\');">' + renderImg(cover, c.name) + '</a>' +
-          '<div class="card-body">' +
-            '<div>' +
-              '<div class="card-meta">' + esc(c.code ? c.code + " · " : "") + cnt + ' items</div>' +
-              '<div class="card-title"><a href="#category/' + safeCid + '" onclick="event.preventDefault(); goCategory(\'' + safeCid + '\');">' + esc(c.name) + '</a></div>' +
-              '<div class="card-desc">' + esc(c.summary || "") + '</div>' +
-            '</div>' +
-            '<a class="card-link" href="#category/' + safeCid + '" onclick="event.preventDefault(); goCategory(\'' + safeCid + '\');">Enter Category ›</a>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-
-      var newsList = (Array.isArray(SITE.news_list) && SITE.news_list.length) ? SITE.news_list : DEFAULT_DATA.news_list;
-      document.getElementById("newsGrid").innerHTML = newsList.map(function (n) {
-        var nImg = fixUrl(n.image || "");
-        return '<article class="news-card">' +
-          (nImg ? '<img src="' + esc(nImg) + '" alt="' + esc(n.title || "") + '" onerror="this.style.display=\'none\';" />' : '') +
-          '<div class="n-body">' +
-            '<div class="news-date">' + esc(n.date || "") + '</div>' +
-            '<h3 style="margin-bottom:6px; font-size:16px;">' + esc(n.title || "") + '</h3>' +
-            '<p style="font-size:13.5px; color:var(--muted);">' + esc(n.summary || "") + '</p>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-    }
-
-    function renderBreadcrumb(detailProd) {
-      var parts = ['<a href="#home" onclick="event.preventDefault(); goHome();">Home</a>'];
-      parts.push('<span>›</span>');
-      if (curCatId === "ALL" && !detailProd) {
-        parts.push('<span>All Categories</span>');
-      } else {
-        parts.push('<a href="#products" onclick="event.preventDefault(); goCategory(\'ALL\');">Products</a>');
-        var catObj = CATEGORIES.find(function (c) { return c.id === curCatId; });
-        if (catObj) {
-          parts.push('<span>›</span>');
-          if (detailProd) {
-            parts.push('<a href="#category/' + esc(catObj.id) + '" onclick="event.preventDefault(); goCategory(\'' + esc(catObj.id) + '\');">' + esc((catObj.code ? catObj.code + ". " : "") + catObj.name) + '</a>');
-          } else {
-            parts.push('<span>' + esc((catObj.code ? catObj.code + ". " : "") + catObj.name) + '</span>');
-          }
-        }
-        if (detailProd) {
-          parts.push('<span>›</span>');
-          parts.push('<span>' + esc(detailProd.title) + '</span>');
-        }
-      }
-      document.getElementById("breadcrumbBar").innerHTML = parts.join(" ");
-    }
-
-    function renderCategoryListView() {
-      var sideHtml = '<button class="side-cat-btn ' + (curCatId === "ALL" ? "active" : "") + '" onclick="goCategory(\'ALL\')"><span>All Categories</span><span>' + PRODUCTS.length + '</span></button>';
-      sideHtml += CATEGORIES.map(function (c) {
-        var cnt = PRODUCTS.filter(function (p) { return p.category_id === c.id; }).length;
-        var safeCid = esc(c.id);
-        var label = (c.code ? c.code + ". " : "") + c.name;
-        return '<button class="side-cat-btn ' + (curCatId === c.id ? "active" : "") + '" onclick="goCategory(\'' + safeCid + '\')"><span>' + esc(label) + '</span><span>' + cnt + '</span></button>';
-      }).join("");
-      document.getElementById("sideCatList").innerHTML = sideHtml;
-
-      var list = curCatId === "ALL"
-        ? PRODUCTS
-        : PRODUCTS.filter(function (p) { return p.category_id === curCatId; });
-
-      document.getElementById("categoryProductsGrid").innerHTML = list.length
-        ? list.map(productCardHtml).join("")
-        : '<p style="color:var(--muted);">No products in this category yet.</p>';
-
-      var recList = PRODUCTS.filter(function (p) { return p.recommended; });
-      var showRec = (recList.length ? recList : PRODUCTS).slice(0, 3);
-      document.getElementById("recommendGrid").innerHTML = showRec.map(productCardHtml).join("");
-    }
-
-    function renderFooter() {
-      var fc = SITE.footer_contact || {};
-      var logoSrc = fixUrl(fc.footer_logo || SITE.logo_image || "");
-      document.getElementById("footerLogoBox").innerHTML =
-        (logoSrc ? '<img src="' + esc(logoSrc) + '" alt="Logo" />' : '') +
-        '<div style="font-weight:700; font-size:16px;">' + esc(fc.company_name || SITE.site_name || "YUYU TOYS") + '</div>';
-
-      var parts = [];
-      if (fc.address) parts.push('<p style="font-size:14px; margin-bottom:6px;">Address: ' + esc(fc.address) + '</p>');
-      if (fc.phone) parts.push('<p style="font-size:14px; margin-bottom:6px;">Tel / WhatsApp: ' + esc(fc.phone) + '</p>');
-      if (fc.email) parts.push('<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:' + esc(fc.email) + '" style="text-decoration:underline;">' + esc(fc.email) + '</a></p>');
-      if (fc.extra_info) parts.push('<p style="font-size:13px; color:#9ca3af; margin-top:8px;">' + esc(fc.extra_info) + '</p>');
-
-      document.getElementById("footerContactBox").innerHTML =
-        '<h4 style="margin-bottom:10px; font-size:16px;">Contact Info</h4>' +
-        (parts.join("") || '<p style="font-size:14px;">Email: info@yingmuk.com</p>');
-    }
-
-    function goHome() {
-      document.getElementById("productsView").style.display = "none";
-      document.getElementById("homeView").style.display = "block";
-    }
-
-    function goCategory(catId) {
-      curCatId = catId || "ALL";
-      curProdId = null;
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsView").style.display = "block";
-      document.getElementById("productDetailView").style.display = "none";
-      document.getElementById("categoryListView").style.display = "block";
-
-      var catObj = CATEGORIES.find(function (c) { return c.id === curCatId; });
-      document.getElementById("viewTitle").textContent = catObj ? ((catObj.code ? catObj.code + ". " : "") + catObj.name) : "All Products";
-      renderBreadcrumb(null);
-      renderCategoryListView();
-    }
-
-    function goProductDetail(prodId) {
-      var p = PRODUCTS.find(function (x) { return x.id === prodId; }) || PRODUCTS[0];
-      if (!p) return;
-      curProdId = p.id;
-      curCatId = p.category_id || curCatId;
-
-      var specs = p.specs || {};
-      var mail = (SITE.footer_contact && SITE.footer_contact.email) || "info@yingmuk.com";
-
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsView").style.display = "block";
-      document.getElementById("categoryListView").style.display = "none";
-      document.getElementById("productDetailView").style.display = "block";
-      document.getElementById("viewTitle").textContent = p.title;
-      renderBreadcrumb(p);
-
-      var firstSrc = p.images[0] || "";
-      var thumbsHtml = p.images.map(function (u, i) {
-        return '<img src="' + esc(u) + '" class="' + (i === 0 ? "active" : "") + '" onclick="selectDetailThumb(' + i + ')" />';
-      }).join("");
-
-      document.getElementById("productDetailView").innerHTML =
-        '<div class="detail-box">' +
-          '<div style="margin-bottom:16px;">' +
-            '<button class="btn-outline" onclick="goCategory(curCatId)">‹ Back to Category List</button>' +
-          '</div>' +
-          '<div class="detail-grid">' +
-            '<div>' +
-              (firstSrc ? '<img id="detailMainImg" class="detail-main" src="' + esc(firstSrc) + '" alt="' + esc(p.title) + '" />' : '<div class="card-empty">No Image</div>') +
-              '<div class="detail-thumbs" id="detailThumbs">' + thumbsHtml + '</div>' +
-            '</div>' +
-            '<div>' +
-              '<h2 style="font-size:24px; margin-bottom:8px;">' + esc(p.title) + '</h2>' +
-              '<p style="color:var(--muted); margin-bottom:14px; white-space:pre-line;">' + esc(p.description) + '</p>' +
-              '<table class="spec-table">' +
-                '<tr><th>MOQ</th><td>' + esc(specs.moq || "-") + '</td></tr>' +
-                '<tr><th>Weight</th><td>' + esc(specs.weight || "-") + '</td></tr>' +
-                '<tr><th>Lead Time</th><td>' + esc(specs.lead_time || "-") + '</td></tr>' +
-                '<tr><th>Size</th><td>' + esc(specs.size || "-") + '</td></tr>' +
-                '<tr><th>Carton Spec</th><td>' + esc(specs.carton_spec || "-") + '</td></tr>' +
-              '</table>' +
-              '<div style="margin-top:18px;">' +
-                '<a class="btn" href="mailto:' + encodeURIComponent(mail) + '?subject=' + encodeURIComponent("Inquiry: " + p.title) + '">Inquiry Now</a>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-
-      renderCategoryListView();
-    }
-
-    function selectDetailThumb(idx) {
-      var p = PRODUCTS.find(function (x) { return x.id === curProdId; });
-      if (!p || !p.images[idx]) return;
-      var main = document.getElementById("detailMainImg");
-      if (main) main.src = p.images[idx];
-      var list = document.querySelectorAll("#detailThumbs img");
-      for (var i = 0; i < list.length; i++) {
-        list[i].classList.toggle("active", i === idx);
-      }
-    }
-
-    boot();
-  </script>
-</body>
-</html>

@@ -1,105 +1,118 @@
 media:
   input: images
-  output: /images
+  output: images
 
 content:
-  - name: site_config
-    label: 全站可视化编辑（首页/产品/新闻/联系）
+  - name: site_settings
+    label: 网站设置与内容
     path: data/site.json
-    type: file
+    type: json
     fields:
+      - name: site_name
+        label: 网站名称
+        type: string
+
+      - name: logo_image
+        label: 头部 Logo 图片
+        type: image
+
       - name: social_links
-        label: 1. 顶部社媒图标链接
+        label: 顶部社媒链接
         type: object
         list: true
         fields:
           - name: platform
-            label: 平台名称（如 WhatsApp / Facebook / Instagram / YouTube / TikTok / LinkedIn / Email）
+            label: 平台名称
             type: string
           - name: url
-            label: 跳转链接
+            label: 链接地址
             type: string
 
-      - name: logo_image
-        label: 2. 顶部 Logo 图片（留空则显示文字）
-        type: image
-      - name: site_name
-        label: 网站名称 / Logo 备选文字
-        type: string
-
       - name: nav_links
-        label: 3. 导航栏（建议 5 项：Home / About Us / Products / News / Contact）
+        label: 顶部导航栏
         type: object
         list: true
         fields:
           - name: label
-            label: 导航名称
+            label: 导航文字
             type: string
           - name: url
-            label: 跳转锚点或链接（如 #home, #about, #products, #news, #contact）
+            label: 跳转锚点/链接
             type: string
 
       - name: banner_slides
-        label: 4. 横幅轮播图（可自由增减张数）
+        label: 首页轮播横幅
         type: object
         list: true
         fields:
           - name: image
-            label: 轮播图片
+            label: 横幅图片
             type: image
           - name: title
-            label: 横幅标题（可选）
+            label: 主标题
             type: string
           - name: subtitle
-            label: 横幅副标题（可选）
+            label: 副标题
             type: string
           - name: link_text
-            label: 按钮文字（可选）
+            label: 按钮文字
             type: string
           - name: link_url
-            label: 按钮链接（可选）
+            label: 按钮链接
             type: string
 
       - name: latest_products
-        label: 5. 最新产品（可勾选置顶）
+        label: 产品库与权重（自动取前3进 Latest Products）
         type: object
         list: true
         fields:
           - name: name
             label: 产品名称
             type: string
+          - name: category
+            label: 所属分类（与下方6个分类名称一致）
+            type: string
+          - name: priority
+            label: 优先级权重（数字越小越靠前，如 1、2、3）
+            type: number
+            default: 99
           - name: sku
-            label: 产品型号/编号
+            label: 产品编号 / SKU
             type: string
           - name: image
-            label: 产品主图
+            label: 主图
             type: image
+          - name: gallery
+            label: 更多细节图（多图展示）
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: 细节图片
+                type: image
           - name: summary
-            label: 简短描述
-            type: text
+            label: 产品简介
+            type: string
           - name: specs
-            label: 产品参数（如 材质：PVC；尺寸：10cm；包装：OPP袋）
+            label: 详细参数（每行一条，如 MOQ: 1000 pcs）
             type: text
-          - name: pinned
-            label: 是否置顶显示
-            type: boolean
 
       - name: product_shoot_categories
-        label: 6. Product Shoot 分类与子产品（默认6个，可继续添加）
+        label: Product Show 六大分类
         type: object
         list: true
         fields:
           - name: category_name
-            label: 栏目/分类名称
+            label: 分类名称
+            type: string
+          - name: category_desc
+            label: 分类简介
             type: string
           - name: category_image
-            label: 栏目封面图
+            label: 分类封面图
             type: image
-          - name: category_desc
-            label: 栏目简介
-            type: text
           - name: sub_categories
-            label: 子分类/产品列表（点击栏目后进入查看详情、参数与放大看图）
+            label: 分类下图文产品列表
             type: object
             list: true
             fields:
@@ -109,84 +122,96 @@ content:
               - name: product_title
                 label: 产品标题
                 type: string
+              - name: priority
+                label: 优先级权重（数字越小越靠前）
+                type: number
+                default: 100
               - name: product_image
-                label: 产品图片
+                label: 产品主图
                 type: image
+              - name: gallery
+                label: 更多多图（详情页可切换缩放）
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: 附图
+                    type: image
               - name: parameters
-                label: 产品参数详情（可用分号或换行分隔多条参数）
+                label: 产品参数（每行一条，如 Material: Soft PVC）
                 type: text
               - name: description
-                label: 产品说明
+                label: 详细说明
                 type: text
 
       - name: about_section
-        label: About Us 板块内容
+        label: 关于我们
         type: object
         fields:
           - name: title
-            label: 板块标题
+            label: 栏目名称
             type: string
           - name: content
-            label: 公司介绍文案
+            label: 公司介绍
             type: text
 
       - name: inquiry_section
-        label: 7. 询盘板块（图片 + 居中按钮 + 邮件/表单）
+        label: 询盘横幅设置
         type: object
         fields:
-          - name: bg_image
-            label: 询盘背景图片
-            type: image
           - name: heading
-            label: 询盘提示标题
+            label: 询盘标题
             type: string
           - name: button_text
-            label: 居中按钮文字
+            label: 按钮文字
             type: string
           - name: quick_email
-            label: 接收询盘邮箱（用于快捷邮件与表单提示）
+            label: 快捷接收邮箱
             type: string
           - name: form_endpoint
-            label: 表单提交接口地址（可选，填 Formspree/Web3Forms 地址即可自动收件；留空则自动调用本机邮件发送）
+            label: 表单提交接口（可选，留空则唤起邮件客户端）
             type: string
+          - name: bg_image
+            label: 背景图片
+            type: image
 
       - name: news_list
-        label: 8. News 新闻动态（可随时新增/更新）
+        label: 新闻动态
         type: object
         list: true
         fields:
           - name: date
-            label: 发布日期
+            label: 日期
             type: string
           - name: title
             label: 新闻标题
             type: string
           - name: image
-            label: 新闻配图（可选）
+            label: 配图
             type: image
           - name: summary
-            label: 新闻摘要/内容
+            label: 摘要
             type: text
 
       - name: footer_contact
-        label: 9. 底部联系板块（Logo + 联系信息）
+        label: 底部联系信息
         type: object
         fields:
-          - name: footer_logo
-            label: 底部 Logo 图片（留空则沿用顶部 Logo）
-            type: image
           - name: company_name
-            label: 公司/品牌名称
+            label: 公司名称
             type: string
+          - name: footer_logo
+            label: 底部 Logo
+            type: image
           - name: address
             label: 地址
             type: string
           - name: phone
-            label: 电话 / WhatsApp / WeChat
+            label: 电话 / IM
             type: string
           - name: email
-            label: 联系邮箱
+            label: 邮箱
             type: string
           - name: extra_info
-            label: 补充信息（营业时间/版权说明等）
+            label: 补充说明
             type: text

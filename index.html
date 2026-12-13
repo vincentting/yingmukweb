@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YINGMUK</title>
+  <title>YOYO TOY</title>
   <style>
     :root {
       --primary: #111827;
@@ -21,347 +21,737 @@
     img { max-width: 100%; display: block; }
     .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; flex-wrap: wrap; gap: 12px; }
-    .brand { font-size: 24px; font-weight: 800; color: var(--primary); }
-    nav.main-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    nav.main-nav a { padding: 7px 14px; border-radius: 6px; font-weight: 600; }
+    /* Topbar & Header */
+    .topbar { background: #0f172a; color: #f8fafc; padding: 7px 0; font-size: 13px; }
+    .topbar-inner { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .social-pill { padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+    .social-pill:hover { background: var(--accent); color: #fff; }
+
+    header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60; }
+    .logo-bar { text-align: center; padding: 14px 0 6px; }
+    .logo-bar img { max-height: 62px; margin: 0 auto; }
+    .logo-text { font-size: 28px; font-weight: 800; color: var(--primary); }
+    nav.main-nav { display: flex; justify-content: center; gap: 8px; padding: 8px 0 14px; flex-wrap: wrap; }
+    nav.main-nav a { padding: 7px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
     nav.main-nav a:hover, nav.main-nav a.active { background: var(--accent); color: #fff; }
 
-    section.block { padding: 48px 0; }
-    .block-title { font-size: 24px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; font-size: 14px; }
-    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    /* Hero Slider */
+    .hero-slider { position: relative; overflow: hidden; background: #111827; max-height: 480px; }
+    .slide { display: none; position: relative; }
+    .slide.active { display: block; }
+    .slide img { width: 100%; height: 460px; object-fit: cover; }
+    .slide-caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 24px; background: rgba(0,0,0,0.34); }
+    .slide-caption h2 { font-size: 36px; margin-bottom: 10px; }
+    .slide-caption p { font-size: 16px; max-width: 680px; margin-bottom: 18px; }
+    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; z-index: 5; }
+    .slider-btn.prev { left: 16px; }
+    .slider-btn.next { right: 16px; }
 
-    .catalog-layout { display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 820px) { .catalog-layout { grid-template-columns: 1fr; } }
-    .cat-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .cat-item { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 7px; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-    .cat-item.active { background: var(--accent); color: #fff; }
+    .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; font-size: 14px; }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-secondary:hover { border-color: var(--primary); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .grid-3 { grid-template-columns: 1fr; } }
+    section.block { padding: 50px 0; }
+    .block-title { font-size: 26px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 200px; object-fit: cover; background: #f1f5f9; }
-    .card-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
-    .card-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
-    .card-link { font-size: 13px; font-weight: 600; color: var(--accent); }
+    /* Homepage Products Entry Image */
+    .entry-banner { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 30px; cursor: pointer; background: #fff; }
+    .entry-banner img { width: 100%; max-height: 340px; object-fit: cover; }
 
-    .detail-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
-    .stage { border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .stage img { max-height: 380px; width: auto; max-width: 100%; transition: transform 0.2s ease; cursor: zoom-in; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
-    .thumbs img.active { border-color: var(--accent); }
-    table.spec { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    table.spec th, table.spec td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
-    table.spec th { width: 120px; background: #f9fafb; }
+    /* Products List Layout: Left Categories + Right Product Cards */
+    .catalog-layout { display: grid; grid-template-columns: 245px 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 860px) { .catalog-layout { grid-template-columns: 1fr; } }
 
-    footer { background: #111827; color: #e5e7eb; padding: 36px 0; margin-top: 40px; }
+    .cat-sidebar { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; position: sticky; top: 112px; }
+    .cat-sidebar h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; padding: 0 8px; }
+    .cat-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; transition: 0.15s; }
+    .cat-link:hover { background: #f3f4f6; }
+    .cat-link.active { background: var(--accent); color: #fff; }
+
+    /* 3 Columns Grid */
+    .prod-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 960px) { .prod-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .prod-grid-3 { grid-template-columns: 1fr; } }
+
+    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,0.06); }
+    .card-carousel { position: relative; height: 220px; background: #f3f4f6; overflow: hidden; }
+    .card-carousel img { width: 100%; height: 220px; object-fit: cover; }
+    .pin-badge { position: absolute; top: 10px; left: 10px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; z-index: 2; }
+    .mini-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; z-index: 2; }
+    .mini-arrow.prev { left: 8px; }
+    .mini-arrow.next { right: 8px; }
+
+    .prod-card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .prod-sku { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .prod-title-link { display: block; font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .prod-title-link:hover { color: var(--accent); text-decoration: underline; }
+    .prod-summary { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+    .prod-detail-link { font-size: 13px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Sequence 1~N & Prev/Next */
+    .seq-bar { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .seq-nums { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seq-btn { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .seq-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Product Detail View */
+    .detail-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
+    .detail-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .detail-main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: start; }
+    @media (max-width: 860px) { .detail-main-grid { grid-template-columns: 1fr; } }
+
+    .detail-stage { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #f8fafc; min-height: 360px; display: flex; align-items: center; justify-content: center; }
+    .detail-stage img { max-height: 440px; width: auto; max-width: 100%; transition: transform 0.25s ease; cursor: zoom-in; }
+    .detail-stage img.zoomed { cursor: zoom-out; }
+    .zoom-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .multi-gallery-title { font-size: 14px; font-weight: 700; margin: 18px 0 8px; }
+    .multi-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; }
+    .multi-gallery-grid img { width: 100%; height: 92px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .multi-gallery-grid img.selected { border-color: var(--accent); }
+
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+    .spec-table th { width: 135px; background: #f9fafb; font-weight: 600; }
+
+    .desc-panel { margin-top: 28px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .desc-panel-head { background: #f9fafb; padding: 12px 20px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 16px; border-left: 4px solid var(--accent); }
+    .desc-panel-body { padding: 20px; font-size: 15px; color: #374151; white-space: pre-line; }
+
+    .rec-section { margin-top: 42px; padding-top: 28px; border-top: 2px solid var(--border); }
+
+    /* News, Inquiry, Footer */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .news-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .news-card img { width: 100%; height: 180px; object-fit: cover; }
+    .news-card .body { padding: 16px; }
+    .news-date { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+
+    .inquiry-banner { position: relative; min-height: 270px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background-size: cover; background-position: center; background-color: #1e293b; }
+    .inquiry-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.56); }
+    .inquiry-content { position: relative; z-index: 2; padding: 34px 20px; }
+    .inquiry-content h2 { font-size: 30px; margin-bottom: 16px; }
+
+    footer.site-footer { background: #111827; color: #e5e7eb; padding: 44px 0 26px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+    .footer-logo img { max-height: 54px; margin-bottom: 12px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; color: var(--text); border-radius: 12px; max-width: 520px; width: 100%; padding: 24px; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand" id="brandName" onclick="event.preventDefault(); showHome();">YINGMUK</a>
-      <nav class="main-nav">
-        <a href="#home" onclick="event.preventDefault(); showHome();">Home</a>
-        <a href="#about" onclick="showHome();">About Us</a>
-        <a href="#products" onclick="event.preventDefault(); showProducts('ALL');">Products</a>
-        <a href="#contact" onclick="showHome();">Contact</a>
-      </nav>
+
+  <div class="topbar">
+    <div class="container topbar-inner" id="cms-social"></div>
+  </div>
+
+  <header class="site-header" id="home">
+    <div class="container">
+      <div class="logo-bar" id="cms-logo"></div>
+      <nav class="main-nav" id="cms-nav"></nav>
     </div>
   </header>
 
-  <div id="homeView">
+  <!-- 1. 首页视图 -->
+  <div id="home-view">
+    <section class="hero-slider" id="hero-slider" style="display:none;">
+      <div id="cms-slides"></div>
+      <button class="slider-btn prev" onclick="moveHeroSlide(-1)">‹</button>
+      <button class="slider-btn next" onclick="moveHeroSlide(1)">›</button>
+    </section>
+
     <section class="block" id="about">
       <div class="container">
-        <div class="block-title"><span id="aboutTitle">About Us</span></div>
-        <p id="aboutText">Custom manufacturing and wholesale supply.</p>
+        <div class="block-title"><span id="cms-about-title">About Us</span></div>
+        <p id="cms-about-content" style="max-width:860px; color:#374151;"></p>
       </div>
     </section>
 
-    <section class="block" id="latest" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <section class="block" id="home-products" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
       <div class="container">
         <div class="block-title">
-          <span>Latest Products</span>
-          <a href="#products" class="btn" onclick="event.preventDefault(); showProducts('ALL');">All Products ›</a>
+          <span>Products</span>
+          <a href="#products" class="btn" onclick="event.preventDefault(); goProductsList('ALL');">All Products ›</a>
         </div>
-        <div class="grid-3" id="latestGrid"></div>
+        <div class="entry-banner" id="cms-entry-banner" style="display:none;" onclick="goProductsList('ALL')"></div>
+
+        <div class="block-title" style="font-size:22px;">
+          <span>Latest Products</span>
+        </div>
+        <div class="prod-grid-3" id="cms-latest-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="news">
+      <div class="container">
+        <div class="block-title"><span>News</span></div>
+        <div class="grid-3" id="cms-news"></div>
       </div>
     </section>
   </div>
 
-  <section class="block" id="productsView" style="display:none;">
+  <!-- 2. 产品中心视图（列表 + 详情 + Recommend） -->
+  <section class="block" id="products-view" style="display:none; min-height:65vh;">
     <div class="container">
       <div class="block-title">
         <span>Products</span>
-        <button class="btn-secondary" onclick="showHome()">‹ Back to Home</button>
+        <a href="#home" class="btn-secondary" onclick="event.preventDefault(); goHome();">‹ Home</a>
       </div>
 
-      <div id="listMode">
+      <!-- 2A. 左侧类别链接 + 右侧产品网格列表 -->
+      <div id="products-list-mode">
         <div class="catalog-layout">
-          <aside class="cat-box" id="catSidebar"></aside>
+          <aside class="cat-sidebar">
+            <h3>Categories</h3>
+            <div id="cms-cat-links"></div>
+          </aside>
+
           <div>
-            <div class="grid-3" id="productsGrid"></div>
-            <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;" id="seqBar"></div>
+            <div class="prod-grid-3" id="cms-products-grid"></div>
+            <div class="seq-bar">
+              <button class="btn-secondary" onclick="stepListOrDetail(-1)">‹ Previous</button>
+              <div class="seq-nums" id="cms-seq-list"></div>
+              <button class="btn-secondary" onclick="stepListOrDetail(1)">Next ›</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div id="detailMode" style="display:none;">
-        <div class="detail-box" id="detailBox"></div>
+      <!-- 2B. 细分产品详情页（主图轮播放大 + 参数 + 描述 + 咨询） -->
+      <div id="products-detail-mode" style="display:none;">
+        <div class="detail-box" id="cms-product-detail"></div>
       </div>
 
-      <div style="margin-top:40px; padding-top:24px; border-top:1px solid var(--border);">
+      <!-- 2C. 底部 Recommend 推荐产品 -->
+      <div class="rec-section">
         <div class="block-title"><span>Recommend</span></div>
-        <div class="grid-3" id="recGrid"></div>
+        <div class="prod-grid-3" id="cms-recommend-grid"></div>
       </div>
     </div>
   </section>
 
-  <footer id="contact">
-    <div class="container">
-      <h3 style="margin-bottom:8px;">Contact</h3>
-      <p id="contactInfo" style="font-size:14px; color:#cbd5e1;">Email: info@yingmuk.com</p>
+  <!-- 全站询盘横幅 -->
+  <section class="inquiry-banner" id="inquiry">
+    <div class="inquiry-content">
+      <h2 id="cms-inquiry-heading">Need Custom Samples or Quotation?</h2>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" id="cms-inquiry-btn" onclick="openInquiryModal('')">Inquiry Now</button>
+        <a id="cms-quick-mailto" href="mailto:info@yingmuk.com" style="background:rgba(255,255,255,0.16); border:1px solid #fff; color:#fff; padding:10px 20px; border-radius:6px; font-weight:600;">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-logo" id="cms-footer-logo"></div>
+      <div id="cms-footer-info"></div>
     </div>
   </footer>
 
+  <!-- 询盘弹窗 -->
+  <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeInquiryModal()">×</button>
+      <h3 style="margin-bottom:14px;">Product Inquiry</h3>
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label>Name / Company</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-group">
+          <label>Email / WhatsApp / WeChat</label>
+          <input type="text" name="contact" required />
+        </div>
+        <div class="form-group">
+          <label>Product & Requirements</label>
+          <textarea name="message" id="inquiryMessage" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Submit Inquiry</button>
+        <p id="inquiryStatus" style="margin-top:10px; font-size:13px; color:#059669;"></p>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_DB = {
-      site_name: "YINGMUK",
-      about_section: { title: "About Us", content: "Custom manufacturing and wholesale supply." },
-      footer_contact: { email: "info@yingmuk.com" },
-      categories: [
-        { id: "cat-1", name: "Category A" },
-        { id: "cat-2", name: "Category B" },
-        { id: "cat-3", name: "Category C" },
-        { id: "cat-4", name: "Category D" },
-        { id: "cat-5", name: "Category E" },
-        { id: "cat-6", name: "Category F" }
-      ],
-      items: [
-        {
-          id: "sample-1",
-          category_id: "cat-1",
-          title: "Sample Product 01",
-          short_desc: "Custom design & OEM/ODM support.",
-          description: "Full product description here.",
-          gallery_images: [],
-          specs: { moq: "500 pcs", weight: "50g", lead_time: "10-15 days", size: "10x8cm", carton_spec: "200 pcs/ctn" },
-          pinned: true,
-          recommended: true
-        }
-      ]
-    };
+    const INITIAL_TITLE = document.title;
+    const PLACEHOLDER_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
+      '<rect width="800" height="500" fill="#f1f5f9"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="22">No Image Uploaded</text>' +
+      '</svg>'
+    );
 
-    let DB = DEFAULT_DB;
-    let curCat = "ALL";
-    let curDetailId = null;
-    let curImgIdx = 0;
-    let curZoom = 1;
+    let RAW_DATA = {};
+    let CATEGORIES = [];
+    let PRODUCTS = [];
+    let activeCategoryId = 'ALL';
+    let currentPage = 1;
+    const perPage = 6;
+    let activeDetailId = null;
+    let detailImgIdx = 0;
+    let detailZoom = 1;
+    let cardSlideIndices = {};
+    let heroIdx = 0;
 
-    function esc(s) {
-     function esc(s) {
-    return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-    function imgUrl(u) {
-      if (!u) return "";
-      if (String(u).startsWith("data:") || String(u).startsWith("http")) return u;
-      return String(u).replace(/^\/+/, "");
+    function fixImg(url) {
+      if (!url) return PLACEHOLDER_SVG;
+      if (String(url).startsWith('data:') || String(url).startsWith('http')) return url;
+      return String(url).replace(/^\/+/, '');
     }
 
-    function getImgs(p) {
-      const list = Array.isArray(p.gallery_images)
-        ? p.gallery_images.map(function (g) { return typeof g === "string" ? g : ((g && g.image) || ""); }).filter(Boolean)
-        : [];
-      return list.map(imgUrl).filter(Boolean);
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[s]));
     }
 
-    async function boot() {
-      try {
-        const res = await fetch("data.json?t=" + Date.now());
-        if (res.ok) {
-          const json = await res.json();
-          if (json && typeof json === "object") {
-            DB = {
-              site_name: json.site_name || DEFAULT_DB.site_name,
-              about_section: json.about_section || DEFAULT_DB.about_section,
-              footer_contact: json.footer_contact || DEFAULT_DB.footer_contact,
-              categories: Array.isArray(json.categories) && json.categories.length ? json.categories.slice(0, 6) : DEFAULT_DB.categories,
-              items: Array.isArray(json.items) && json.items.length ? json.items : DEFAULT_DB.items
-            };
-          }
-        }
-      } catch (e) {
-        console.warn("Fallback data used:", e);
+    function normalizeProduct(p, idx) {
+      let imgs = [];
+      if (Array.isArray(p.gallery_images) && p.gallery_images.length) {
+        imgs = p.gallery_images.map(g => (typeof g === 'string' ? g : (g.image || ''))).filter(Boolean);
+      } else if (Array.isArray(p.images) && p.images.length) {
+        imgs = p.images.filter(Boolean);
+      } else if (p.image) {
+        imgs = [p.image];
       }
-
-      DB.items.sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
-      renderBase();
-      renderCards();
+      const specs = p.specs || {};
+      return {
+        id: p.id || p.sku || ('prod-' + (idx + 1)),
+        sku: p.sku || p.sub_category || '',
+        category_id: p.category_id || 'cat-1',
+        title: p.title || p.name || ('Product ' + (idx + 1)),
+        short_desc: p.short_desc || p.summary || '',
+        description: p.description || p.short_desc || '',
+        images: imgs,
+        specs: {
+          moq: specs.moq || p.moq || '-',
+          weight: specs.weight || p.weight || '-',
+          lead_time: specs.lead_time || p.lead_time || '-',
+          size: specs.size || p.size || '-',
+          carton_spec: specs.carton_spec || p.carton_spec || '-'
+        },
+        pinned: !!(p.pinned || p.latest),
+        recommended: !!(p.recommended || p.pinned)
+      };
     }
 
-    function renderBase() {
-      document.title = DB.site_name;
-      document.getElementById("brandName").textContent = DB.site_name;
-      if (DB.about_section) {
-        document.getElementById("aboutTitle").textContent = DB.about_section.title || "About Us";
-        document.getElementById("aboutText").textContent = DB.about_section.content || "";
-      }
-      if (DB.footer_contact && DB.footer_contact.email) {
-        document.getElementById("contactInfo").textContent = "Email: " + DB.footer_contact.email;
+    async function init() {
+      const [mainJson, prodJson] = await Promise.all([
+        fetch('data.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch('data/products.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+      ]);
+
+      RAW_DATA = mainJson || {};
+      const catsSource = (Array.isArray(RAW_DATA.categories) && RAW_DATA.categories.length)
+        ? RAW_DATA.categories
+        : (Array.isArray(prodJson.categories) && prodJson.categories.length ? prodJson.categories : [
+            { id: 'cat-1', name: 'Category A' },
+            { id: 'cat-2', name: 'Category B' },
+            { id: 'cat-3', name: 'Category C' },
+            { id: 'cat-4', name: 'Category D' },
+            { id: 'cat-5', name: 'Category E' },
+            { id: 'cat-6', name: 'Category F' }
+          ]);
+      CATEGORIES = catsSource.slice(0, 6);
+
+      const rawItems = (Array.isArray(RAW_DATA.items) && RAW_DATA.items.length)
+        ? RAW_DATA.items
+        : (Array.isArray(RAW_DATA.products) && RAW_DATA.products.length)
+          ? RAW_DATA.products
+          : (Array.isArray(prodJson.items) ? prodJson.items : []);
+
+      PRODUCTS = rawItems.map(normalizeProduct);
+      PRODUCTS.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      renderSite();
+      handleRouteFromHash();
+      window.addEventListener('hashchange', handleRouteFromHash);
+    }
+
+    function handleRouteFromHash() {
+      const h = decodeURIComponent(window.location.hash || '');
+      if (h.startsWith('#product/')) {
+        const pid = h.replace('#product/', '');
+        showProductDetail(pid, false);
+      } else if (h.startsWith('#products/')) {
+        const cid = h.replace('#products/', '') || 'ALL';
+        showProductsList(cid, false);
+      } else if (h === '#products') {
+        showProductsList('ALL', false);
+      } else {
+        document.getElementById('products-view').style.display = 'none';
+        document.getElementById('home-view').style.display = 'block';
       }
     }
 
-    function cardHtml(p) {
-      const imgs = getImgs(p);
-      const firstImg = imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.title)}" />` : `<div style="height:200px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px;">No Image</div>`;
-      return `
-        <article class="card">
-          <a href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">${firstImg}</a>
-          <div class="card-body">
-            <div>
-              <div class="card-title"><a href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">${esc(p.title)}</a></div>
-              <div class="card-desc">${esc(p.short_desc || "")}</div>
+    function goHome() {
+      history.replaceState(null, '', '#home');
+      document.getElementById('products-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+    }
+
+    function goProductsList(catId) {
+      window.location.hash = catId && catId !== 'ALL' ? `#products/${encodeURIComponent(catId)}` : '#products';
+      showProductsList(catId || 'ALL', true);
+    }
+
+    function goProductDetail(prodId) {
+      window.location.hash = `#product/${encodeURIComponent(prodId)}`;
+      showProductDetail(prodId, true);
+    }
+
+    function renderSite() {
+      const d = RAW_DATA;
+      if (d.site_name) document.title = d.site_name;
+
+      document.getElementById('cms-social').innerHTML = (d.social_links || []).map(s =>
+        `<a class="social-pill" href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.platform)}</a>`
+      ).join('');
+
+      const logoEl = document.getElementById('cms-logo');
+      logoEl.innerHTML = d.logo_image
+        ? `<a href="#home" onclick="event.preventDefault(); goHome();"><img src="${esc(fixImg(d.logo_image))}" alt="Logo" /></a>`
+        : `<a href="#home" class="logo-text" onclick="event.preventDefault(); goHome();">${esc(d.site_name || INITIAL_TITLE)}</a>`;
+
+      const navs = (d.nav_links && d.nav_links.length) ? d.nav_links : [
+        { label: 'Home', url: '#home' },
+        { label: 'About Us', url: '#about' },
+        { label: 'Products', url: '#products' },
+        { label: 'News', url: '#news' },
+        { label: 'Contact', url: '#contact' }
+      ];
+      document.getElementById('cms-nav').innerHTML = navs.map(n => {
+        const isProd = (n.url || '').toLowerCase().includes('product');
+        return `<a href="${esc(n.url || '#')}" onclick="${isProd ? "event.preventDefault(); goProductsList('ALL');" : 'goHome();'}">${esc(n.label)}</a>`;
+      }).join('');
+
+      const slides = d.banner_slides || [];
+      if (slides.length) {
+        document.getElementById('hero-slider').style.display = 'block';
+        document.getElementById('cms-slides').innerHTML = slides.map((s, i) => `
+          <div class="slide ${i === 0 ? 'active' : ''}">
+            ${s.image ? `<img src="${esc(fixImg(s.image))}" alt="${esc(s.title || '')}" />` : ''}
+            <div class="slide-caption">
+              ${s.title ? `<h2>${esc(s.title)}</h2>` : ''}
+              ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ''}
+              ${s.link_text ? `<a class="btn" href="${esc(s.link_url || '#products')}" onclick="${(s.link_url || '').includes('product') ? "event.preventDefault(); goProductsList('ALL');" : ''}">${esc(s.link_text)}</a>` : ''}
             </div>
-            <a class="card-link" href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">Details ›</a>
+          </div>
+        `).join('');
+      }
+
+      if (d.about_section) {
+        document.getElementById('cms-about-title').textContent = d.about_section.title || 'About Us';
+        document.getElementById('cms-about-content').textContent = d.about_section.content || '';
+      }
+
+      if (d.products_entry_image) {
+        const eb = document.getElementById('cms-entry-banner');
+        eb.style.display = 'block';
+        eb.innerHTML = `<img src="${esc(fixImg(d.products_entry_image))}" alt="Products" />`;
+      }
+
+      const latest = PRODUCTS.slice(0, 3);
+      document.getElementById('cms-latest-grid').innerHTML = latest.map(p => renderCardHtml(p, 'home')).join('');
+
+      document.getElementById('cms-news').innerHTML = (d.news_list || []).map(n => `
+        <article class="news-card">
+          ${n.image ? `<img src="${esc(fixImg(n.image))}" alt="${esc(n.title)}" />` : ''}
+          <div class="body">
+            <div class="news-date">${esc(n.date || '')}</div>
+            <h3 style="margin-bottom:8px;">${esc(n.title)}</h3>
+            <p style="font-size:14px; color:#4b5563;">${esc(n.summary || '')}</p>
+          </div>
+        </article>
+      `).join('');
+
+      const inq = d.inquiry_section || {};
+      if (inq.bg_image) document.getElementById('inquiry').style.backgroundImage = `url('${fixImg(inq.bg_image)}')`;
+      document.getElementById('cms-inquiry-heading').textContent = inq.heading || 'Need Custom Samples or Quotation?';
+      document.getElementById('cms-inquiry-btn').textContent = inq.button_text || 'Inquiry Now';
+      const mail = inq.quick_email || (d.footer_contact && d.footer_contact.email) || 'info@yingmuk.com';
+      document.getElementById('cms-quick-mailto').href = `mailto:${encodeURIComponent(mail)}`;
+
+      const fc = d.footer_contact || {};
+      const fLogo = fc.footer_logo || d.logo_image || '';
+      document.getElementById('cms-footer-logo').innerHTML = fLogo
+        ? `<img src="${esc(fixImg(fLogo))}" alt="Logo" /><p style="font-weight:700;">${esc(fc.company_name || d.site_name || INITIAL_TITLE)}</p>`
+        : `<h3>${esc(fc.company_name || d.site_name || INITIAL_TITLE)}</h3>`;
+      document.getElementById('cms-footer-info').innerHTML = `
+        <h4 style="margin-bottom:10px; font-size:16px;">Contact</h4>
+        ${fc.address ? `<p style="font-size:14px; margin-bottom:6px;">Address: ${esc(fc.address)}</p>` : ''}
+        ${fc.phone ? `<p style="font-size:14px; margin-bottom:6px;">Tel / WhatsApp: ${esc(fc.phone)}</p>` : ''}
+        ${fc.email ? `<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:${esc(fc.email)}" style="text-decoration:underline;">${esc(fc.email)}</a></p>` : ''}
+        ${fc.extra_info ? `<p style="font-size:13px; color:#9ca3af; margin-top:10px;">${esc(fc.extra_info)}</p>` : ''}
+      `;
+    }
+
+    function moveHeroSlide(step) {
+      const slides = document.querySelectorAll('#cms-slides .slide');
+      if (!slides.length) return;
+      heroIdx = (heroIdx + step + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === heroIdx));
+    }
+
+    function showProductsList(catId = 'ALL', scrollTop = true) {
+      activeCategoryId = catId;
+      activeDetailId = null;
+      currentPage = 1;
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('products-view').style.display = 'block';
+      document.getElementById('products-detail-mode').style.display = 'none';
+      document.getElementById('products-list-mode').style.display = 'block';
+      renderCatalogList();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFilteredProducts() {
+      if (activeCategoryId === 'ALL') return PRODUCTS;
+      return PRODUCTS.filter(p => p.category_id === activeCategoryId);
+    }
+
+    function renderCatalogList() {
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      let catHtml = `<a href="#products" class="cat-link ${activeCategoryId === 'ALL' ? 'active' : ''}" onclick="event.preventDefault(); goProductsList('ALL');"><span>All Products</span><span>${PRODUCTS.length}</span></a>`;
+      catHtml += CATEGORIES.map((c, idx) => {
+        const count = PRODUCTS.filter(p => p.category_id === c.id).length;
+        const prefix = letters[idx] ? `${letters[idx]}. ` : '';
+        return `<a href="#products/${esc(c.id)}" class="cat-link ${activeCategoryId === c.id ? 'active' : ''}" onclick="event.preventDefault(); goProductsList('${esc(c.id)}');"><span>${prefix}${esc(c.name)}</span><span>${count}</span></a>`;
+      }).join('');
+      document.getElementById('cms-cat-links').innerHTML = catHtml;
+
+      const filtered = getFilteredProducts();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const pageItems = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+      document.getElementById('cms-products-grid').innerHTML = pageItems.length
+        ? pageItems.map(p => renderCardHtml(p, 'list')).join('')
+        : '<p style="color:var(--muted);">No products in this category yet.</p>';
+
+      let seqHtml = '';
+      for (let i = 1; i <= PRODUCTS.length; i++) {
+        const item = PRODUCTS[i - 1];
+        seqHtml += `<button class="seq-btn ${activeDetailId === item.id ? 'active' : ''}" onclick="goProductDetail('${esc(item.id)}')">${i}</button>`;
+      }
+      document.getElementById('cms-seq-list').innerHTML = seqHtml;
+
+      renderRecommendBlock();
+    }
+
+    function renderRecommendBlock() {
+      const recs = PRODUCTS.filter(p => p.recommended);
+      const show = (recs.length ? recs : PRODUCTS).slice(0, 3);
+      document.getElementById('cms-recommend-grid').innerHTML = show.map(p => renderCardHtml(p, 'rec')).join('');
+    }
+
+    function renderCardHtml(p, prefix) {
+      const imgs = p.images.length ? p.images.map(fixImg) : [PLACEHOLDER_SVG];
+      const key = prefix + '-' + p.id;
+      const idx = (cardSlideIndices[key] || 0) % imgs.length;
+      const href = `#product/${encodeURIComponent(p.id)}`;
+      return `
+        <article class="prod-card">
+          <div class="card-carousel">
+            ${p.pinned ? '<span class="pin-badge">PINNED</span>' : ''}
+            <a href="${href}" onclick="event.preventDefault(); goProductDetail('${esc(p.id)}');">
+              <img id="card-img-${esc(key)}" src="${esc(imgs[idx])}" alt="${esc(p.title)}" onerror="this.src='${PLACEHOLDER_SVG}'" />
+            </a>
+            ${imgs.length > 1 ? `
+              <button type="button" class="mini-arrow prev" onclick="stepCardImg('${esc(key)}', '${esc(p.id)}', -1)">‹</button>
+              <button type="button" class="mini-arrow next" onclick="stepCardImg('${esc(key)}', '${esc(p.id)}', 1)">›</button>
+            ` : ''}
+          </div>
+          <div class="prod-card-body">
+            <div>
+              ${p.sku ? `<div class="prod-sku">${esc(p.sku)}</div>` : ''}
+              <a href="${href}" class="prod-title-link" onclick="event.preventDefault(); goProductDetail('${esc(p.id)}');">${esc(p.title)}</a>
+              <p class="prod-summary">${esc(p.short_desc)}</p>
+            </div>
+            <a href="${href}" class="prod-detail-link" onclick="event.preventDefault(); goProductDetail('${esc(p.id)}');">View Details & Specs ›</a>
           </div>
         </article>
       `;
     }
 
-    function renderCards() {
-      document.getElementById("latestGrid").innerHTML = DB.items.slice(0, 3).map(cardHtml).join("");
-      const recs = DB.items.filter(function (x) { return x.recommended; });
-      document.getElementById("recGrid").innerHTML = (recs.length ? recs : DB.items).slice(0, 3).map(cardHtml).join("");
-
-      const letters = ["A", "B", "C", "D", "E", "F"];
-      let catHtml = `<a href="#products" class="cat-item ${curCat === "ALL" ? "active" : ""}" onclick="event.preventDefault(); showProducts('ALL');"><span>All</span><span>${DB.items.length}</span></a>`;
-      catHtml += DB.categories.map(function (c, i) {
-        const cnt = DB.items.filter(function (x) { return x.category_id === c.id; }).length;
-        return `<a href="#products/${esc(c.id)}" class="cat-item ${curCat === c.id ? "active" : ""}" onclick="event.preventDefault(); showProducts('${esc(c.id)}');"><span>${letters[i] ? letters[i] + ". " : ""}${esc(c.name)}</span><span>${cnt}</span></a>`;
-      }).join("");
-      document.getElementById("catSidebar").innerHTML = catHtml;
-
-      const list = curCat === "ALL" ? DB.items : DB.items.filter(function (x) { return x.category_id === curCat; });
-      document.getElementById("productsGrid").innerHTML = list.map(cardHtml).join("");
-
-      document.getElementById("seqBar").innerHTML = DB.items.map(function (x, idx) {
-        return `<button class="btn-secondary" onclick="openDetail('${esc(x.id)}')">${idx + 1}</button>`;
-      }).join("");
+    function stepCardImg(key, prodId, delta) {
+      const item = PRODUCTS.find(x => x.id === prodId);
+      if (!item || !item.images.length) return;
+      const imgs = item.images.map(fixImg);
+      const next = ((cardSlideIndices[key] || 0) + delta + imgs.length) % imgs.length;
+      cardSlideIndices[key] = next;
+      const el = document.getElementById('card-img-' + key);
+      if (el) el.src = imgs[next];
     }
 
-    function showHome() {
-      document.getElementById("productsView").style.display = "none";
-      document.getElementById("homeView").style.display = "block";
+    function stepListOrDetail(delta) {
+      if (activeDetailId) {
+        const idx = PRODUCTS.findIndex(x => x.id === activeDetailId);
+        if (idx >= 0) {
+          const next = PRODUCTS[(idx + delta + PRODUCTS.length) % PRODUCTS.length];
+          goProductDetail(next.id);
+        }
+        return;
+      }
+      const totalPages = Math.max(1, Math.ceil(getFilteredProducts().length / perPage));
+      currentPage = ((currentPage - 1 + delta + totalPages) % totalPages) + 1;
+      renderCatalogList();
     }
 
-    function showProducts(catId) {
-      curCat = catId || "ALL";
-      curDetailId = null;
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsView").style.display = "block";
-      document.getElementById("detailMode").style.display = "none";
-      document.getElementById("listMode").style.display = "block";
-      renderCards();
-    }
+    function showProductDetail(prodId, scrollTop = true) {
+      const item = PRODUCTS.find(x => x.id === prodId) || PRODUCTS[0];
+      if (!item) return;
+      activeDetailId = item.id;
+      detailImgIdx = 0;
+      detailZoom = 1;
 
-    function openDetail(id) {
-      const p = DB.items.find(function (x) { return x.id === id; }) || DB.items[0];
-      if (!p) return;
-      curDetailId = p.id;
-      curImgIdx = 0;
-      curZoom = 1;
-      const imgs = getImgs(p);
-      const specs = p.specs || {};
-      const mail = (DB.footer_contact && DB.footer_contact.email) || "info@yingmuk.com";
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('products-view').style.display = 'block';
+      document.getElementById('products-list-mode').style.display = 'none';
+      document.getElementById('products-detail-mode').style.display = 'block';
 
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsView").style.display = "block";
-      document.getElementById("listMode").style.display = "none";
-      document.getElementById("detailMode").style.display = "block";
+      const imgs = item.images.length ? item.images.map(fixImg) : [PLACEHOLDER_SVG];
+      const seqNum = PRODUCTS.findIndex(x => x.id === item.id) + 1;
 
-      const mainSrc = imgs[0] || "";
-      document.getElementById("detailBox").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
-          <button class="btn-secondary" onclick="showProducts(curCat)">‹ Back to List</button>
+      document.getElementById('cms-product-detail').innerHTML = `
+        <div class="detail-top-bar">
+          <a href="#products" class="btn-secondary" onclick="event.preventDefault(); goProductsList('${esc(activeCategoryId)}');">‹ Back to List</a>
+          <span style="font-size:13px; color:var(--muted);">Item #${seqNum} / ${PRODUCTS.length}</span>
           <div style="display:flex; gap:8px;">
-            <button class="btn-secondary" onclick="stepDetail(-1)">‹ Previous</button>
-            <button class="btn-secondary" onclick="stepDetail(1)">Next ›</button>
+            <button class="btn-secondary" onclick="stepListOrDetail(-1)">‹ Previous</button>
+            <button class="btn-secondary" onclick="stepListOrDetail(1)">Next ›</button>
           </div>
         </div>
-        <div class="detail-grid">
+
+        <div class="detail-main-grid">
           <div>
-            <div class="stage">${mainSrc ? `<img id="mainZoomImg" src="${esc(mainSrc)}" alt="${esc(p.title)}" onclick="toggleZoom()" />` : `<span style="color:#64748b;">No Image</span>`}</div>
-            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-              <button class="btn-secondary" onclick="setZoom(1)">100%</button>
-              <button class="btn-secondary" onclick="setZoom(1.6)">1.6x</button>
-              <button class="btn-secondary" onclick="setZoom(2.2)">2.2x</button>
+            <div class="detail-stage">
+              <img id="detail-main-img" src="${esc(imgs[0])}" alt="${esc(item.title)}" onclick="toggleDetailZoom()" onerror="this.src='${PLACEHOLDER_SVG}'" />
             </div>
-            <div class="thumbs" id="thumbRow">
-              ${imgs.map(function (u, i) { return `<img src="${esc(u)}" class="${i === 0 ? "active" : ""}" onclick="pickImg(${i})" />`; }).join("")}
+            <div class="zoom-toolbar">
+              <button type="button" class="btn-secondary" onclick="stepDetailImg(-1)">‹ Prev</button>
+              <button type="button" class="btn-secondary" onclick="stepDetailImg(1)">Next ›</button>
+              <button type="button" class="btn-secondary" onclick="setDetailZoom(1)">100%</button>
+              <button type="button" class="btn-secondary" onclick="setDetailZoom(1.6)">1.6x</button>
+              <button type="button" class="btn-secondary" onclick="setDetailZoom(2.4)">2.4x</button>
+            </div>
+
+            <div class="multi-gallery-title">Main Images (${imgs.length})</div>
+            <div class="multi-gallery-grid" id="detail-multi-thumbs">
+              ${imgs.map((src, i) => `
+                <img src="${esc(src)}" alt="${esc(item.title)}" class="${i === 0 ? 'selected' : ''}" onclick="selectDetailImg(${i})" onerror="this.src='${PLACEHOLDER_SVG}'" />
+              `).join('')}
             </div>
           </div>
+
           <div>
-            <h2 style="font-size:24px; margin-bottom:8px;">${esc(p.title)}</h2>
-            <p style="color:var(--muted); margin-bottom:14px; white-space:pre-line;">${esc(p.description || p.short_desc || "")}</p>
-            <table class="spec">
-              <tr><th>MOQ</th><td>${esc(specs.moq || "-")}</td></tr>
-              <tr><th>Weight</th><td>${esc(specs.weight || "-")}</td></tr>
-              <tr><th>Lead Time</th><td>${esc(specs.lead_time || "-")}</td></tr>
-              <tr><th>Size</th><td>${esc(specs.size || "-")}</td></tr>
-              <tr><th>Carton Spec</th><td>${esc(specs.carton_spec || "-")}</td></tr>
+            ${item.sku ? `<div class="prod-sku">${esc(item.sku)}</div>` : ''}
+            <h2 style="font-size:28px; margin-bottom:10px;">${esc(item.title)}</h2>
+            <p style="color:var(--muted); margin-bottom:16px;">${esc(item.short_desc)}</p>
+
+            <h3 style="font-size:16px; margin-bottom:6px;">Parameters / Specifications</h3>
+            <table class="spec-table">
+              <tr><th>MOQ</th><td>${esc(item.specs.moq)}</td></tr>
+              <tr><th>Weight</th><td>${esc(item.specs.weight)}</td></tr>
+              <tr><th>Lead Time</th><td>${esc(item.specs.lead_time)}</td></tr>
+              <tr><th>Size</th><td>${esc(item.specs.size)}</td></tr>
+              <tr><th>Carton Spec</th><td>${esc(item.specs.carton_spec)}</td></tr>
             </table>
-            <div style="margin-top:18px;">
-              <a class="btn" href="mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent("Inquiry: " + (p.title || ""))}">Inquiry Now</a>
+
+            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" onclick="openInquiryModal('${esc(item.title)}')">Inquire About This Product</button>
             </div>
           </div>
+        </div>
+
+        <div class="desc-panel">
+          <div class="desc-panel-head">Description</div>
+          <div class="desc-panel-body">${esc(item.description)}</div>
         </div>
       `;
+
+      renderRecommendBlock();
+      if (scrollTop) window.scrollTo({ top: 80, behavior: 'smooth' });
     }
 
-    function pickImg(i) {
-      const p = DB.items.find(function (x) { return x.id === curDetailId; });
-      if (!p) return;
-      const imgs = getImgs(p);
-      if (!imgs.length) return;
-      curImgIdx = (i + imgs.length) % imgs.length;
-      curZoom = 1;
-      const el = document.getElementById("mainZoomImg");
-      if (el) { el.src = imgs[curImgIdx]; el.style.transform = "scale(1)"; }
-      document.querySelectorAll("#thumbRow img").forEach(function (img, idx) { img.classList.toggle("active", idx === curImgIdx); });
+    function selectDetailImg(idx) {
+      const item = PRODUCTS.find(x => x.id === activeDetailId);
+      if (!item) return;
+      const imgs = item.images.length ? item.images.map(fixImg) : [PLACEHOLDER_SVG];
+      detailImgIdx = (idx + imgs.length) % imgs.length;
+      detailZoom = 1;
+      const mainImg = document.getElementById('detail-main-img');
+      if (mainImg) {
+        mainImg.src = imgs[detailImgIdx];
+        mainImg.style.transform = 'scale(1)';
+      }
+      document.querySelectorAll('#detail-multi-thumbs img').forEach((el, i) => {
+        el.classList.toggle('selected', i === detailImgIdx);
+      });
     }
 
-    function setZoom(z) {
-      curZoom = z;
-      const el = document.getElementById("mainZoomImg");
-      if (el) el.style.transform = "scale(" + curZoom + ")";
+    function stepDetailImg(delta) { selectDetailImg(detailImgIdx + delta); }
+
+    function setDetailZoom(scale) {
+      detailZoom = scale;
+      const mainImg = document.getElementById('detail-main-img');
+      if (!mainImg) return;
+      mainImg.style.transform = `scale(${detailZoom})`;
+      mainImg.style.transformOrigin = 'center center';
+      mainImg.classList.toggle('zoomed', detailZoom > 1);
     }
 
-    function toggleZoom() {
-      setZoom(curZoom > 1 ? 1 : 2);
+    function toggleDetailZoom() {
+      setDetailZoom(detailZoom > 1 ? 1 : 2);
     }
 
-    function stepDetail(delta) {
-      const idx = DB.items.findIndex(function (x) { return x.id === curDetailId; });
-      if (idx < 0) return;
-      const next = DB.items[(idx + delta + DB.items.length) % DB.items.length];
-      if (next) openDetail(next.id);
+    function openInquiryModal(productTitle = '') {
+      document.getElementById('inquiryStatus').textContent = '';
+      const msgEl = document.getElementById('inquiryMessage');
+      if (productTitle && !msgEl.value.includes(productTitle)) {
+        msgEl.value = `Product: ${productTitle}\nQuantity: \nRequirements: `;
+      }
+      document.getElementById('inquiryModal').classList.add('open');
     }
 
-    boot();
+    function closeInquiryModal() {
+      document.getElementById('inquiryModal').classList.remove('open');
+    }
+
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(this);
+      const name = fd.get('name');
+      const contact = fd.get('contact');
+      const message = fd.get('message');
+      const inq = RAW_DATA.inquiry_section || {};
+      const endpoint = (inq.form_endpoint || '').trim();
+      const email = inq.quick_email || (RAW_DATA.footer_contact && RAW_DATA.footer_contact.email) || 'info@yingmuk.com';
+      const statusEl = document.getElementById('inquiryStatus');
+
+      if (endpoint) {
+        statusEl.textContent = 'Submitting...';
+        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+          .then(res => {
+            statusEl.textContent = res.ok ? 'Submitted!' : 'Failed.';
+            if (res.ok) this.reset();
+          })
+          .catch(() => { statusEl.textContent = 'Error.'; });
+      } else {
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Inquiry from ' + name)}&body=${encodeURIComponent('Name/Company: ' + name + '\nContact: ' + contact + '\n\n' + message)}`;
+        statusEl.textContent = email;
+      }
+    });
+
+    init();
   </script>
 </body>
 </html>

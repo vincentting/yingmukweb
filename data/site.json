@@ -18,26 +18,17 @@
           "sub_name": "assortment",
           "product_title": "pin",
           "product_image": "/images/_20260622150701_150_22.jpg"
+        },
+        {
+          "sub_name": "ip",
+          "product_title": "ip croc",
+          "product_image": "/images/1797140787413_evkfl_H46adc31830834012a63296287a1e2e97k.jpg"
         }
       ]
     },
     {
       "category_name": "bag",
       "category_image": "/images/1797140787594_is231_O1CN011WLnHz1aRorT7oBIn_!!2755213327-0-cib.jpg"
-    },
-    {
-      "category_name": "ring",
-      "category_image": "/images/Hd168c982e4c349a5bebc526d1c63e732H.jpg",
-      "category_desc": "bag",
-      "sub_categories": [
-        {
-          "sub_name": "Eva",
-          "product_title": "Eva bag",
-          "product_image": "/images/1797140787406_beot1_Ha12a578562b247b09916b1f308a2b85fM.png",
-          "parameters": "good",
-          "description": "nice"
-        }
-      ]
     }
   ],
   "about_section": {

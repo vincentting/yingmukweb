@@ -30,7 +30,14 @@
     "title": "About Us",
     "content": "Custom manufacturing and wholesale supply for shoe charms, bags, and creative accessories."
   },
+  "inquiry_section": {
+    "quick_email": "wenyuanding2@gmail.com",
+    "form_endpoint": "wenyuanding2@gmail.com"
+  },
   "footer_contact": {
+    "company_name": "vincenttrade",
+    "address": "siming district",
+    "phone": "18559588978",
     "email": "info@yingmuk.com"
   }
 }

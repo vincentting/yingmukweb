@@ -133,13 +133,6 @@
   </footer>
 
   <script>
-    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
-      '<rect width="600" height="400" fill="#e2e8f0"/>' +
-      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="20">No Image</text>' +
-      '</svg>'
-    );
-
     const DEFAULT_DB = {
       site_name: "YINGMUK",
       about_section: { title: "About Us", content: "Custom manufacturing and wholesale supply." },
@@ -174,20 +167,22 @@
     let curZoom = 1;
 
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
+      return String(s || "").replace(/[&<>"']/g, function (m) {
+        return { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m];
+      });
     }
 
     function imgUrl(u) {
-      if (!u) return FALLBACK_IMG;
+      if (!u) return "";
       if (String(u).startsWith("data:") || String(u).startsWith("http")) return u;
       return String(u).replace(/^\/+/, "");
     }
 
     function getImgs(p) {
       const list = Array.isArray(p.gallery_images)
-        ? p.gallery_images.map(g => (typeof g === "string" ? g : (g && g.image) || "")).filter(Boolean)
+        ? p.gallery_images.map(function (g) { return typeof g === "string" ? g : ((g && g.image) || ""); }).filter(Boolean)
         : [];
-      return list.length ? list.map(imgUrl) : [FALLBACK_IMG];
+      return list.map(imgUrl).filter(Boolean);
     }
 
     async function boot() {
@@ -206,10 +201,10 @@
           }
         }
       } catch (e) {
-        console.warn("Using default fallback data:", e);
+        console.warn("Fallback data used:", e);
       }
 
-      DB.items.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      DB.items.sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
       renderBase();
       renderCards();
     }
@@ -228,11 +223,10 @@
 
     function cardHtml(p) {
       const imgs = getImgs(p);
+      const firstImg = imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.title)}" />` : `<div style="height:200px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px;">No Image</div>`;
       return `
         <article class="card">
-          <a href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">
-            <img src="${esc(imgs[0])}" alt="${esc(p.title)}" onerror="this.src='${FALLBACK_IMG}'" />
-          </a>
+          <a href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">${firstImg}</a>
           <div class="card-body">
             <div>
               <div class="card-title"><a href="#product/${esc(p.id)}" onclick="event.preventDefault(); openDetail('${esc(p.id)}');">${esc(p.title)}</a></div>
@@ -246,23 +240,23 @@
 
     function renderCards() {
       document.getElementById("latestGrid").innerHTML = DB.items.slice(0, 3).map(cardHtml).join("");
-      const recs = DB.items.filter(x => x.recommended);
+      const recs = DB.items.filter(function (x) { return x.recommended; });
       document.getElementById("recGrid").innerHTML = (recs.length ? recs : DB.items).slice(0, 3).map(cardHtml).join("");
 
       const letters = ["A", "B", "C", "D", "E", "F"];
       let catHtml = `<a href="#products" class="cat-item ${curCat === "ALL" ? "active" : ""}" onclick="event.preventDefault(); showProducts('ALL');"><span>All</span><span>${DB.items.length}</span></a>`;
-      catHtml += DB.categories.map((c, i) => {
-        const cnt = DB.items.filter(x => x.category_id === c.id).length;
+      catHtml += DB.categories.map(function (c, i) {
+        const cnt = DB.items.filter(function (x) { return x.category_id === c.id; }).length;
         return `<a href="#products/${esc(c.id)}" class="cat-item ${curCat === c.id ? "active" : ""}" onclick="event.preventDefault(); showProducts('${esc(c.id)}');"><span>${letters[i] ? letters[i] + ". " : ""}${esc(c.name)}</span><span>${cnt}</span></a>`;
       }).join("");
       document.getElementById("catSidebar").innerHTML = catHtml;
 
-      const list = curCat === "ALL" ? DB.items : DB.items.filter(x => x.category_id === curCat);
+      const list = curCat === "ALL" ? DB.items : DB.items.filter(function (x) { return x.category_id === curCat; });
       document.getElementById("productsGrid").innerHTML = list.map(cardHtml).join("");
 
-      document.getElementById("seqBar").innerHTML = DB.items.map((x, idx) =>
-        `<button class="btn-secondary" onclick="openDetail('${esc(x.id)}')">${idx + 1}</button>`
-      ).join("");
+      document.getElementById("seqBar").innerHTML = DB.items.map(function (x, idx) {
+        return `<button class="btn-secondary" onclick="openDetail('${esc(x.id)}')">${idx + 1}</button>`;
+      }).join("");
     }
 
     function showHome() {
@@ -281,7 +275,7 @@
     }
 
     function openDetail(id) {
-      const p = DB.items.find(x => x.id === id) || DB.items[0];
+      const p = DB.items.find(function (x) { return x.id === id; }) || DB.items[0];
       if (!p) return;
       curDetailId = p.id;
       curImgIdx = 0;
@@ -295,6 +289,7 @@
       document.getElementById("listMode").style.display = "none";
       document.getElementById("detailMode").style.display = "block";
 
+      const mainSrc = imgs[0] || "";
       document.getElementById("detailBox").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
           <button class="btn-secondary" onclick="showProducts(curCat)">‹ Back to List</button>
@@ -305,14 +300,14 @@
         </div>
         <div class="detail-grid">
           <div>
-            <div class="stage"><img id="mainZoomImg" src="${esc(imgs[0])}" alt="${esc(p.title)}" onclick="toggleZoom()" onerror="this.src='${FALLBACK_IMG}'" /></div>
+            <div class="stage">${mainSrc ? `<img id="mainZoomImg" src="${esc(mainSrc)}" alt="${esc(p.title)}" onclick="toggleZoom()" />` : `<span style="color:#64748b;">No Image</span>`}</div>
             <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
               <button class="btn-secondary" onclick="setZoom(1)">100%</button>
               <button class="btn-secondary" onclick="setZoom(1.6)">1.6x</button>
               <button class="btn-secondary" onclick="setZoom(2.2)">2.2x</button>
             </div>
             <div class="thumbs" id="thumbRow">
-              ${imgs.map((u, i) => `<img src="${esc(u)}" class="${i === 0 ? "active" : ""}" onclick="pickImg(${i})" onerror="this.src='${FALLBACK_IMG}'" />`).join("")}
+              ${imgs.map(function (u, i) { return `<img src="${esc(u)}" class="${i === 0 ? "active" : ""}" onclick="pickImg(${i})" />`; }).join("")}
             </div>
           </div>
           <div>
@@ -334,20 +329,21 @@
     }
 
     function pickImg(i) {
-      const p = DB.items.find(x => x.id === curDetailId);
+      const p = DB.items.find(function (x) { return x.id === curDetailId; });
       if (!p) return;
       const imgs = getImgs(p);
+      if (!imgs.length) return;
       curImgIdx = (i + imgs.length) % imgs.length;
       curZoom = 1;
       const el = document.getElementById("mainZoomImg");
       if (el) { el.src = imgs[curImgIdx]; el.style.transform = "scale(1)"; }
-      document.querySelectorAll("#thumbRow img").forEach((img, idx) => img.classList.toggle("active", idx === curImgIdx));
+      document.querySelectorAll("#thumbRow img").forEach(function (img, idx) { img.classList.toggle("active", idx === curImgIdx); });
     }
 
     function setZoom(z) {
       curZoom = z;
       const el = document.getElementById("mainZoomImg");
-      if (el) el.style.transform = `scale(${curZoom})`;
+      if (el) el.style.transform = "scale(" + curZoom + ")";
     }
 
     function toggleZoom() {
@@ -355,7 +351,7 @@
     }
 
     function stepDetail(delta) {
-      const idx = DB.items.findIndex(x => x.id === curDetailId);
+      const idx = DB.items.findIndex(function (x) { return x.id === curDetailId; });
       if (idx < 0) return;
       const next = DB.items[(idx + delta + DB.items.length) % DB.items.length];
       if (next) openDetail(next.id);

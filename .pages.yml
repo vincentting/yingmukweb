@@ -1,12 +1,13 @@
 media:
   input: images
-  output: images
+  output: /images
 
 content:
   - name: site_settings
-    label: 网站设置与内容
+    label: 网站设置与产品管理
+    type: file
     path: data/site.json
-    type: json
+    format: json
     fields:
       - name: site_name
         label: 网站名称
@@ -37,7 +38,7 @@ content:
             label: 导航文字
             type: string
           - name: url
-            label: 跳转锚点/链接
+            label: 跳转链接
             type: string
 
       - name: banner_slides
@@ -62,7 +63,7 @@ content:
             type: string
 
       - name: latest_products
-        label: 产品库与权重（自动取前3进 Latest Products）
+        label: 独立推荐产品（填分类与权重，自动参与前3排序）
         type: object
         list: true
         fields:
@@ -70,35 +71,37 @@ content:
             label: 产品名称
             type: string
           - name: category
-            label: 所属分类（与下方6个分类名称一致）
+            label: 所属分类（填 croc / bag / rings 等分类名）
             type: string
           - name: priority
             label: 优先级权重（数字越小越靠前，如 1、2、3）
             type: number
-            default: 99
           - name: sku
             label: 产品编号 / SKU
             type: string
+          - name: pinned
+            label: 是否置顶（兼容旧字段）
+            type: boolean
           - name: image
-            label: 主图
+            label: 产品主图
             type: image
           - name: gallery
-            label: 更多细节图（多图展示）
+            label: 更多多图（详情页可切换放大）
             type: object
             list: true
             fields:
               - name: image
-                label: 细节图片
+                label: 附图
                 type: image
           - name: summary
             label: 产品简介
             type: string
           - name: specs
-            label: 详细参数（每行一条，如 MOQ: 1000 pcs）
+            label: 产品参数（每行一条，如 MOQ: 1000 pcs）
             type: text
 
       - name: product_shoot_categories
-        label: Product Show 六大分类
+        label: Product Show 六大分类与产品
         type: object
         list: true
         fields:
@@ -112,7 +115,7 @@ content:
             label: 分类封面图
             type: image
           - name: sub_categories
-            label: 分类下图文产品列表
+            label: 该分类下的产品列表
             type: object
             list: true
             fields:
@@ -123,14 +126,16 @@ content:
                 label: 产品标题
                 type: string
               - name: priority
-                label: 优先级权重（数字越小越靠前）
+                label: 优先级权重（数字越小越靠前，1/2/3 会自动上首页 Latest Products）
                 type: number
-                default: 100
+              - name: sku
+                label: 产品编号 / SKU
+                type: string
               - name: product_image
                 label: 产品主图
                 type: image
               - name: gallery
-                label: 更多多图（详情页可切换缩放）
+                label: 更多多图（详情页可切换放大）
                 type: object
                 list: true
                 fields:
@@ -138,7 +143,7 @@ content:
                     label: 附图
                     type: image
               - name: parameters
-                label: 产品参数（每行一条，如 Material: Soft PVC）
+                label: 产品参数（每行一条）
                 type: text
               - name: description
                 label: 详细说明
@@ -169,7 +174,7 @@ content:
             label: 快捷接收邮箱
             type: string
           - name: form_endpoint
-            label: 表单提交接口（可选，留空则唤起邮件客户端）
+            label: 表单提交接口（填 Formspree 网址，若填邮箱请留空以便自动唤起邮件）
             type: string
           - name: bg_image
             label: 背景图片

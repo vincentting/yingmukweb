@@ -63,7 +63,7 @@
   ],
   "latest_products": [
     {
-      "name": "热销爆款 A01",
+      "name": "2026 Collection",
       "sku": "YM-A01",
       "image": "/images/p1.jpg",
       "summary": "高颜值定制款，支持多色印刷与贴牌。",
@@ -105,6 +105,10 @@
           "product_title": "pin",
           "product_image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg",
           "parameters": "moq 1000pcs"
+        },
+        {
+          "sub_name": "exquisive crocs charms",
+          "product_title": "Charms"
         }
       ]
     },

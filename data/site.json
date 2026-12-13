@@ -15,6 +15,24 @@
   ],
   "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
   "site_name": "YINGMUK!",
+  "nav_links": [
+    {
+      "label": "Home",
+      "url": "#home"
+    },
+    {
+      "label": "News",
+      "url": "#news"
+    },
+    {
+      "label": "Products",
+      "url": "#product"
+    },
+    {
+      "label": "#contact&enquiry",
+      "url": "#contact"
+    }
+  ],
   "banner_slides": [
     {
       "image": "/images/40509635d6d22b035169233a548af736-1.png"

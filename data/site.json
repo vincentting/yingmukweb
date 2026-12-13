@@ -1,182 +1,121 @@
 {
-  "social_links": [
-    {
-      "platform": "Facebook",
-      "url": "https://facebook.com"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://instagram.com"
-    },
-    {
-      "platform": "TikTok",
-      "url": "https://tiktok.com"
-    },
-    {
-      "platform": "YouTube",
-      "url": "https://youtube.com"
-    },
-    {
-      "platform": "WhatsApp",
-      "url": "https://wa.me/8613800000000"
-    }
-  ],
-  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
-  "site_name": "Yuyu",
-  "nav_links": [
-    {
-      "label": "Home",
-      "url": "#home"
-    },
-    {
-      "label": "About Us",
-      "url": "#about"
-    },
-    {
-      "label": "Products",
-      "url": "#products"
-    },
-    {
-      "label": "News",
-      "url": "#news"
-    },
-    {
-      "label": "Contact",
-      "url": "#contact"
-    }
-  ],
-  "banner_slides": [
-    {
-      "image": "/images/6bdd3637-ac58-4c22-80a0-36caebd44ce9 (1).png",
-      "title": "New Collection 2026",
-      "subtitle": "Custom designs & fast sample turnaround",
-      "link_text": "Explore Products",
-      "link_url": "#products"
-    },
-    {
-      "image": "/images/40509635d6d22b035169233a548af736-1.png",
-      "title": "OEM & ODM Solutions",
-      "subtitle": "Reliable quality for global buyers",
-      "link_text": "Send Inquiry",
-      "link_url": "#inquiry"
-    }
-  ],
-  "latest_products": [
-    {
-      "name": "2026 Collection",
-      "sku": "YM-A01",
-      "image": "/images/p1.jpg",
-      "summary": "高颜值定制款，支持多色印刷与贴牌。",
-      "specs": "材质：环保PVC/硅胶；工艺：注塑/彩印；包装：独立袋装",
-      "pinned": true
-    },
-    {
-      "name": "新品推荐 B",
-      "sku": "YM-B02",
-      "image": "/images/p2.jpg",
-      "summary": "轻便耐用，适合展会与电商渠道主推。",
-      "specs": "尺寸：定制尺寸；起订量：按款沟通；交期：打样快",
-      "pinned": false
-    },
-    {
-      "name": "精品系列 C03",
-      "sku": "YM-C03",
-      "image": "/images/p3.jpg",
-      "summary": "细节精致，支持套装组合与礼盒包装。",
-      "specs": "颜色：Pantone 可调；质检：出货全检",
-      "pinned": false
-    }
-  ],
-  "product_shoot_categories": [
-    {
-      "category_name": "shoes charms",
-      "category_image": "/images/Ha30c4f0e31a24060b29f974683b9b517t.png",
-      "category_desc": "实拍图集 1",
-      "sub_categories": [
-        {
-          "sub_name": "authorized",
-          "product_title": "ip",
-          "product_image": "/images/ScreenShot_2026-03-20_150953_311.png",
-          "parameters": "编号：S-101；表面处理：哑光/亮面可选；重量：约 35g；支持定制 Logo",
-          "description": "自然光实拍展示，点击图片可放大查看纹理与细节。"
-        },
-        {
-          "sub_name": "assortment",
-          "product_title": "pin",
-          "product_image": "/images/H2d371cb6d64e4b01a6d22fdd90d9bd24X.jpg",
-          "parameters": "moq 1000pcs"
-        },
-        {
-          "sub_name": "exquisive crocs charms",
-          "product_title": "Charms",
-          "product_image": "/images/微信图片_20260511110342_79_305.jpg"
-        }
-      ]
-    },
-    {
-      "category_name": "Shoot 02",
-      "category_image": "/images/shoot2.jpg",
-      "category_desc": "实拍图集 2",
-      "sub_categories": [
-        {
-          "sub_name": "子分类 2-A",
-          "product_title": "实拍样品 201",
-          "product_image": "/images/shoot2.jpg",
-          "parameters": "编号：S-201；适用场景：日常/礼品/零售；包装方式：彩盒/吸塑",
-          "description": "多角度实物拍摄，支持放大检查边缘与色差。"
-        }
-      ]
-    },
-    {
-      "category_name": "Shoot 03",
-      "category_image": "/images/shoot3.jpg",
-      "category_desc": "实拍图集 3"
-    },
-    {
-      "category_name": "Shoot 04",
-      "category_image": "/images/shoot4.jpg",
-      "category_desc": "实拍图集 4"
-    },
-    {
-      "category_name": "Shoot 05",
-      "category_image": "/images/shoot5.jpg",
-      "category_desc": "实拍图集 5"
-    },
-    {
-      "category_name": "Shoot 06",
-      "category_image": "/images/shoot6.jpg",
-      "category_desc": "实拍图集 6"
-    }
-  ],
+  "site_name": "YINGMUK",
   "about_section": {
     "title": "About Us",
-    "content": "我们专注产品开发、供应链整合与海外市场供应，提供灵活的定制方案与稳定交付。"
+    "content": "Custom manufacturing and wholesale supply for shoe charms, bags, and creative accessories."
   },
-  "inquiry_section": {
-    "bg_image": "/images/inquiry-bg.jpg",
-    "heading": "Need Custom Samples or Quotation?",
-    "button_text": "Inquiry Now",
-    "quick_email": "info@yingmuk.com"
+  "footer_contact": {
+    "email": "info@yingmuk.com",
+    "phone": "",
+    "address": ""
   },
-  "news_list": [
+  "categories": [
     {
-      "date": "2026-12",
-      "title": "新网站与产品展示中心上线",
-      "image": "/images/news1.jpg",
-      "summary": "我们将持续在这里更新最新产品实拍、展会动态与合作资讯。"
+      "id": "cat-1",
+      "code": "A",
+      "name": "Shoes Charms",
+      "cover_image": "images/shoot-01.jpg",
+      "summary": "Custom PVC & enamel shoe charms",
+      "products": [
+        {
+          "id": "sc-01",
+          "sku": "YM-SC01",
+          "title": "Cartoon Character Shoe Charms Set",
+          "short_desc": "Soft PVC charms with secure buttons for clogs and sandals.",
+          "description": "Made of eco-friendly soft PVC with durable button backs. Custom molds and Pantone colors supported.",
+          "priority": 1,
+          "is_latest": true,
+          "recommended": true,
+          "images": [
+            "images/shoot-01.jpg"
+          ],
+          "specs": {
+            "moq": "500 sets",
+            "weight": "35g / set",
+            "lead_time": "10-15 days",
+            "size": "2.5-3.5 cm",
+            "carton_spec": "300 sets / carton"
+          }
+        }
+      ]
     },
     {
-      "date": "2026-12",
-      "title": "开放新一批定制打样排期",
-      "image": "/images/news2.jpg",
-      "summary": "欢迎通过询盘按钮联系我们获取最新目录与报价。"
+      "id": "cat-2",
+      "code": "B",
+      "name": "Category B",
+      "cover_image": "images/shoot-02.jpg",
+      "summary": "Category B products",
+      "products": [
+        {
+          "id": "b-01",
+          "sku": "YM-B01",
+          "title": "Sample Product B01",
+          "short_desc": "Category B featured item.",
+          "description": "Detailed description for Product B01.",
+          "priority": 2,
+          "is_latest": true,
+          "recommended": true,
+          "images": [],
+          "specs": {
+            "moq": "500 pcs",
+            "weight": "50g",
+            "lead_time": "10-15 days",
+            "size": "10 x 8 cm",
+            "carton_spec": "200 pcs / carton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cat-3",
+      "code": "C",
+      "name": "Category C",
+      "cover_image": "images/shoot-03.jpg",
+      "summary": "Category C products",
+      "products": [
+        {
+          "id": "c-01",
+          "sku": "YM-C01",
+          "title": "Sample Product C01",
+          "short_desc": "Category C featured item.",
+          "description": "Detailed description for Product C01.",
+          "priority": 3,
+          "is_latest": true,
+          "recommended": false,
+          "images": [],
+          "specs": {
+            "moq": "500 pcs",
+            "weight": "60g",
+            "lead_time": "12-18 days",
+            "size": "12 x 9 cm",
+            "carton_spec": "180 pcs / carton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cat-4",
+      "code": "D",
+      "name": "Category D",
+      "cover_image": "",
+      "summary": "Category D products",
+      "products": []
+    },
+    {
+      "id": "cat-5",
+      "code": "E",
+      "name": "Category E",
+      "cover_image": "",
+      "summary": "Category E products",
+      "products": []
+    },
+    {
+      "id": "cat-6",
+      "code": "F",
+      "name": "Category F",
+      "cover_image": "",
+      "summary": "Category F products",
+      "products": []
     }
-  ],
-  "footer_contact": {
-    "company_name": "YINGMUK",
-    "address": "Fujian, China",
-    "phone": "+86 / WhatsApp / WeChat",
-    "email": "13958636365@139.com",
-    "extra_info": "© 2026 YINGMUK. All rights reserved."
-  }
+  ]
 }

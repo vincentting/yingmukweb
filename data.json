@@ -1,47 +1,77 @@
 {
-  "site": {
-    "title": "YUYU toys - Product Showcase",
-    "brand": "YUYU TOYS",
-    "logo": "",
-    "nav": [
-      { "label": "Home", "url": "#top", "children": [] },
-      { "label": "Products", "url": "#showcase", "children": [] },
-      { "label": "Contact", "url": "#contact", "children": [] }
-    ]
-  },
-  "hero": {
-    "title": "Custom Toys, Shoe Charms & Creative Gifts",
-    "subtitle": "",
-    "image": "",
-    "buttonText": "Browse Catalog",
-    "buttonUrl": "#showcase"
-  },
-  "categories": [1, 2, 3, 4, 5, 6].map((n) => ({
-    "name": "Category " + n,
-    "description": "",
-    "image": "",
-    "products": [
-      {
-        "pinned": false,
-        "title": "",
-        "subcategory": "",
-        "summary": "",
-        "description": "",
-        "image": "",
-        "images": [],
-        "specsText": "=== Key attributes ===\nMaterial:\nStyle:\nDecoration:\nGender:\nPlace of Origin:\nModel Number:\nSize:\nUnit Weight:\nCustom Mold:\nSample Type:\n=== Packaging and delivery ===\nSelling Units:\nPackage / Specification:\nQuantity Per Carton:\nCarton Size:\nNet Weight:\nGross Weight:"
-      }
-    ]
-  })),
-  "contact": {
-    "aboutTitle": "About Us",
-    "aboutText": "",
-    "inquireTitle": "Contact & Inquire",
-    "inquireSubtitle": "",
-    "companyName": "",
-    "email": "",
-    "phone": "",
-    "address": "",
-    "buttonText": "Send Inquiry"
-  }
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Shoes Charm",
+      "desc": "decoration pins"
+    },
+    {
+      "id": "cat-2",
+      "name": "Category B",
+      "desc": ""
+    },
+    {
+      "id": "cat-3",
+      "name": "Category C",
+      "desc": ""
+    },
+    {
+      "id": "cat-4",
+      "name": "Category D",
+      "desc": ""
+    },
+    {
+      "id": "cat-5",
+      "name": "Category E",
+      "desc": ""
+    },
+    {
+      "id": "cat-6",
+      "name": "Category F",
+      "desc": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "prod-1797124813706",
+      "category_id": "cat-1",
+      "sub_category": "",
+      "title": "New Product",
+      "short_desc": "",
+      "description": "",
+      "gallery_images": [
+        {
+          "image": "images/_20260622151741_168_22.jpg",
+          "caption": "Image 1"
+        },
+        {
+          "image": "images/_20260622151745_173_22.jpg",
+          "caption": "Image 2"
+        },
+        {
+          "image": "images/_20260622151738_164_22.jpg",
+          "caption": "Image 3"
+        },
+        {
+          "image": "images/_20260622151738_165_22.jpg",
+          "caption": "Image 4"
+        },
+        {
+          "image": "images/_20260622151740_167_22.jpg",
+          "caption": "Image 5"
+        }
+      ],
+      "specs": {
+        "moq": "",
+        "weight": "",
+        "lead_time": "",
+        "size": "",
+        "carton_spec": ""
+      },
+      "pinned": false,
+      "latest": true,
+      "recommended": true,
+      "sku": ""
+    }
+  ]
 }

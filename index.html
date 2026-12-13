@@ -167,10 +167,14 @@
     let curZoom = 1;
 
     function esc(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { \\\"&\\\": \\\"&amp;\\\", \\\"<\\\": \\\"&lt;\\\", \\\">\\\": \\\"&gt;\\\", '\\\"': \\\"&quot;\\\", \\\"'\\\": \\\"&#39;\\\" }[c];\\r\"\r"
-      });
-    }
+     function esc(s) {
+    return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
     function imgUrl(u) {
       if (!u) return "";

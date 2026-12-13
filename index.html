@@ -28,7 +28,7 @@
     .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); transition: 0.2s; }
     .social-pill:hover { background: var(--accent); color: #fff; }
 
-    /* 2. Logo 与 3. 五块导航 */
+    /* 2. Logo 与 3. 导航 */
     header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
     .logo-bar { text-align: center; padding: 18px 0 10px; }
     .logo-bar img { max-height: 64px; margin: 0 auto; }
@@ -74,7 +74,7 @@
     .card img { width: 100%; height: 220px; object-fit: cover; background: #fff; }
     .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .rank-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-    .cat-tag { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+    .cat-tag { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
     .sku-tag { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .card-link-hint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--accent); font-weight: 600; }
 
@@ -157,7 +157,7 @@
     <div class="container topbar-inner" id="cms-social"></div>
   </div>
 
-  <!-- 2. Logo & 3. 五块导航 -->
+  <!-- 2. Logo & 3. 导航 -->
   <header class="site-header" id="home">
     <div class="container">
       <div class="logo-bar" id="cms-logo"></div>
@@ -173,7 +173,7 @@
     <div class="slider-dots" id="cms-dots"></div>
   </section>
 
-  <!-- 5. Latest Products（按分类与权重自动取前三，带链接进入详情） -->
+  <!-- 5. Latest Products -->
   <section class="block" id="products">
     <div class="container">
       <div class="block-title">
@@ -190,7 +190,7 @@
         <span>Product Show</span>
       </div>
 
-      <!-- 第一层：6个分类入口 -->
+      <!-- 第一层：分类入口 -->
       <div class="grid-3" id="cms-shoot-categories"></div>
 
       <!-- 第二层：左侧分类列表 + 右侧图文 -->
@@ -288,6 +288,7 @@
 
   <script>
     let SITE_DATA = null;
+    let CATEGORIES = [];
     let ALL_PRODUCTS = [];
     let slideIndex = 0;
     let slideTimer = null;
@@ -297,7 +298,7 @@
 
     function fixImg(url) {
       if (!url) return '';
-      return String(url).replace(/^\/+/, '');
+      return String(url).trim().replace(/^\.\//, '').replace(/^\/+/, '');
     }
 
     function escapeHtml(str) {
@@ -313,91 +314,64 @@
       })
       .then(function (data) {
         SITE_DATA = data;
-        ALL_PRODUCTS = buildUnifiedProducts(data);
+        normalizeData(data);
         renderAll(data);
       })
       .catch(function (err) {
         console.error('加载 site.json 失败:', err);
       });
 
-    function buildUnifiedProducts(data) {
-      const cats = data.product_shoot_categories || [];
-      const list = [];
+    function normalizeData(data) {
+      // 1. 标准化分类：兼容 data.categories 或 data.product_shoot_categories
+      const rawCats = Array.isArray(data.categories) && data.categories.length
+        ? data.categories
+        : (data.product_shoot_categories || []);
 
-      if (Array.isArray(data.catalog_products) && data.catalog_products.length > 0) {
-        data.catalog_products.forEach(function (item, idx) {
-          const imgs = [];
-          if (item.image) imgs.push(fixImg(item.image));
-          if (Array.isArray(item.gallery)) {
-            item.gallery.forEach(function (g) {
-              const u = fixImg(typeof g === 'string' ? g : (g && g.image));
-              if (u && imgs.indexOf(u) === -1) imgs.push(u);
-            });
-          }
-          list.push({
-            id: item.id || ('cat-prod-' + idx),
-            name: item.name || item.product_title || 'Unnamed Product',
-            sku: item.sku || '',
-            category: item.category || (cats[0] && cats[0].category_name) || 'General',
-            subCategory: item.sub_category || item.sub_name || '',
-            priority: Number.isFinite(Number(item.priority)) ? Number(item.priority) : 999 + idx,
-            images: imgs.length ? imgs : [''],
-            summary: item.summary || item.description || '',
-            specs: item.specs || item.parameters || ''
-          });
-        });
-        return list;
-      }
+      CATEGORIES = rawCats.map(function (c, idx) {
+        return {
+          id: c.id || ('cat-' + idx),
+          name: c.name || c.category_name || ('Category ' + (idx + 1)),
+          desc: c.desc || c.category_desc || '',
+          cover: fixImg(c.cover || c.category_image || '')
+        };
+      });
 
-      (data.latest_products || []).forEach(function (p, idx) {
+      // 2. 标准化产品：兼容 data.products 或旧结构
+      const rawProds = Array.isArray(data.products) && data.products.length
+        ? data.products
+        : (data.catalog_products || []);
+
+      ALL_PRODUCTS = rawProds.map(function (p, idx) {
         const imgs = [];
-        if (p.image) imgs.push(fixImg(p.image));
+        const mainImg = fixImg(p.cover || p.image || '');
+        if (mainImg) imgs.push(mainImg);
+
         if (Array.isArray(p.gallery)) {
           p.gallery.forEach(function (g) {
-            const u = fixImg(typeof g === 'string' ? g : (g && g.image));
+            const u = fixImg(typeof g === 'string' ? g : (g && (g.url || g.image)));
             if (u && imgs.indexOf(u) === -1) imgs.push(u);
           });
         }
-        list.push({
-          id: p.id || ('latest-' + idx),
-          name: p.name || 'Product',
+
+        const catName = p.category_name || p.category || (CATEGORIES[0] && CATEGORIES[0].name) || 'General';
+        const matchedCat = CATEGORIES.find(function (c) { return c.name === catName; });
+        if (!imgs.length && matchedCat && matchedCat.cover) {
+          imgs.push(matchedCat.cover);
+        }
+
+        return {
+          id: String(p.id || ('prod-' + idx)),
+          name: p.name || p.product_title || 'Unnamed Product',
           sku: p.sku || '',
-          category: p.category || (cats[0] && cats[0].category_name) || 'General',
+          category: catName,
           subCategory: p.sub_category || '',
-          priority: Number.isFinite(Number(p.priority)) ? Number(p.priority) : (p.pinned ? idx + 1 : 500 + idx),
+          sortOrder: Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : (Number.isFinite(Number(p.priority)) ? Number(p.priority) : 999 + idx),
+          isLatest: Boolean(p.is_latest),
           images: imgs.length ? imgs : [''],
-          summary: p.summary || '',
-          specs: p.specs || ''
-        });
+          summary: p.summary || p.description || (matchedCat ? matchedCat.desc : ''),
+          specs: p.specs || p.parameters || ''
+        };
       });
-
-      cats.forEach(function (cat, cIdx) {
-        (cat.sub_categories || []).forEach(function (sub, sIdx) {
-          const imgs = [];
-          if (sub.product_image) imgs.push(fixImg(sub.product_image));
-          const catImg = fixImg(cat.category_image);
-          if (catImg && imgs.indexOf(catImg) === -1) imgs.push(catImg);
-          if (Array.isArray(sub.gallery)) {
-            sub.gallery.forEach(function (g) {
-              const u = fixImg(typeof g === 'string' ? g : (g && g.image));
-              if (u && imgs.indexOf(u) === -1) imgs.push(u);
-            });
-          }
-          list.push({
-            id: sub.id || ('shoot-' + cIdx + '-' + sIdx),
-            name: sub.product_title || sub.sub_name || 'Product',
-            sku: sub.sku || '',
-            category: cat.category_name || 'Category',
-            subCategory: sub.sub_name || '',
-            priority: Number.isFinite(Number(sub.priority)) ? Number(sub.priority) : 800 + cIdx * 20 + sIdx,
-            images: imgs.length ? imgs : [''],
-            summary: sub.description || '',
-            specs: sub.parameters || ''
-          });
-        });
-      });
-
-      return list;
     }
 
     function renderAll(data) {
@@ -451,12 +425,14 @@
         document.getElementById('hero-slider').style.display = 'none';
       }
 
-      // 5. Latest Products（按权重排序取前3）
-      const sortedLatest = ALL_PRODUCTS.slice().sort(function (a, b) {
-        return a.priority - b.priority;
+      // 5. Latest Products（优先 is_latest === true，再按 sort_order 升序，取前 3）
+      const latestPool = ALL_PRODUCTS.filter(function (p) { return p.isLatest; });
+      const latestSource = latestPool.length ? latestPool : ALL_PRODUCTS;
+      const topLatest = latestSource.slice().sort(function (a, b) {
+        return a.sortOrder - b.sortOrder;
       }).slice(0, 3);
 
-      document.getElementById('cms-latest-products').innerHTML = sortedLatest.map(function (p, i) {
+      document.getElementById('cms-latest-products').innerHTML = topLatest.map(function (p, i) {
         return '<div class="card" onclick="openProductDetail(\'' + escapeHtml(p.id) + '\', \'latest\')">' +
           '<span class="rank-badge">TOP ' + (i + 1) + '</span>' +
           '<img src="' + escapeHtml(p.images[0]) + '" alt="' + escapeHtml(p.name) + '">' +
@@ -464,15 +440,15 @@
             '<div>' +
               '<div class="cat-tag">' + escapeHtml(p.category) + '</div>' +
               (p.sku ? '<div class="sku-tag">SKU: ' + escapeHtml(p.sku) + '</div>' : '') +
-              '<h3 style="font-size:17px; margin-bottom:6px;">' + escapeHtml(p.name) + '</h3>' +
+              '<h3 style="font-size:18px; margin-bottom:6px;">' + escapeHtml(p.name) + '</h3>' +
               '<p style="font-size:13px; color:var(--muted);">' + escapeHtml(p.summary) + '</p>' +
             '</div>' +
             '<div class="card-link-hint">View Details & Specs →</div>' +
           '</div></div>';
       }).join('');
 
-      // 6. Product Show（第一层 6 分类）
-      renderSixCategories();
+      // 6. Product Show（第一层分类）
+      renderCategoriesOverview();
 
       // About Us
       if (data.about) {
@@ -513,7 +489,4 @@
       const f = data.footer || {};
       const email = f.email || 'info@yingmuk.com';
       document.getElementById('cms-quick-mailto').href = 'mailto:' + email;
-      document.getElementById('cms-footer-info').innerHTML =
-        '<h4 style="margin-bottom:12px; color:#fff;">Contact Us</h4>' +
-        (f.company ? '<p style="margin-bottom:6px;"><strong>Company:</strong> ' + escapeHtml(f.company) + '</p>' : '') +
-        (f.address ? '<p style="margin-bottom:6px;"><strong>Address
+      document

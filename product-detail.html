@@ -1,143 +1,224 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Detail</title>
+    <title>Product Detail - YUYU TOY</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Viewer.js 用于图片放大 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .serif-title { font-family: 'Georgia', serif; letter-spacing: 2px; }
+        .nav-link { @apply px-4 py-2 text-gray-800 font-medium hover:text-orange-600; }
+        .thumb-item { @apply w-20 h-20 border-2 border-transparent rounded cursor-pointer hover:border-orange-500 overflow-hidden bg-gray-100 flex items-center justify-center; }
+        .thumb-item.active { @apply border-orange-500; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans">
+<body class="bg-gray-50">
 
-    <!-- 导航栏 -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-orange-500">🐻 YUYU TOY</a>
-            <button onclick="history.back()" class="text-gray-600 hover:text-orange-500 font-medium">← 返回上一页</button>
+    <!-- 顶部黑条 -->
+    <div class="bg-gray-900 text-white py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-sm text-gray-300">languages ▾</div>
+            <div class="flex space-x-3">
+                <a href="#" class="text-gray-300 hover:text-white">Facebook</a>
+                <a href="#" class="text-gray-300 hover:text-white">Instagram</a>
+                <a href="mailto:info@yuyutoy.com" class="text-gray-300 hover:text-white">Email</a>
+            </div>
         </div>
-    </header>
+    </div>
 
-    <div class="container mx-auto px-4 py-12 max-w-6xl">
-        <div class="bg-white p-6 md:p-10 rounded-lg shadow-lg grid grid-cols-1 md:grid-cols-2 gap-10">
+    <!-- Logo -->
+    <div class="py-6 border-b bg-white">
+        <div class="container mx-auto px-4 flex justify-center">
+            <a href="index.html" class="text-4xl font-bold text-orange-600">🐻 YUYU TOY</a>
+        </div>
+    </div>
+
+    <!-- 导航 -->
+    <nav class="bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="container mx-auto px-4 flex flex-wrap justify-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="#contact" class="nav-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- 面包屑 -->
+    <div class="container mx-auto px-4 py-4">
+        <div class="text-sm text-gray-500">
+            <a href="index.html" class="hover:text-orange-600">Home</a> / 
+            <a href="products.html" class="hover:text-orange-600">Products</a> / 
+            <span id="breadcrumb-name" class="text-gray-800">Product</span>
+        </div>
+    </div>
+
+    <!-- 产品详情主体 -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-10">
             
-            <!-- 左侧：图片区 -->
+            <!-- 左侧：图片区（阿里同款） -->
             <div>
-                <!-- 主图 (点击可放大) -->
-                <div class="mb-4 border rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center h-96">
-                    <img id="main-img" src="" class="max-h-full max-w-full object-contain cursor-zoom-in" title="点击放大">
+                <!-- 主图 -->
+                <div class="mb-4 border rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center h-96 cursor-zoom-in" id="main-img-box">
+                    <img id="main-img" src="" class="max-h-full max-w-full object-contain">
                 </div>
                 
-                <!-- 缩略图列表 (点击切换) -->
-                <div id="thumbs" class="flex gap-3 overflow-x-auto pb-2">
-                    <!-- JS 填充 -->
+                <!-- 缩略图轮播 -->
+                <div class="swiper thumbSwiper">
+                    <div class="swiper-wrapper" id="thumbs">
+                        <!-- JS 填充 -->
+                    </div>
                 </div>
 
-                <!-- 隐藏的图片容器，给 Viewer.js 用 (实现点击放大) -->
+                <!-- 隐藏容器给 Viewer.js -->
                 <div id="gallery" style="display: none;"></div>
             </div>
 
             <!-- 右侧：信息区 -->
             <div class="flex flex-col justify-center">
-                <span id="p-cat" class="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold mb-4 w-max"></span>
-                <h1 id="p-name" class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Loading...</h1>
-                <span id="p-sub" class="inline-block bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm mb-8 w-max"></span>
+                <span id="p-cat" class="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold mb-3 w-max"></span>
+                <h1 id="p-name" class="text-3xl md:text-4xl font-bold text-gray-800 mb-3 serif-title">Loading...</h1>
+                <span id="p-sub" class="inline-block bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm mb-6 w-max"></span>
                 
-                <div class="border-t pt-6">
+                <div class="border-t border-b py-6 my-4">
                     <h3 class="font-bold text-lg mb-3 text-gray-700">Description</h3>
-                    <p id="p-desc" class="text-gray-600 leading-relaxed text-sm">
-                        High quality product from YUYU TOY. <br>
-                        Material: PVC / Plastic <br>
-                        Suitable for shoes decoration, DIY crafts.
+                    <p class="text-gray-600 leading-relaxed">
+                        High quality product from YUYU TOY. Made with premium PVC/plastic material. 
+                        Suitable for shoes decoration, DIY crafts, bag accessories and more. 
+                        OEM & ODM services welcome.
                     </p>
                 </div>
-                
-                <div class="mt-8 p-4 bg-blue-50 border border-blue-200 rounded text-sm text-blue-800 flex items-start">
-                    <span class="mr-2 text-lg">💡</span>
-                    <div>
-                        <strong>提示：</strong>点击左侧大图可以全屏预览，支持滚轮缩放、拖拽和旋转。
+
+                <div class="space-y-3 mt-4">
+                    <div class="flex items-center text-sm text-gray-600">
+                        <span class="font-bold w-24">Material:</span>
+                        <span>PVC / Plastic / Rubber</span>
                     </div>
+                    <div class="flex items-center text-sm text-gray-600">
+                        <span class="font-bold w-24">Usage:</span>
+                        <span>Shoes charms, DIY, Decoration</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-600">
+                        <span class="font-bold w-24">MOQ:</span>
+                        <span>1000 pcs per design</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex gap-4">
+                    <a href="mailto:info@yuyutoy.com" class="flex-1 bg-orange-600 hover:bg-orange-700 text-white text-center font-bold py-3 rounded transition">
+                        SEND INQUIRY
+                    </a>
+                    <button onclick="history.back()" class="px-6 border-2 border-gray-300 text-gray-700 rounded hover:border-orange-600 hover:text-orange-600 transition">
+                        ← Back
+                    </button>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded text-sm text-blue-800">
+                    💡 Click the main image to zoom in, scroll to zoom, drag to move.
                 </div>
             </div>
         </div>
+
+        <!-- 相关产品 -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-bold text-gray-800 serif-title mb-6">Related Products</h2>
+            <div id="related-container" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            </div>
+        </div>
     </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold mb-4 text-orange-500">Contact & Inquire</h3>
+            <p class="text-gray-400 mb-4">Email: info@yuyutoy.com</p>
+            <a href="mailto:info@yuyutoy.com" class="inline-block bg-orange-600 text-white px-8 py-3 rounded hover:bg-orange-700 transition font-bold">SEND INQUIRY</a>
+            <p class="text-gray-500 text-sm mt-8">© 2026 YUYU TOY. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const prodName = urlParams.get('id');
 
         fetch('./data.json', { cache: 'no-store' })
-            .then(response => response.arrayBuffer())
-            .then(buffer => JSON.parse(new TextDecoder('utf-8').decode(buffer)))
+            .then(r => r.arrayBuffer())
+            .then(buf => JSON.parse(new TextDecoder('utf-8').decode(buf)))
             .then(data => {
                 const p = (data.products || []).find(item => item.name === prodName);
                 
                 if (p) {
                     document.getElementById('p-name').innerText = p.name;
+                    document.getElementById('breadcrumb-name').innerText = p.name;
                     document.getElementById('p-cat').innerText = p.category_name || 'Product';
-                    document.getElementById('p-sub').innerText = p.sub_category || 'General Series';
+                    document.getElementById('p-sub').innerText = p.sub_category || 'General';
 
                     const mainImg = document.getElementById('main-img');
                     const thumbsBox = document.getElementById('thumbs');
                     const galleryBox = document.getElementById('gallery');
 
-                    // 设置默认主图
                     mainImg.src = p.cover;
 
-                    // 处理图集 (如果没有图集，就用封面图凑数，保证至少有一张)
                     let images = (p.gallery && p.gallery.length > 0) ? p.gallery : [p.cover];
 
                     images.forEach((imgUrl, index) => {
-                        // 1. 放入隐藏容器给 Viewer.js (实现放大)
-                        const hiddenImg = document.createElement('img');
-                        hiddenImg.src = imgUrl;
-                        galleryBox.appendChild(hiddenImg);
-                        
-                        // 2. 渲染底部缩略图
-                        const thumb = document.createElement('img');
-                        thumb.src = imgUrl;
-                        thumb.className = 'w-20 h-20 object-cover border-2 rounded cursor-pointer hover:border-orange-500 flex-shrink-0 bg-gray-100';
-                        if (index === 0) thumb.classList.add('border-orange-500', 'opacity-100'); 
-                        else thumb.classList.add('border-transparent', 'opacity-70');
-                        
-                        // 点击小图换大图
-                        thumb.onclick = function() {
-                            mainImg.src = imgUrl;
-                            // 切换选中样式
-                            document.querySelectorAll('#thumbs img').forEach(t => {
-                                t.classList.remove('border-orange-500', 'opacity-100');
-                                t.classList.add('border-transparent', 'opacity-70');
-                            });
-                            this.classList.remove('border-transparent', 'opacity-70');
-                            this.classList.add('border-orange-500', 'opacity-100');
-                        };
-                        thumbsBox.appendChild(thumb);
+                        // 隐藏容器（Viewer.js 用）
+                        const hidden = document.createElement('img');
+                        hidden.src = imgUrl;
+                        galleryBox.appendChild(hidden);
+
+                        // 缩略图
+                        const slide = document.createElement('div');
+                        slide.className = 'swiper-slide';
+                        slide.innerHTML = `<div class="thumb-item ${index===0?'active':''}" onclick="switchMain('${imgUrl}', this)">
+                            <img src="${imgUrl}" class="max-h-full max-w-full object-contain">
+                        </div>`;
+                        thumbsBox.appendChild(slide);
                     });
 
-                    // 3. 初始化 Viewer.js (关键：实现点击大图放大)
-                    // 注意：Viewer 会接管 galleryBox 里的图片点击事件
+                    // 初始化缩略图 Swiper
+                    new Swiper('.thumbSwiper', {
+                        slidesPerView: 5,
+                        spaceBetween: 10,
+                    });
+
+                    // 初始化 Viewer.js（放大）
                     const viewer = new Viewer(document.getElementById('gallery'), {
-                        toolbar: true,  
-                        navbar: true,   
-                        title: false,
-                        backdrop: true,
-                        transition: true,
-                        // 让 Viewer 打开时显示当前选中的那张图
-                        show: function() {
-                            // 简单处理：默认显示第一张，实际项目中可根据 mainImg.src 调整 index
-                        }
+                        toolbar: true, navbar: true, title: false, backdrop: true
                     });
-                    
-                    // 点击主图打开 Viewer
-                    mainImg.onclick = () => viewer.show();
+                    document.getElementById('main-img-box').onclick = () => viewer.show();
 
+                    // 相关产品（同分类的其他产品）
+                    const related = (data.products || []).filter(x => x.category_name === p.category_name && x.name !== p.name).slice(0, 4);
+                    const relBox = document.getElementById('related-container');
+                    if (related.length > 0) {
+                        relBox.innerHTML = related.map(r => `
+                            <div class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition cursor-pointer"
+                                 onclick="location.href='product-detail.html?id=${encodeURIComponent(r.name)}'">
+                                <div class="bg-gray-50 h-40 flex items-center justify-center">
+                                    <img src="${r.cover}" class="max-h-full max-w-full object-contain" onerror="this.src='https://via.placeholder.com/200'">
+                                </div>
+                                <div class="p-3">
+                                    <h3 class="font-bold text-sm text-gray-800 truncate">${r.name}</h3>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
                 } else {
-                    document.getElementById('p-name').innerText = 'Product not found (404)';
-                    document.getElementById('main-img').src = 'https://via.placeholder.com/400?text=Not+Found';
+                    document.getElementById('p-name').innerText = 'Product not found';
                 }
-            })
-            .catch(err => console.error('Error:', err));
+            });
+
+        // 切换主图
+        function switchMain(src, el) {
+            document.getElementById('main-img').src = src;
+            document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
     </script>
 </body>
 </html>

@@ -1,4 +1,38 @@
-{
-  "categories": [],
-  "products": []
-}
+<script>
+    fetch('./data.json', { cache: 'no-store' })
+        .then(r => r.arrayBuffer())
+        .then(buf => JSON.parse(new TextDecoder('utf-8').decode(buf)))  // 强制 UTF-8
+        .then(data => {
+            // --- A. Latest Products ---
+            const latestBox = document.getElementById('latest-container');
+            let latests = (data.products || []).filter(p => p.is_latest)
+                .sort((a, b) => a.sort_order - b.sort_order).slice(0, 3);
+            latestBox.innerHTML = latests.length ? latests.map(p => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer"
+                     onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
+                    <div class="relative">
+                        <img src="${p.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                        ${p.is_latest ? '<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">PINNED / 置顶</span>' : ''}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800">${p.name}</h3>
+                        <p class="text-sm text-gray-500 mt-1">${p.sub_category || 'New Arrival'}</p>
+                    </div>
+                </div>`).join('')
+                : '<p class="text-gray-500">暂无最新产品，请在后台勾选“标记为最新”。</p>';
+
+            // --- B. Product Shoot（分类）---
+            const shootBox = document.getElementById('shoot-container');
+            shootBox.innerHTML = (data.categories || []).length ? data.categories.map(cat => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer border"
+                     onclick="location.href='products.html?cat=${encodeURIComponent(cat.name)}'">
+                    <img src="${cat.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl text-gray-800">${cat.name}</h3>
+                        <p class="text-sm text-gray-500 mt-2">${cat.desc || '查看子分类与参数'} <span class="text-red-500">›</span></p>
+                    </div>
+                </div>`).join('')
+                : '<p class="text-gray-500">还没有分类，请先在后台“分类管理”里添加。</p>';
+        })
+        .catch(err => console.error('读取 data.json 失败:', err));
+</script>

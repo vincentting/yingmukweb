@@ -3,62 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YUYU TOY - Home</title>
+    <title>YUYU TOY - Official Website</title>
+    <!-- 引入 Tailwind CSS 用于快速排版 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* 简单的加载动画 */
-        .loading { text-align: center; padding: 20px; color: #888; }
+        /* 模仿你原来的字体和样式 */
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f9fafb; }
+        .nav-link { @apply text-gray-800 font-bold text-lg hover:text-orange-500 transition mx-4; }
+        .section-title { @apply text-3xl font-bold text-gray-800 mb-8 ml-4 border-l-4 border-orange-500 pl-4; }
     </style>
 </head>
-<body class="bg-gray-50 font-sans">
+<body>
 
-    <!-- 导航栏 (模仿你的截图) -->
+    <!-- 1. 顶部 Logo 和 导航 (模仿图1) -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-orange-500 flex items-center">
-                <!-- 这里可以放你的 Logo 图片 -->
-                <span class="mr-2">🐻</span> YUYU TOY
-            </div>
-            <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
-                <a href="index.html" class="text-orange-500">Home</a>
-                <a href="#" class="hover:text-orange-500">About Us</a>
-                <a href="products.html" class="hover:text-orange-500">Products</a>
-                <a href="#" class="hover:text-orange-500">News</a>
-                <a href="#" class="hover:text-orange-500">Contact</a>
+        <div class="container mx-auto px-4 py-6 flex flex-col items-center">
+            <!-- Logo 区域 (请把你的 Logo 图片路径填在 src 里) -->
+            <a href="index.html" class="mb-4">
+                <!-- 如果你没有图片 Logo，先用文字代替，或者换成 <img src="你的logo.png" class="h-12"> -->
+                <div class="text-3xl font-bold text-orange-500 flex items-center">
+                    <span class="mr-2 text-4xl">🐻</span> YUYU TOY
+                </div>
+            </a>
+            
+            <!-- 导航栏 -->
+            <nav class="flex space-x-2">
+                <a href="index.html" class="nav-link text-orange-500">Home</a>
+                <a href="#" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="#" class="nav-link">News</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
         </div>
     </header>
 
-    <!-- 横幅 Banner (你可以以后换图) -->
-    <div class="bg-orange-100 h-64 flex items-center justify-center text-orange-800 text-3xl font-bold">
-        Welcome to YUYU TOY World
+    <!-- 2. 横幅 Banner (模仿图1的灰色/图片条) -->
+    <!-- 请把你的 Banner 图片链接填在 style 的 background-image 里，或者直接用 img 标签 -->
+    <div class="w-full h-64 bg-gray-200 flex items-center justify-center overflow-hidden relative">
+        <!-- 这里放你的 Banner 图，例如: <img src="./images/banner.jpg" class="w-full h-full object-cover"> -->
+        <div class="text-gray-400 text-2xl font-bold">Banner Image Area (请在代码里替换为你的 Banner 图)</div>
+        <!-- 模拟图1里的小圆点 (轮播指示器) -->
+        <div class="absolute bottom-4 flex space-x-2">
+            <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+            <div class="w-3 h-3 rounded-full bg-white"></div>
+        </div>
     </div>
 
-    <!-- Latest Products 区域 -->
-    <section class="py-12 container mx-auto px-4">
-        <h2 class="text-3xl font-bold mb-8 text-gray-800 border-l-4 border-orange-500 pl-4">Latest Products</h2>
-        <div id="latest-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="loading">Loading latest products...</div>
+    <!-- 3. Latest Products 区域 (动态读取) -->
+    <section class="container mx-auto px-4 py-16">
+        <h2 class="section-title">Latest Products</h2>
+        
+        <!-- 这里留空，JS 会自动填入产品卡片 -->
+        <div id="latest-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            <div class="col-span-3 text-center py-10 text-gray-400">Loading products...</div>
         </div>
     </section>
 
-    <!-- Product Shoot (分类) 区域 -->
-    <section class="py-12 bg-white">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 border-l-4 border-orange-500 pl-4">Product Shoot</h2>
-            <div id="shoot-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="loading">Loading categories...</div>
+    <!-- 4. Product Shoot 区域 (动态读取分类) -->
+    <section class="container mx-auto px-4 py-16 bg-white rounded-lg shadow-sm mb-16">
+        <h2 class="section-title">Product Shoot</h2>
+        
+        <!-- 这里留空，JS 会自动填入分类卡片 -->
+        <div id="shoot-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            <div class="col-span-3 text-center py-10 text-gray-400">Loading categories...</div>
+        </div>
+    </section>
+
+    <!-- 5. 底部 Footer (包含邮箱、社交、询盘) -->
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- 联系方式 & 询盘 -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-orange-500">Contact & Inquiry</h3>
+                <p class="mb-2 text-gray-300">Have questions? Contact us for a quote.</p>
+                <p class="mb-4 text-gray-300">Email: <a href="mailto:info@yuyutoy.com" class="text-white underline">info@yuyutoy.com</a></p>
+                <button class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-full transition">
+                    Send Inquiry
+                </button>
+            </div>
+
+            <!-- 快速链接 -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-orange-500">Quick Links</h3>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="index.html" class="hover:text-white">Home</a></li>
+                    <li><a href="products.html" class="hover:text-white">All Products</a></li>
+                    <li><a href="#" class="hover:text-white">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- 社交链接 -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-orange-500">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <!-- 这里可以放 Facebook, Instagram 等图标 -->
+                    <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition">F</a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-pink-600 transition">I</a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">W</a>
+                </div>
+                <p class="mt-4 text-sm text-gray-400">© 2026 YUYU TOY. All rights reserved.</p>
             </div>
         </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
-        <p>&copy; 2026 YUYU TOY. All rights reserved.</p>
     </footer>
 
+    <!-- ===== 核心脚本：读取 JSON 并渲染 (解决乱码 + 动态显示) ===== -->
     <script>
-        // 强制使用 UTF-8 读取，防止乱码
+        // 强制 UTF-8 读取，防止中文乱码
         fetch('./data.json', { cache: 'no-store' })
             .then(response => response.arrayBuffer())
             .then(buffer => {
@@ -67,8 +118,10 @@
                 return JSON.parse(text);
             })
             .then(data => {
-                // 1. 渲染 Latest Products (取 is_latest 为 true 的前 3 个)
+                
+                // --- A. 渲染 Latest Products (最新产品) ---
                 const latestBox = document.getElementById('latest-container');
+                // 筛选 is_latest 为 true 的，按 sort_order 排序，取前 3 个
                 let latests = (data.products || [])
                     .filter(p => p.is_latest)
                     .sort((a, b) => a.sort_order - b.sort_order)
@@ -76,45 +129,51 @@
 
                 if (latests.length > 0) {
                     latestBox.innerHTML = latests.map(p => `
-                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer group"
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer group border border-gray-100"
                              onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
-                            <div class="relative overflow-hidden">
-                                <img src="${p.cover}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
-                                ${p.is_latest ? '<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">PINNED / 置顶</span>' : ''}
+                            <div class="relative h-64 overflow-hidden bg-gray-100">
+                                <img src="${p.cover}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                                <!-- 模仿图1的红色 PINNED 标签 -->
+                                ${p.is_latest ? '<span class="absolute top-3 left-3 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">PINNED / 置顶</span>' : ''}
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-lg text-gray-800 mb-1">${p.name}</h3>
+                                <h3 class="font-bold text-lg text-gray-800 mb-1 truncate">${p.name}</h3>
                                 <p class="text-sm text-gray-500">${p.sub_category || 'New Arrival'}</p>
                             </div>
                         </div>
                     `).join('');
                 } else {
-                    latestBox.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-10">暂无最新产品，请在后台勾选“标记为最新”。</p>';
+                    latestBox.innerHTML = '<div class="col-span-3 text-center py-10 text-gray-400">暂无最新产品，请在后台勾选“标记为最新”。</div>';
                 }
 
-                // 2. 渲染 Product Shoot (分类)
+                // --- B. 渲染 Product Shoot (分类) ---
                 const shootBox = document.getElementById('shoot-container');
                 if (data.categories && data.categories.length > 0) {
                     shootBox.innerHTML = data.categories.map(cat => `
-                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer border border-gray-100"
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer border border-gray-100 flex flex-col"
                              onclick="location.href='products.html?cat=${encodeURIComponent(cat.name)}'">
-                            <img src="${cat.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Category+Image'">
-                            <div class="p-5">
-                                <h3 class="font-bold text-xl text-gray-800 mb-2">${cat.name}</h3>
-                                <p class="text-sm text-gray-500 flex items-center">
-                                    ${cat.desc || '查看子分类与参数'} 
-                                    <span class="ml-1 text-orange-500 font-bold">›</span>
-                                </p>
+                            <div class="h-64 overflow-hidden bg-gray-100">
+                                <img src="${cat.cover}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Category+Image'">
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">${cat.name}</h3>
+                                    <p class="text-sm text-gray-500 mb-4">${cat.desc || '实拍图集'}</p>
+                                </div>
+                                <!-- 模仿图2的红色文字 -->
+                                <div class="text-red-500 font-bold text-sm flex items-center mt-auto">
+                                    查看子分类与参数 <span class="ml-1 text-lg">›</span>
+                                </div>
                             </div>
                         </div>
                     `).join('');
                 } else {
-                    shootBox.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-10">还没有分类，请先在后台添加。</p>';
+                    shootBox.innerHTML = '<div class="col-span-3 text-center py-10 text-gray-400">还没有分类，请先在后台添加。</div>';
                 }
             })
             .catch(err => {
                 console.error(err);
-                document.getElementById('latest-container').innerHTML = '<p class="text-red-500">读取数据失败，请检查 data.json 是否存在。</p>';
+                document.getElementById('latest-container').innerHTML = '<div class="col-span-3 text-center text-red-500">读取数据失败，请检查 data.json。</div>';
             });
     </script>
 </body>

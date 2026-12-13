@@ -97,7 +97,7 @@ content:
             label: 产品简介
             type: string
           - name: specs
-            label: 产品参数（每行一条，如 MOQ: 1000 pcs）
+            label: 产品参数（每行一条，如 MOQ 1000 pcs）
             type: text
 
       - name: product_shoot_categories

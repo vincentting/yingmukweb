@@ -41,6 +41,20 @@
       "image": "/images/1797140706283_H4f24f61785d14c769061ab3c9189e11aP.jpg"
     }
   ],
+  "latest_products": [
+    {
+      "name": "Charms",
+      "sku": "SK1041",
+      "image": "/images/ScreenShot_2026-03-20_152029_217.png",
+      "pinned": true
+    },
+    {
+      "name": "硅胶包",
+      "sku": "SD1071",
+      "image": "/images/H0e0ef87c4a564d26a765f603d00b325bj.jpg",
+      "pinned": false
+    }
+  ],
   "product_shoot_categories": [
     {
       "category_name": "croc",

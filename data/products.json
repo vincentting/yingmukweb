@@ -1,73 +1,104 @@
 {
   "categories": [
-    { "id": "cat-1", "name": "Category 01" },
-    { "id": "cat-2", "name": "Category 02" },
-    { "id": "cat-3", "name": "Category 03" },
-    { "id": "cat-4", "name": "Category 04" },
-    { "id": "cat-5", "name": "Category 05" },
-    { "id": "cat-6", "name": "Category 06" }
+    {
+      "id": "cat-1",
+      "name": "Shoes Charm",
+      "desc": "decoration pins"
+    },
+    {
+      "id": "cat-2",
+      "name": "Category 02",
+      "desc": ""
+    },
+    {
+      "id": "cat-3",
+      "name": "Category 03",
+      "desc": ""
+    },
+    {
+      "id": "cat-4",
+      "name": "Category 04",
+      "desc": ""
+    },
+    {
+      "id": "cat-5",
+      "name": "Category 05",
+      "desc": ""
+    },
+    {
+      "id": "cat-6",
+      "name": "Category 06",
+      "desc": ""
+    }
   ],
   "items": [
     {
-      "id": "prod-1",
+      "id": "prod-1797122824676",
       "category_id": "cat-1",
-      "title": "Product No.1",
-      "short_desc": "Featured item with custom color and packaging options.",
-      "description": "Full product description for Product No.1, including craftsmanship, usage scenarios, and customization support.",
+      "sub_category": "",
+      "title": "New Product",
+      "short_desc": "",
+      "description": "",
       "gallery_images": [
-        { "image": "", "caption": "Main Image 1" },
-        { "image": "", "caption": "Main Image 2" }
+        {
+          "image": "images/_20260622151739_166_22.jpg",
+          "caption": "Image 1"
+        },
+        {
+          "image": "images/_20260622151741_168_22.jpg",
+          "caption": "Image 2"
+        },
+        {
+          "image": "images/_20260622151745_173_22.jpg",
+          "caption": "Image 3"
+        },
+        {
+          "image": "images/_20260622151738_164_22.jpg",
+          "caption": "Image 4"
+        },
+        {
+          "image": "images/_20260622151738_165_22.jpg",
+          "caption": "Image 5"
+        },
+        {
+          "image": "images/_20260622151740_167_22.jpg",
+          "caption": "Image 6"
+        },
+        {
+          "image": "images/_20260622151742_169_22.jpg",
+          "caption": "Image 7"
+        },
+        {
+          "image": "images/_20260622151743_170_22.jpg",
+          "caption": "Image 8"
+        },
+        {
+          "image": "images/_20260622151743_171_22.jpg",
+          "caption": "Image 9"
+        },
+        {
+          "image": "images/_20260622151744_172_22.jpg",
+          "caption": "Image 10"
+        },
+        {
+          "image": "images/_20260622150701_150_22.jpg",
+          "caption": "Image 11"
+        },
+        {
+          "image": "images/_20260622150732_151_22.jpg",
+          "caption": "Image 12"
+        }
       ],
       "specs": {
-        "moq": "500 pcs",
-        "weight": "45g / pc",
-        "lead_time": "10-15 days",
-        "size": "12 x 8 x 3 cm",
-        "carton_spec": "200 pcs / carton",
-        "extra_desc": "Custom logo and retail packaging available."
+        "moq": "",
+        "weight": "",
+        "lead_time": "",
+        "size": "",
+        "carton_spec": ""
       },
+      "pinned": false,
       "latest": true,
-      "recommended": true
-    },
-    {
-      "id": "prod-2",
-      "category_id": "cat-2",
-      "title": "Product No.2",
-      "short_desc": "Popular model ready for batch orders.",
-      "description": "Full product description for Product No.2.",
-      "gallery_images": [
-        { "image": "", "caption": "Main Image 1" }
-      ],
-      "specs": {
-        "moq": "300 pcs",
-        "weight": "60g / pc",
-        "lead_time": "7-12 days",
-        "size": "15 x 10 x 4 cm",
-        "carton_spec": "150 pcs / carton",
-        "extra_desc": "Sample available upon request."
-      },
-      "latest": true,
-      "recommended": true
-    },
-    {
-      "id": "prod-3",
-      "category_id": "cat-3",
-      "title": "Product No.3",
-      "short_desc": "Compact design for retail and promotions.",
-      "description": "Full product description for Product No.3.",
-      "gallery_images": [
-        { "image": "", "caption": "Main Image 1" }
-      ],
-      "specs": {
-        "moq": "1000 pcs",
-        "weight": "28g / pc",
-        "lead_time": "12-18 days",
-        "size": "9 x 6 x 2 cm",
-        "carton_spec": "400 pcs / carton",
-        "extra_desc": "Strict quality check before shipment."
-      },
-      "latest": true,
-      "recommended": true
+      "recommended": false
     }
   ]
 }

@@ -2,8 +2,8 @@
   "categories": [
     {
       "name": "crocs",
-      "desc": "",
-      "cover": ""
+      "desc": "Shoes charms & pins",
+      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg"
     }
   ],
   "products": [
@@ -11,8 +11,8 @@
       "name": "pin",
       "sub_category": "",
       "sort_order": 1,
-      "is_latest": false,
-      "cover": "",
+      "is_latest": true,
+      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
       "gallery": [
         "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
         "./images/1797144700571_2vnc_Hbaffa86526954a81899f4b0aa963bd44a.jpg",

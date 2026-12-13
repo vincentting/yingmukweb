@@ -46,7 +46,8 @@
       "name": "Charms cute",
       "sku": "SK1041",
       "pinned": true,
-      "image": "/images/ScreenShot_2026-03-20_152029_217.png"
+      "image": "/images/ScreenShot_2026-03-20_152029_217.png",
+      "summary": "123"
     },
     {
       "name": "硅胶包",

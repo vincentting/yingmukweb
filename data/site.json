@@ -1,4 +1,6 @@
 {
+  "site_name": "YINGMUK!",
+  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
   "social_links": [
     {
       "platform": "WhatsApp",
@@ -13,8 +15,6 @@
       "url": "#LinkedIn"
     }
   ],
-  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
-  "site_name": "YINGMUK!",
   "nav_links": [
     {
       "label": "Home",
@@ -43,16 +43,16 @@
   ],
   "latest_products": [
     {
-      "name": "Charms",
+      "name": "Charms cute",
       "sku": "SK1041",
-      "image": "/images/ScreenShot_2026-03-20_152029_217.png",
-      "pinned": true
+      "pinned": true,
+      "image": "/images/ScreenShot_2026-03-20_152029_217.png"
     },
     {
       "name": "硅胶包",
       "sku": "SD1071",
-      "image": "/images/H0e0ef87c4a564d26a765f603d00b325bj.jpg",
-      "pinned": false
+      "pinned": false,
+      "image": "/images/H0e0ef87c4a564d26a765f603d00b325bj.jpg"
     }
   ],
   "product_shoot_categories": [
@@ -78,8 +78,8 @@
     },
     {
       "category_name": "rings",
-      "category_image": "/images/O1CN01f4Xl552LiZI2Drg5G_!!3335969726-0-cib (2).jpg",
       "category_desc": "ring",
+      "category_image": "/images/O1CN01f4Xl552LiZI2Drg5G_!!3335969726-0-cib (2).jpg",
       "sub_categories": [
         {
           "sub_name": "pvc",

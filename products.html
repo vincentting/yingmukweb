@@ -1,65 +1,128 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product List</title>
+    <title>Products - YUYU TOY</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .serif-title { font-family: 'Georgia', serif; letter-spacing: 2px; }
+        .nav-link { @apply px-4 py-2 text-gray-800 font-medium hover:text-orange-600; }
+        .cat-menu-item { @apply block py-4 px-6 text-lg text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition border-l-4 border-transparent; }
+        .cat-menu-item.active { @apply bg-teal-700 text-white border-l-4 border-teal-900; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans">
+<body class="bg-white">
 
-    <!-- 导航栏 -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-orange-500">🐻 YUYU TOY</a>
-            <a href="index.html" class="text-gray-600 hover:text-orange-500">← 返回首页</a>
-        </div>
-    </header>
-
-    <div class="container mx-auto px-4 py-12">
-        <h1 id="page-title" class="text-3xl font-bold mb-8 text-gray-800 border-b pb-4">Products</h1>
-        
-        <!-- 产品网格 -->
-        <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <div class="col-span-full text-center py-10 text-gray-500">加载中...</div>
+    <!-- 顶部黑条（同首页） -->
+    <div class="bg-gray-900 text-white py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-sm text-gray-300">languages ▾</div>
+            <div class="flex space-x-3">
+                <a href="#" class="text-gray-300 hover:text-white">Facebook</a>
+                <a href="#" class="text-gray-300 hover:text-white">Instagram</a>
+                <a href="mailto:info@yuyutoy.com" class="text-gray-300 hover:text-white">Email</a>
+            </div>
         </div>
     </div>
+
+    <!-- Logo -->
+    <div class="py-6 border-b">
+        <div class="container mx-auto px-4 flex justify-center">
+            <a href="index.html" class="text-4xl font-bold text-orange-600">🐻 YUYU TOY</a>
+        </div>
+    </div>
+
+    <!-- 导航 -->
+    <nav class="bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="container mx-auto px-4 flex flex-wrap justify-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="#" class="nav-link">About Us</a>
+            <a href="products.html" class="nav-link text-orange-600">Products</a>
+            <a href="#" class="nav-link">Custom</a>
+            <a href="#" class="nav-link">News</a>
+            <a href="#contact" class="nav-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- 页面主体：左侧分类菜单 + 右侧内容 -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- 左侧分类菜单 -->
+            <aside class="md:col-span-1">
+                <div id="category-menu" class="bg-white shadow rounded overflow-hidden">
+                    <!-- JS 填充 -->
+                </div>
+            </aside>
+
+            <!-- 右侧内容 -->
+            <div class="md:col-span-3">
+                <h1 id="page-title" class="text-3xl font-bold text-orange-600 serif-title mb-6">All Products</h1>
+                <p id="page-desc" class="text-gray-600 mb-8 leading-relaxed"></p>
+
+                <!-- 产品网格 -->
+                <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="col-span-3 text-center py-10 text-gray-400">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold mb-4 text-orange-500">Contact & Inquire</h3>
+            <p class="text-gray-400 mb-4">Email: info@yuyutoy.com | Tel: +86-123-4567-8900</p>
+            <a href="mailto:info@yuyutoy.com" class="inline-block bg-orange-600 text-white px-8 py-3 rounded hover:bg-orange-700 transition font-bold">SEND INQUIRY</a>
+            <p class="text-gray-500 text-sm mt-8">© 2026 YUYU TOY. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const catName = urlParams.get('cat');
-        document.getElementById('page-title').innerText = catName ? `Category: ${catName}` : 'All Products';
 
         fetch('./data.json', { cache: 'no-store' })
-            .then(response => response.arrayBuffer())
-            .then(buffer => JSON.parse(new TextDecoder('utf-8').decode(buffer)))
+            .then(r => r.arrayBuffer())
+            .then(buf => JSON.parse(new TextDecoder('utf-8').decode(buf)))
             .then(data => {
-                const list = document.getElementById('product-list');
-                let prods = data.products || [];
-                
-                // 如果有分类名，就筛选；没有就显示所有
-                if (catName) {
-                    prods = prods.filter(p => p.category_name === catName);
-                }
+                const cats = data.categories || [];
+                const prods = data.products || [];
 
-                if (prods.length > 0) {
-                    list.innerHTML = prods.map(p => `
-                        <div class="bg-white rounded-lg shadow hover:shadow-lg transition cursor-pointer overflow-hidden group"
+                // 渲染左侧菜单
+                const menuBox = document.getElementById('category-menu');
+                menuBox.innerHTML = cats.map(c => `
+                    <a href="products.html?cat=${encodeURIComponent(c.name)}" 
+                       class="cat-menu-item ${c.name === catName ? 'active' : ''}">
+                        ${c.name}
+                    </a>
+                `).join('');
+
+                // 筛选产品
+                let filtered = catName ? prods.filter(p => p.category_name === catName) : prods;
+                const currentCat = cats.find(c => c.name === catName);
+
+                document.getElementById('page-title').innerText = catName || 'All Products';
+                document.getElementById('page-desc').innerText = currentCat ? currentCat.desc : 'Browse all our products below.';
+
+                const list = document.getElementById('product-list');
+                if (filtered.length > 0) {
+                    list.innerHTML = filtered.map(p => `
+                        <div class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition cursor-pointer group"
                              onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
-                            <div class="overflow-hidden">
-                                <img src="${p.cover}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/300'">
+                            <div class="bg-gray-50 h-48 flex items-center justify-center overflow-hidden">
+                                <img src="${p.cover}" class="max-h-full max-w-full object-contain group-hover:scale-110 transition" onerror="this.src='https://via.placeholder.com/300'">
                             </div>
                             <div class="p-4">
-                                <h3 class="font-bold text-lg text-gray-800 mb-1">${p.name}</h3>
-                                <p class="text-sm text-gray-500 mb-3">${p.sub_category || ''}</p>
-                                <div class="text-orange-500 text-sm font-bold flex items-center">
-                                    View Details <span class="ml-1">›</span>
-                                </div>
+                                <h3 class="font-bold text-gray-800">${p.name}</h3>
+                                <p class="text-sm text-gray-500 mt-1">${p.sub_category || ''}</p>
                             </div>
                         </div>
                     `).join('');
                 } else {
-                    list.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">该分类下暂无产品。</div>';
+                    list.innerHTML = '<div class="col-span-3 text-center py-10 text-gray-400">No products in this category.</div>';
                 }
             });
     </script>

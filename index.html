@@ -1,67 +1,121 @@
-<!-- ===== 替换原来的 Latest Products 区域 ===== -->
-<section class="py-12 bg-gray-50">
-    <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold mb-8 text-gray-800">Latest Products</h2>
-        <!-- 这里留空，JS 会自动填内容 -->
-        <div id="latest-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <p class="text-gray-500">加载中...</p>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUYU TOY - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 简单的加载动画 */
+        .loading { text-align: center; padding: 20px; color: #888; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- 导航栏 (模仿你的截图) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-orange-500 flex items-center">
+                <!-- 这里可以放你的 Logo 图片 -->
+                <span class="mr-2">🐻</span> YUYU TOY
+            </div>
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+                <a href="index.html" class="text-orange-500">Home</a>
+                <a href="#" class="hover:text-orange-500">About Us</a>
+                <a href="products.html" class="hover:text-orange-500">Products</a>
+                <a href="#" class="hover:text-orange-500">News</a>
+                <a href="#" class="hover:text-orange-500">Contact</a>
+            </nav>
         </div>
-    </div>
-</section>
+    </header>
 
-<!-- ===== 替换原来的 Product Shoot 区域 ===== -->
-<section class="py-12 bg-white">
-    <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold mb-8 text-gray-800">Product Shoot</h2>
-        <!-- 这里留空，JS 会自动填内容 -->
-        <div id="shoot-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <p class="text-gray-500">加载中...</p>
+    <!-- 横幅 Banner (你可以以后换图) -->
+    <div class="bg-orange-100 h-64 flex items-center justify-center text-orange-800 text-3xl font-bold">
+        Welcome to YUYU TOY World
+    </div>
+
+    <!-- Latest Products 区域 -->
+    <section class="py-12 container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-8 text-gray-800 border-l-4 border-orange-500 pl-4">Latest Products</h2>
+        <div id="latest-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="loading">Loading latest products...</div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ===== 把这段 JS 放在页面最底部 (</body> 之前) ===== -->
-<script>
-    // 1. 读取 data.json
-    fetch('./data.json')
-        .then(response => response.json())
-        .then(data => {
-            // --- A. 渲染 Latest Products (最新产品) ---
-            const latestBox = document.getElementById('latest-container');
-            // 筛选 is_latest 为 true 的，按 sort_order 排序，取前 3 个
-            let latests = data.products.filter(p => p.is_latest).sort((a, b) => a.sort_order - b.sort_order).slice(0, 3);
-            
-            if (latests.length === 0) {
-                latestBox.innerHTML = '<p>暂无最新产品，请在后台勾选“标记为最新”</p>';
-            } else {
-                latestBox.innerHTML = latests.map(p => `
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer" onclick="window.location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
-                        <div class="relative">
-                            <img src="${p.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
-                            ${p.is_latest ? '<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">PINNED / 置顶</span>' : ''}
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-bold text-lg text-gray-800">${p.name}</h3>
-                            <p class="text-sm text-gray-500 mt-1">${p.sub_category || 'New Arrival'}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
+    <!-- Product Shoot (分类) 区域 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 border-l-4 border-orange-500 pl-4">Product Shoot</h2>
+            <div id="shoot-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="loading">Loading categories...</div>
+            </div>
+        </div>
+    </section>
 
-            // --- B. 渲染 Product Shoot (分类列表) ---
-            const shootBox = document.getElementById('shoot-container');
-            shootBox.innerHTML = data.categories.map(cat => `
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer border border-gray-100" onclick="window.location.href='products.html?cat=${encodeURIComponent(cat.name)}'">
-                    <img src="${cat.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl text-gray-800">${cat.name}</h3>
-                        <p class="text-sm text-gray-500 mt-2 flex items-center">
-                            ${cat.desc || '查看子分类与参数'} 
-                            <span class="ml-1 text-red-500">›</span>
-                        </p>
-                    </div>
-                </div>
-            `).join('');
-        })
-        .catch(err => console.error('读取数据失败:', err));
-</script>
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
+        <p>&copy; 2026 YUYU TOY. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 强制使用 UTF-8 读取，防止乱码
+        fetch('./data.json', { cache: 'no-store' })
+            .then(response => response.arrayBuffer())
+            .then(buffer => {
+                const decoder = new TextDecoder('utf-8');
+                const text = decoder.decode(buffer);
+                return JSON.parse(text);
+            })
+            .then(data => {
+                // 1. 渲染 Latest Products (取 is_latest 为 true 的前 3 个)
+                const latestBox = document.getElementById('latest-container');
+                let latests = (data.products || [])
+                    .filter(p => p.is_latest)
+                    .sort((a, b) => a.sort_order - b.sort_order)
+                    .slice(0, 3);
+
+                if (latests.length > 0) {
+                    latestBox.innerHTML = latests.map(p => `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer group"
+                             onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
+                            <div class="relative overflow-hidden">
+                                <img src="${p.cover}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                                ${p.is_latest ? '<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">PINNED / 置顶</span>' : ''}
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-lg text-gray-800 mb-1">${p.name}</h3>
+                                <p class="text-sm text-gray-500">${p.sub_category || 'New Arrival'}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    latestBox.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-10">暂无最新产品，请在后台勾选“标记为最新”。</p>';
+                }
+
+                // 2. 渲染 Product Shoot (分类)
+                const shootBox = document.getElementById('shoot-container');
+                if (data.categories && data.categories.length > 0) {
+                    shootBox.innerHTML = data.categories.map(cat => `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition cursor-pointer border border-gray-100"
+                             onclick="location.href='products.html?cat=${encodeURIComponent(cat.name)}'">
+                            <img src="${cat.cover}" class="w-full h-64 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=No+Category+Image'">
+                            <div class="p-5">
+                                <h3 class="font-bold text-xl text-gray-800 mb-2">${cat.name}</h3>
+                                <p class="text-sm text-gray-500 flex items-center">
+                                    ${cat.desc || '查看子分类与参数'} 
+                                    <span class="ml-1 text-orange-500 font-bold">›</span>
+                                </p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    shootBox.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-10">还没有分类，请先在后台添加。</p>';
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('latest-container').innerHTML = '<p class="text-red-500">读取数据失败，请检查 data.json 是否存在。</p>';
+            });
+    </script>
+</body>
+</html>

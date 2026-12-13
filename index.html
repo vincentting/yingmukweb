@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUYU TOY - Professional Toy Manufacturer</title>
+<title>YUYU TOY</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
 <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
@@ -15,63 +15,34 @@
 </head>
 <body class="bg-white">
 
-  <!-- 顶部黑条（只有社交图标，去掉 languages） -->
+  <!-- 顶部黑条：社交（CMS 驱动） -->
   <div class="bg-gray-900 text-white py-2">
     <div class="container mx-auto px-4 flex justify-end items-center text-sm">
-      <div class="flex space-x-4">
-        <a href="#" class="text-gray-300 hover:text-white">Facebook</a>
-        <a href="#" class="text-gray-300 hover:text-white">YouTube</a>
-        <a href="#" class="text-gray-300 hover:text-white">Instagram</a>
-        <a href="#" class="text-gray-300 hover:text-white">LinkedIn</a>
-        <a href="tel:+8612345678900" class="text-gray-300 hover:text-white">Phone</a>
-        <a href="mailto:info@yuyutoy.com" class="text-gray-300 hover:text-white">Email</a>
-      </div>
+      <div id="social-bar" class="flex space-x-4"></div>
     </div>
   </div>
 
-  <!-- Logo 居中 -->
+  <!-- Logo（CMS 驱动：有图用图，无图用 emoji+文字） -->
   <div class="py-6 border-b border-gray-100">
     <div class="container mx-auto px-4 flex justify-center">
-      <a href="index.html" class="text-4xl font-bold text-orange-600 flex items-center">
-        <span class="text-5xl mr-2">🐻</span> YUYU TOY
-      </a>
+      <a href="index.html" id="logo-box" class="text-4xl font-bold text-orange-600 flex items-center"></a>
     </div>
   </div>
 
-  <!-- 双行导航 -->
+  <!-- 导航（CMS 驱动） -->
   <nav class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
-    <div class="container mx-auto px-4 flex flex-wrap justify-center">
-      <a href="index.html" class="nav-link text-orange-600">Home</a>
-      <a href="#" class="nav-link">About Us</a>
-      <a href="products.html" class="nav-link">Products</a>
-      <a href="#" class="nav-link">Custom</a>
-      <a href="#" class="nav-link">News</a>
-      <a href="#" class="nav-link">Video</a>
-      <a href="#contact" class="nav-link">Contact Us</a>
-    </div>
-    <div class="flex justify-center pb-3">
-      <a href="#" class="nav-link">Recruitment</a>
-      <a href="#" class="nav-link">FAQ</a>
-    </div>
+    <div class="container mx-auto px-4 flex flex-wrap justify-center" id="nav-box"></div>
   </nav>
 
-  <!-- Banner -->
+  <!-- Banner（CMS 驱动） -->
   <div class="swiper bannerSwiper w-full h-[400px] md:h-[500px]">
-    <div class="swiper-wrapper">
-      <div class="swiper-slide bg-gradient-to-r from-orange-100 to-orange-50 flex items-center justify-center">
-        <div class="text-center px-4">
-          <h2 class="text-4xl md:text-6xl font-bold text-orange-800 serif-title mb-4">YUYU TOY</h2>
-          <p class="text-xl text-gray-700 mb-6">Professional Toy Manufacturer Since 2010</p>
-          <a href="products.html" class="inline-block bg-orange-600 text-white px-8 py-3 rounded hover:bg-orange-700 transition font-bold">Explore Products</a>
-        </div>
-      </div>
-    </div>
+    <div class="swiper-wrapper" id="banner-box"></div>
     <div class="swiper-pagination"></div>
     <div class="swiper-button-next text-orange-600"></div>
     <div class="swiper-button-prev text-orange-600"></div>
   </div>
 
-  <!-- Latest Products（去掉中文提示） -->
+  <!-- ===== Latest Products（读 data.json，序号1/2/3） ===== -->
   <section class="py-16 bg-white">
     <div class="container mx-auto px-4">
       <h2 class="text-4xl font-bold text-center text-gray-800 serif-title mb-12">Latest Products</h2>
@@ -79,31 +50,6 @@
         <div class="col-span-3 text-center py-10 text-gray-400">Loading...</div>
       </div>
     </div>
-    <script>
-      fetch('./data.json',{cache:'no-store'}).then(r=>r.arrayBuffer())
-      .then(b=>JSON.parse(new TextDecoder('utf-8').decode(b)))
-      .then(d=>{
-        const box=document.getElementById('latest-grid');
-        const list=(d.products||[])
-          .filter(p=>p.sort_order&&Number(p.sort_order)>=1&&Number(p.sort_order)<=3)
-          .sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
-        if(!list.length){box.innerHTML='<div class="col-span-3 text-center text-gray-400 py-10">No products with priority 1/2/3 yet.</div>';return;}
-        const badge={1:['Priority 1','bg-green-100 text-green-700'],2:['Priority 2','bg-green-100 text-green-700'],3:['Priority 3','bg-blue-100 text-blue-700']};
-        box.innerHTML=list.map(p=>{
-          const img=p.cover||(p.gallery&&p.gallery[0])||'';
-          const bd=badge[Number(p.sort_order)]||['Priority','bg-gray-100 text-gray-600'];
-          return `<div class="bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer group" onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
-            <div class="h-56 bg-gray-50 flex items-center justify-center overflow-hidden">
-              ${img?`<img src="${img}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300">No Image</span>'}
-            </div>
-            <div class="p-5">
-              <h3 class="font-bold text-lg text-gray-800 mb-2">${p.name}</h3>
-              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${bd[1]}">${bd[0]}</span>
-            </div>
-          </div>`;
-        }).join('');
-      }).catch(e=>{document.getElementById('latest-grid').innerHTML='<div class="col-span-3 text-red-500 text-center">Failed to load data.</div>';});
-    </script>
   </section>
 
   <!-- 中间横幅 -->
@@ -114,7 +60,7 @@
     </div>
   </section>
 
-  <!-- Product Shoot（6 个类目） -->
+  <!-- ===== Product Shoot（读 data.json，6 类目） ===== -->
   <section class="py-16 bg-gray-50">
     <div class="container mx-auto px-4">
       <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-600 serif-title mb-12">Product Shoot</h2>
@@ -122,27 +68,6 @@
         <div class="col-span-3 text-center py-10 text-gray-400">Loading...</div>
       </div>
     </div>
-    <script>
-      fetch('./data.json',{cache:'no-store'}).then(r=>r.arrayBuffer())
-      .then(b=>JSON.parse(new TextDecoder('utf-8').decode(b)))
-      .then(d=>{
-        const box=document.getElementById('cat-grid');
-        const cats=(d.categories||[]).slice(0,6);
-        if(!cats.length){box.innerHTML='<div class="col-span-3 text-center text-gray-400 py-10">No categories yet.</div>';return;}
-        box.innerHTML=cats.map(c=>{
-          const img=c.cover||'';
-          return `<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer group border" onclick="location.href='products.html?cat=${encodeURIComponent(c.name)}'">
-            <div class="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
-              ${img?`<img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300 text-sm">No Cover</span>'}
-            </div>
-            <div class="p-5 flex items-center justify-between">
-              <h3 class="font-bold text-lg text-gray-800">${c.name}</h3>
-              <span class="text-orange-500 font-bold text-xl">›</span>
-            </div>
-          </div>`;
-        }).join('');
-      }).catch(e=>{document.getElementById('cat-grid').innerHTML='<div class="col-span-3 text-red-500 text-center">Failed to load data.</div>';});
-    </script>
   </section>
 
   <!-- Latest News -->
@@ -154,8 +79,8 @@
         <button class="flex flex-col items-center text-gray-700 hover:text-orange-600 transition"><span class="text-3xl mb-1">⚡</span><span class="font-bold text-sm">INDUSTRY NEWS</span></button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 1</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Company News Title</h3><p class="text-sm text-gray-500 mt-2">2026-12-01</p></div>
-        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 2</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Industry News Title</h3><p class="text-sm text-gray-500 mt-2">2026-11-15</p></div>
+        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 1</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Company News</h3><p class="text-sm text-gray-500 mt-2">2026-12-01</p></div>
+        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 2</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Industry News</h3><p class="text-sm text-gray-500 mt-2">2026-11-15</p></div>
         <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 3</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Product Launch</h3><p class="text-sm text-gray-500 mt-2">2026-10-20</p></div>
       </div>
     </div>
@@ -174,8 +99,97 @@
 
   <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-8 bg-gray-400 hover:bg-orange-600 text-white w-12 h-12 rounded shadow-lg flex items-center justify-center z-50">↑</button>
 
-  <script>
+<script>
+  // ===== 工具：从对象里取第一个存在的字段名（兼容 CMS 不同命名） =====
+  function pick(o, keys){ if(!o) return undefined; for(const k of keys){ if(o[k]!==undefined && o[k]!==null && o[k]!=='') return o[k]; } return undefined; }
+
+  // ===== 默认兜底（CMS 读不到时用，= 你现在好看的版本） =====
+  const DEFAULT = {
+    social:[{name:'Facebook',url:'#'},{name:'YouTube',url:'#'},{name:'Instagram',url:'#'},{name:'LinkedIn',url:'#'},{name:'Phone',url:'tel:+8612345678900'},{name:'Email',url:'mailto:info@yuyutoy.com'}],
+    logo:'', site_name:'YUYU TOY',
+    nav:[{name:'Home',url:'index.html'},{name:'About Us',url:'#'},{name:'Products',url:'products.html'},{name:'Custom',url:'#'},{name:'News',url:'#'},{name:'Video',url:'#'},{name:'Contact Us',url:'#contact'},{name:'Recruitment',url:'#'},{name:'FAQ',url:'#'}],
+    banners:[{image:'',title:'YUYU TOY',subtitle:'Professional Toy Manufacturer Since 2010',button_text:'Explore Products',button_link:'products.html'}]
+  };
+
+  // ===== 读 CMS 配置（多文件名 + 多字段名 兼容） =====
+  async function loadConfig(){
+    for(const p of ['./site_config.json','./site_config']){
+      try{ const r=await fetch(p,{cache:'no-store'}); if(r.ok){ const b=await r.arrayBuffer(); return JSON.parse(new TextDecoder('utf-8').decode(b)); } }catch(e){}
+    }
+    return null;
+  }
+
+  loadConfig().then(cfg=>{
+    const C = cfg || DEFAULT;
+    const social = pick(C,['social','socials','social_links','links','socialLinks']) || DEFAULT.social;
+    const logo   = pick(C,['logo','logo_image','logo_url','header_logo','logoImage']) || '';
+    const name   = pick(C,['site_name','name','title','logo_alt','siteName','company_name']) || DEFAULT.site_name;
+    const nav    = pick(C,['nav','navigation','menu','nav_items','navbar','navigation_items']) || DEFAULT.nav;
+    const banners= pick(C,['banners','banner','slides','hero','hero_banners','banners_list']) || DEFAULT.banners;
+
+    // 社交
+    document.getElementById('social-bar').innerHTML = (social||[]).map(s=>{
+      const n=pick(s,['name','label','title','text'])||''; const u=pick(s,['url','link','href'])||'#';
+      return `<a href="${u}" class="text-gray-300 hover:text-white">${n}</a>`;
+    }).join('');
+
+    // Logo
+    const lb=document.getElementById('logo-box');
+    if(logo){ lb.innerHTML=`<img src="${logo}" class="h-16" alt="${name}">`; }
+    else { lb.innerHTML=`<span class="text-5xl mr-2">🐻</span> ${name}`; }
+
+    // 导航
+    document.getElementById('nav-box').innerHTML=(nav||[]).map((it,i)=>{
+      const n=pick(it,['name','label','title','text'])||''; const u=pick(it,['url','link','href'])||'#';
+      const cur = (u==='index.html'||u==='./index.html')?' text-orange-600':'';
+      return `<a href="${u}" class="nav-link${cur}">${n}</a>`;
+    }).join('');
+
+    // Banner
+    document.getElementById('banner-box').innerHTML=(banners||[]).map(b=>{
+      const img=pick(b,['image','img','url','src'])||'';
+      const t=pick(b,['title','heading','name'])||'';
+      const st=pick(b,['subtitle','sub_title','description','text'])||'';
+      const bt=pick(b,['button_text','btn_text','button','cta'])||'';
+      const bl=pick(b,['button_link','btn_link','link','url2'])||'#';
+      const bg = img
+        ? `background-image:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('${img}');`
+        : `background-image:linear-gradient(to right,#ffedd5,#fff7ed);`;
+      return `<div class="swiper-slide flex items-center justify-center bg-cover bg-center" style="${bg}">
+        <div class="text-center px-4">
+          <h2 class="text-4xl md:text-6xl font-bold text-orange-800 serif-title mb-4">${t}</h2>
+          <p class="text-xl text-gray-700 mb-6">${st}</p>
+          ${bt?`<a href="${bl}" class="inline-block bg-orange-600 text-white px-8 py-3 rounded hover:bg-orange-700 transition font-bold">${bt}</a>`:''}
+        </div>
+      </div>`;
+    }).join('');
+
     new Swiper('.bannerSwiper',{loop:true,autoplay:{delay:4000},pagination:{el:'.bannerSwiper .swiper-pagination',clickable:true},navigation:{nextEl:'.bannerSwiper .swiper-button-next',prevEl:'.bannerSwiper .swiper-button-prev'}});
-  </script>
+
+    // ===== 产品区（读 data.json） =====
+    fetch('./data.json',{cache:'no-store'}).then(r=>r.arrayBuffer())
+    .then(b=>JSON.parse(new TextDecoder('utf-8').decode(b))).then(d=>{
+      const prods=d.products||[]; const cats=d.categories||[];
+      const fix=p=>p.cover||(p.gallery&&p.gallery[0])||'';
+      // Latest 1/2/3
+      const box=document.getElementById('latest-grid');
+      const list=prods.filter(p=>p.sort_order&&Number(p.sort_order)>=1&&Number(p.sort_order)<=3).sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
+      const badge={1:['Priority 1','bg-green-100 text-green-700'],2:['Priority 2','bg-green-100 text-green-700'],3:['Priority 3','bg-blue-100 text-blue-700']};
+      box.innerHTML=list.length?list.map(p=>{const img=fix(p);const bd=badge[Number(p.sort_order)]||['Priority','bg-gray-100 text-gray-600'];
+        return `<div class="bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer group" onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
+          <div class="h-56 bg-gray-50 flex items-center justify-center overflow-hidden">${img?`<img src="${img}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300">No Image</span>'}</div>
+          <div class="p-5"><h3 class="font-bold text-lg text-gray-800 mb-2">${p.name}</h3><span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${bd[1]}">${bd[0]}</span></div></div>`;}).join('')
+        :'<div class="col-span-3 text-center text-gray-400 py-10">No products with priority 1/2/3 yet.</div>';
+      // Product Shoot 6 类目
+      const cg=document.getElementById('cat-grid');
+      const six=cats.slice(0,6);
+      cg.innerHTML=six.length?six.map(c=>{const img=c.cover||'';
+        return `<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer group border" onclick="location.href='products.html?cat=${encodeURIComponent(c.name)}'">
+          <div class="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">${img?`<img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300 text-sm">No Cover</span>'}</div>
+          <div class="p-5 flex items-center justify-between"><h3 class="font-bold text-lg text-gray-800">${c.name}</h3><span class="text-orange-500 font-bold text-xl">›</span></div></div>`;}).join('')
+        :'<div class="col-span-3 text-center text-gray-400 py-10">No categories yet.</div>';
+    });
+  });
+</script>
 </body>
 </html>

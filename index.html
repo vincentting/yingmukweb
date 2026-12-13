@@ -167,8 +167,8 @@
     let curZoom = 1;
 
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, function (m) {
-        return { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m];
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
       });
     }
 

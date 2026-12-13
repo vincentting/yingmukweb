@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>YINGMUK</title>
   <style>
     :root {
@@ -70,7 +71,7 @@
     .sku-tag { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .card-link-hint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--accent); font-weight: 600; }
 
-    /* 6. Product Shoot：6分类入口 -> 左侧分类+右侧图文 -> 详情页（多图+缩放+返回上一层） */
+    /* 6. Product Show：6分类入口 -> 左侧分类+右侧图文 -> 详情页 */
     .shoot-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
     .shoot-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-color: var(--accent); }
     .shoot-card img { width: 100%; height: 200px; object-fit: cover; }
@@ -160,8 +161,8 @@
   <!-- 4. 图片轮播横幅 -->
   <section class="hero-slider" id="hero-slider">
     <div id="cms-slides"></div>
-    <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="上一张">‹</button>
-    <button class="slider-btn next" onclick="moveSlide(1)" aria-label="下一张">›</button>
+    <button type="button" class="slider-btn prev" onclick="moveSlide(-1)" aria-label="上一张">‹</button>
+    <button type="button" class="slider-btn next" onclick="moveSlide(1)" aria-label="下一张">›</button>
     <div class="slider-dots" id="cms-dots"></div>
   </section>
 
@@ -175,7 +176,7 @@
     </div>
   </section>
 
-  <!-- 6. Product Shoot（6个分类入口 -> 左分类右图文 -> 详情页[多图/缩放/返回上一层]） -->
+  <!-- 6. Product Show -->
   <section class="block" id="product-shoot" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
       <div class="block-title">
@@ -219,12 +220,12 @@
     </div>
   </section>
 
-  <!-- 7. 询盘板块（图片 + 居中按钮 + 快捷邮件/表单） -->
+  <!-- 7. 询盘板块 -->
   <section class="inquiry-banner" id="inquiry">
     <div class="inquiry-content">
       <h2 id="cms-inquiry-heading">Need Custom Samples or Quotation?</h2>
       <div class="inquiry-actions">
-        <button class="btn" id="cms-inquiry-btn" onclick="openInquiryModal()">Inquiry Now</button>
+        <button type="button" class="btn" id="cms-inquiry-btn" onclick="openInquiryModal()">Inquiry Now</button>
         <a class="btn-outline" id="cms-quick-mailto" href="mailto:info@yingmuk.com">Send Email Directly</a>
       </div>
     </div>
@@ -238,7 +239,7 @@
     </div>
   </section>
 
-  <!-- 9. 底部联系板块（Logo + 联系信息） -->
+  <!-- 9. 底部联系板块 -->
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-logo" id="cms-footer-logo"></div>
@@ -246,10 +247,10 @@
     </div>
   </footer>
 
-  <!-- 单图放大弹窗（保留兼容） -->
+  <!-- 单图放大弹窗 -->
   <div class="modal-backdrop" id="shootModal" onclick="if(event.target===this) closeShootModal()">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeShootModal()">×</button>
+      <button type="button" class="modal-close" onclick="closeShootModal()">×</button>
       <div id="shootModalContent"></div>
     </div>
   </div>
@@ -257,7 +258,7 @@
   <!-- 询盘表单弹窗 -->
   <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
     <div class="modal-box" style="max-width:520px;">
-      <button class="modal-close" onclick="closeInquiryModal()">×</button>
+      <button type="button" class="modal-close" onclick="closeInquiryModal()">×</button>
       <h3 style="margin-bottom:14px;">Send Inquiry</h3>
       <form id="inquiryForm">
         <div class="form-group">
@@ -284,7 +285,7 @@
     let slideIndex = 0;
     let slideTimer = null;
     let activeCategoryName = '';
-    let detailReturnTo = 'catalog'; // 'latest' | 'catalog'
+    let detailReturnTo = 'catalog';
 
     function fixImg(url) {
       if (!url) return '';
@@ -292,37 +293,53 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[s]));
+      return String(str || '').replace(/[&<>"']/g, function (s) {
+        return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[s];
+      });
+    }
+
+    function encodeAttr(str) {
+      return encodeURIComponent(String(str || ''));
+    }
+
+    function decodeAttr(str) {
+      try {
+        return decodeURIComponent(String(str || ''));
+      } catch (e) {
+        return String(str || '');
+      }
     }
 
     fetch('data/site.json?t=' + Date.now())
-      .then(res => res.json())
-      .then(data => {
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
         SITE_DATA = data;
         ALL_PRODUCTS = buildUnifiedProducts(data);
         renderAll(data);
       })
-      .catch(err => console.error('加载 site.json 失败:', err));
+      .catch(function (err) {
+        console.error('加载 site.json 失败:', err);
+      });
 
-    // 整合产品池：优先读取 catalog_products，若未配置则自动合并 latest_products 与 product_shoot_categories 子项
     function buildUnifiedProducts(data) {
       const cats = data.product_shoot_categories || [];
       const list = [];
 
       if (Array.isArray(data.catalog_products) && data.catalog_products.length > 0) {
-        data.catalog_products.forEach((item, idx) => {
+        data.catalog_products.forEach(function (item, idx) {
           const imgs = [];
           if (item.image) imgs.push(fixImg(item.image));
           if (Array.isArray(item.gallery)) {
-            item.gallery.forEach(g => {
+            item.gallery.forEach(function (g) {
               const u = fixImg(typeof g === 'string' ? g : (g && g.image));
-              if (u && !imgs.includes(u)) imgs.push(u);
+              if (u && imgs.indexOf(u) === -1) imgs.push(u);
             });
           }
           list.push({
-            id: item.id || `cat-prod-${idx}`,
+            id: item.id || ('cat-prod-' + idx),
             name: item.name || item.product_title || 'Unnamed Product',
             sku: item.sku || '',
             category: item.category || (cats[0] && cats[0].category_name) || 'General',
@@ -336,18 +353,17 @@
         return list;
       }
 
-      // 兼容原有结构：latest_products + product_shoot_categories.sub_categories
-      (data.latest_products || []).forEach((p, idx) => {
+      (data.latest_products || []).forEach(function (p, idx) {
         const imgs = [];
         if (p.image) imgs.push(fixImg(p.image));
         if (Array.isArray(p.gallery)) {
-          p.gallery.forEach(g => {
+          p.gallery.forEach(function (g) {
             const u = fixImg(typeof g === 'string' ? g : (g && g.image));
-            if (u && !imgs.includes(u)) imgs.push(u);
+            if (u && imgs.indexOf(u) === -1) imgs.push(u);
           });
         }
         list.push({
-          id: p.id || `latest-${idx}`,
+          id: p.id || ('latest-' + idx),
           name: p.name || 'Product',
           sku: p.sku || '',
           category: p.category || (cats[0] && cats[0].category_name) || 'General',
@@ -359,21 +375,20 @@
         });
       });
 
-      cats.forEach((cat, cIdx) => {
-        (cat.sub_categories || []).forEach((sub, sIdx) => {
+      cats.forEach(function (cat, cIdx) {
+        (cat.sub_categories || []).forEach(function (sub, sIdx) {
           const imgs = [];
           if (sub.product_image) imgs.push(fixImg(sub.product_image));
-          if (cat.category_image && !imgs.includes(fixImg(cat.category_image))) {
-            imgs.push(fixImg(cat.category_image));
-          }
+          const catImg = fixImg(cat.category_image);
+          if (catImg && imgs.indexOf(catImg) === -1) imgs.push(catImg);
           if (Array.isArray(sub.gallery)) {
-            sub.gallery.forEach(g => {
+            sub.gallery.forEach(function (g) {
               const u = fixImg(typeof g === 'string' ? g : (g && g.image));
-              if (u && !imgs.includes(u)) imgs.push(u);
+              if (u && imgs.indexOf(u) === -1) imgs.push(u);
             });
           }
           list.push({
-            id: sub.id || `shoot-${cIdx}-${sIdx}`,
+            id: sub.id || ('shoot-' + cIdx + '-' + sIdx),
             name: sub.product_title || sub.sub_name || 'Product',
             sku: sub.sku || '',
             category: cat.category_name || 'Category',
@@ -392,413 +407,11 @@
     function renderAll(data) {
       document.title = data.site_name || 'YINGMUK';
 
-      // 1. 社媒图标
       const socialEl = document.getElementById('cms-social');
-      socialEl.innerHTML = (data.social_links || []).map(item =>
-        `<a class="social-pill" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener">${escapeHtml(item.platform)}</a>`
-      ).join('');
+      socialEl.innerHTML = (data.social_links || []).map(function (item) {
+        return '<a class="social-pill" href="' + escapeHtml(item.url || '#') + '" target="_blank" rel="noopener">' + escapeHtml(item.platform) + '</a>';
+      }).join('');
 
-      // 2. Logo
       const logoEl = document.getElementById('cms-logo');
       if (data.logo_image) {
-        logoEl.innerHTML = `<a href="#home"><img src="${escapeHtml(fixImg(data.logo_image))}" alt="${escapeHtml(data.site_name || 'Logo')}" /></a>`;
-      } else {
-        logoEl.innerHTML = `<a href="#home" class="logo-text">${escapeHtml(data.site_name || 'YINGMUK')}</a>`;
-      }
-
-      // 3. 五块导航
-      const navEl = document.getElementById('cms-nav');
-      navEl.innerHTML = (data.nav_links || []).map(nav =>
-        `<a href="${escapeHtml(nav.url || '#')}">${escapeHtml(nav.label)}</a>`
-      ).join('');
-
-      // 4. 轮播横幅
-      const slides = data.banner_slides || [];
-      const slidesEl = document.getElementById('cms-slides');
-      const dotsEl = document.getElementById('cms-dots');
-      if (slides.length > 0) {
-        slidesEl.innerHTML = slides.map((s, idx) => `
-          <div class="slide ${idx === 0 ? 'active' : ''}">
-            <img src="${escapeHtml(fixImg(s.image))}" alt="${escapeHtml(s.title || '')}" />
-            <div class="slide-caption">
-              ${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ''}
-              ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ''}
-              ${s.link_text ? `<a class="btn" href="${escapeHtml(s.link_url || '#products')}">${escapeHtml(s.link_text)}</a>` : ''}
-            </div>
-          </div>
-        `).join('');
-        dotsEl.innerHTML = slides.map((_, idx) =>
-          `<button class="${idx === 0 ? 'active' : ''}" onclick="goSlide(${idx})" aria-label="第${idx+1}张"></button>`
-        ).join('');
-        startAutoSlide(slides.length);
-      }
-
-      // 5. Latest Products：按分类与权重（priority 升序）排序，只显示前三名，并带链接进入详情
-      renderLatestTopThree();
-
-      // 6. Product Show：渲染 6 个分类入口（点击图片或文字进入下一级菜单）
-      renderSixCategoryEntries();
-
-      // About Us
-      if (data.about_section) {
-        document.getElementById('cms-about-title').textContent = data.about_section.title || 'About Us';
-        document.getElementById('cms-about-content').textContent = data.about_section.content || '';
-      }
-
-      // 7. 询盘板块
-      const inq = data.inquiry_section || {};
-      const inqBanner = document.getElementById('inquiry');
-      if (inq.bg_image) inqBanner.style.backgroundImage = `url('${fixImg(inq.bg_image)}')`;
-      document.getElementById('cms-inquiry-heading').textContent = inq.heading || 'Need Custom Samples or Quotation?';
-      document.getElementById('cms-inquiry-btn').textContent = inq.button_text || 'Inquiry Now';
-      const mailtoLink = document.getElementById('cms-quick-mailto');
-      const targetEmail = inq.quick_email || (data.footer_contact && data.footer_contact.email) || 'info@yingmuk.com';
-      mailtoLink.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent('Website Inquiry - ' + (data.site_name || 'YINGMUK'))}`;
-
-      // 8. News
-      document.getElementById('cms-news').innerHTML = (data.news_list || []).map(n => `
-        <article class="news-card">
-          ${n.image ? `<img src="${escapeHtml(fixImg(n.image))}" alt="${escapeHtml(n.title)}" />` : ''}
-          <div class="body">
-            <div class="news-date">${escapeHtml(n.date || '')}</div>
-            <h3 style="margin-bottom:8px;">${escapeHtml(n.title)}</h3>
-            <p style="font-size:14px; color:#4b5563;">${escapeHtml(n.summary || '')}</p>
-          </div>
-        </article>
-      `).join('');
-
-      // 9. 底部联系板块
-      const fc = data.footer_contact || {};
-      const fLogo = fc.footer_logo || data.logo_image || '';
-      document.getElementById('cms-footer-logo').innerHTML = fLogo
-        ? `<img src="${escapeHtml(fixImg(fLogo))}" alt="Footer Logo" /><p style="font-weight:700;">${escapeHtml(fc.company_name || data.site_name || '')}</p>`
-        : `<h3 style="margin-bottom:8px;">${escapeHtml(fc.company_name || data.site_name || 'YINGMUK')}</h3>`;
-
-      document.getElementById('cms-footer-info').innerHTML = `
-        <h4 style="margin-bottom:10px; font-size:16px;">Contact Info</h4>
-        ${fc.address ? `<p style="font-size:14px; margin-bottom:6px;">Address: ${escapeHtml(fc.address)}</p>` : ''}
-        ${fc.phone ? `<p style="font-size:14px; margin-bottom:6px;">Tel / IM: ${escapeHtml(fc.phone)}</p>` : ''}
-        ${fc.email ? `<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:${escapeHtml(fc.email)}" style="text-decoration:underline;">${escapeHtml(fc.email)}</a></p>` : ''}
-        ${fc.extra_info ? `<p style="font-size:13px; color:#9ca3af; margin-top:10px;">${escapeHtml(fc.extra_info)}</p>` : ''}
-      `;
-    }
-
-    // Latest Products：按分类与权重排序，仅取前三名
-    function renderLatestTopThree() {
-      const sorted = [...ALL_PRODUCTS].sort((a, b) => {
-        if (a.priority !== b.priority) return a.priority - b.priority;
-        return String(a.category).localeCompare(String(b.category), 'zh-CN');
-      });
-      const top3 = sorted.slice(0, 3);
-
-      document.getElementById('cms-latest-products').innerHTML = top3.map((p, idx) => `
-        <article class="card" onclick="openProductDetailPage('${escapeHtml(p.id)}', 'latest')">
-          <span class="rank-badge">TOP ${idx + 1} · 权重 ${p.priority}</span>
-          <img src="${escapeHtml(p.images[0] || '')}" alt="${escapeHtml(p.name)}" />
-          <div class="card-body">
-            <div>
-              <div class="cat-tag">${escapeHtml(p.category)}</div>
-              ${p.sku ? `<div class="sku-tag">${escapeHtml(p.sku)}</div>` : ''}
-              <h3 style="margin-bottom:6px;">${escapeHtml(p.name)}</h3>
-              <p style="font-size:14px; color:#4b5563;">${escapeHtml(p.summary || '')}</p>
-            </div>
-            <div class="card-link-hint">查看产品详情 ›</div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // 获取 6 个分类（优先取 product_shoot_categories，不足6个自动补齐）
-    function getSixCategories() {
-      const raw = (SITE_DATA && SITE_DATA.product_shoot_categories) || [];
-      return raw.slice(0, 6);
-    }
-
-    // Product Show 第一层：6个分类入口
-    function renderSixCategoryEntries() {
-      const cats = getSixCategories();
-      document.getElementById('cms-shoot-categories').innerHTML = cats.map((cat, idx) => `
-        <div class="shoot-card" onclick="enterCatalogByIndex(${idx})">
-          <img src="${escapeHtml(fixImg(cat.category_image))}" alt="${escapeHtml(cat.category_name)}" />
-          <div class="info">
-            <h3>${escapeHtml(cat.category_name)}</h3>
-            <p style="font-size:13px; color:var(--muted); margin-top:4px;">${escapeHtml(cat.category_desc || '')}</p>
-            <p style="font-size:12px; color:var(--accent); margin-top:8px; font-weight:600;">进入分类目录 ›</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function setProductShowLayer(layer) {
-      document.getElementById('cms-shoot-categories').style.display = layer === 'six' ? 'grid' : 'none';
-      document.getElementById('ps-catalog-view').style.display = layer === 'catalog' ? 'grid' : 'none';
-      document.getElementById('ps-detail-view').style.display = layer === 'detail' ? 'block' : 'none';
-    }
-
-    // Product Show 第二层：左侧分类列表 + 右侧图文
-    function enterCatalogByIndex(catIdx) {
-      const cats = getSixCategories();
-      const target = cats[catIdx];
-      activeCategoryName = target ? target.category_name : 'ALL';
-      setProductShowLayer('catalog');
-      renderCatalogSidebar();
-      renderCatalogProducts();
-      document.getElementById('product-shoot').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderCatalogSidebar() {
-      const cats = getSixCategories();
-      const items = [{ name: 'ALL', label: 'All Categories' }, ...cats.map(c => ({ name: c.category_name, label: c.category_name }))];
-      document.getElementById('ps-sidebar-list').innerHTML = items.map(it => {
-        const count = it.name === 'ALL'
-          ? ALL_PRODUCTS.length
-          : ALL_PRODUCTS.filter(p => p.category === it.name).length;
-        const isActive = it.name === activeCategoryName;
-        return `
-          <li>
-            <button type="button" class="ps-cat-btn ${isActive ? 'active' : ''}" onclick="selectCatalogCategory('${escapeHtml(it.name)}')">
-              <span>${escapeHtml(it.label)}</span>
-              <span style="font-size:12px; opacity:0.85;">(${count})</span>
-            </button>
-          </li>
-        `;
-      }).join('');
-    }
-
-    function selectCatalogCategory(catName) {
-      activeCategoryName = catName;
-      renderCatalogSidebar();
-      renderCatalogProducts();
-    }
-
-    function renderCatalogProducts() {
-      const filtered = activeCategoryName === 'ALL'
-        ? [...ALL_PRODUCTS]
-        : ALL_PRODUCTS.filter(p => p.category === activeCategoryName);
-
-      filtered.sort((a, b) => a.priority - b.priority);
-
-      document.getElementById('ps-current-cat-title').textContent =
-        activeCategoryName === 'ALL' ? 'All Products' : activeCategoryName;
-      document.getElementById('ps-current-cat-count').textContent = `共 ${filtered.length} 款产品`;
-
-      const gridEl = document.getElementById('ps-catalog-grid');
-      if (!filtered.length) {
-        gridEl.innerHTML = `<p style="color:var(--muted); padding:20px 0;">该分类下暂无产品，可在 Pages CMS 中添加。</p>`;
-        return;
-      }
-
-      gridEl.innerHTML = filtered.map(p => `
-        <article class="card" onclick="openProductDetailPage('${escapeHtml(p.id)}', 'catalog')">
-          <img src="${escapeHtml(p.images[0] || '')}" alt="${escapeHtml(p.name)}" />
-          <div class="card-body">
-            <div>
-              <div class="cat-tag">${escapeHtml(p.category)}${p.subCategory ? ' · ' + escapeHtml(p.subCategory) : ''}</div>
-              <h4 style="font-size:16px; margin-bottom:6px;">${escapeHtml(p.name)}</h4>
-              <p style="font-size:13px; color:#4b5563;">${escapeHtml(p.summary || '')}</p>
-            </div>
-            <div class="card-link-hint">点击查看图文详情 ›</div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // Product Show 第三层：产品详细资料（多图 + 缩放 + 返回上一层）
-    function openProductDetailPage(prodId, returnTo) {
-      const prod = ALL_PRODUCTS.find(item => item.id === prodId);
-      if (!prod) return;
-      detailReturnTo = returnTo || 'catalog';
-      setProductShowLayer('detail');
-
-      const imgs = prod.images.filter(Boolean);
-      const mainImg = imgs[0] || '';
-
-      const thumbsHtml = imgs.length > 1 ? `
-        <div class="ps-gallery-thumbs" id="ps-thumbs">
-          ${imgs.map((u, i) => `
-            <div class="ps-thumb ${i === 0 ? 'active' : ''}" onclick="switchDetailImage('${escapeHtml(u)}', this)">
-              <img src="${escapeHtml(u)}" alt="${escapeHtml(prod.name)} ${i + 1}" />
-            </div>
-          `).join('')}
-        </div>
-      ` : '';
-
-      const specsHtml = prod.specs
-        ? `<table class="ps-spec-table"><tbody>
-            ${String(prod.specs).split(/\n|；|;/).map(line => line.trim()).filter(Boolean).map(line => {
-              const parts = line.split(/[:：]/);
-              if (parts.length >= 2) {
-                return `<tr><th>${escapeHtml(parts[0].trim())}</th><td>${escapeHtml(parts.slice(1).join(':').trim())}</td></tr>`;
-              }
-              return `<tr><th>参数</th><td>${escapeHtml(line)}</td></tr>`;
-            }).join('')}
-          </tbody></table>`
-        : '';
-
-      document.getElementById('ps-detail-body').innerHTML = `
-        <div class="ps-detail-grid">
-          <div>
-            <div class="zoom-wrap" id="ps-zoom-wrap">
-              <img id="ps-detail-main-img" src="${escapeHtml(mainImg)}" alt="${escapeHtml(prod.name)}" onclick="toggleZoom('ps-detail-main-img')" />
-            </div>
-            <div class="zoom-controls">
-              <button type="button" onclick="setZoom('ps-detail-main-img', 1)">还原 (100%)</button>
-              <button type="button" onclick="setZoom('ps-detail-main-img', 1.6)">放大 (160%)</button>
-              <button type="button" onclick="setZoom('ps-detail-main-img', 2.2)">深度放大 (220%)</button>
-            </div>
-            ${thumbsHtml}
-          </div>
-          <div>
-            <div class="cat-tag">${escapeHtml(prod.category)}${prod.subCategory ? ' · ' + escapeHtml(prod.subCategory) : ''}</div>
-            ${prod.sku ? `<div class="sku-tag">SKU: ${escapeHtml(prod.sku)}</div>` : ''}
-            <h2 style="font-size:24px; margin-bottom:10px;">${escapeHtml(prod.name)}</h2>
-            ${prod.summary ? `<p style="color:#374151; margin-bottom:12px;">${escapeHtml(prod.summary)}</p>` : ''}
-            ${specsHtml}
-            <div style="margin-top:18px;">
-              <button type="button" class="btn" onclick="openInquiryModal()">Inquire This Product</button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const wrap = document.getElementById('ps-zoom-wrap');
-      const imgEl = document.getElementById('ps-detail-main-img');
-      if (wrap && imgEl) {
-        wrap.addEventListener('mousemove', e => {
-          const scale = parseFloat(imgEl.dataset.scale || '1');
-          if (scale <= 1) return;
-          const rect = wrap.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          imgEl.style.transformOrigin = `${x}% ${y}%`;
-        });
-      }
-
-      document.getElementById('product-shoot').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function switchDetailImage(url, thumbEl) {
-      const imgEl = document.getElementById('ps-detail-main-img');
-      if (imgEl) {
-        imgEl.src = url;
-        setZoom('ps-detail-main-img', 1);
-      }
-      document.querySelectorAll('#ps-thumbs .ps-thumb').forEach(el => el.classList.remove('active'));
-      if (thumbEl) thumbEl.classList.add('active');
-    }
-
-    function backToSixCategories() {
-      setProductShowLayer('six');
-    }
-
-    function backFromDetail() {
-      if (detailReturnTo === 'latest') {
-        setProductShowLayer('six');
-        document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        setProductShowLayer('catalog');
-        renderCatalogSidebar();
-        renderCatalogProducts();
-        document.getElementById('product-shoot').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // 轮播控制
-    function goSlide(idx) {
-      const slides = document.querySelectorAll('#cms-slides .slide');
-      const dots = document.querySelectorAll('#cms-dots button');
-      if (!slides.length) return;
-      slideIndex = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === slideIndex));
-      dots.forEach((d, i) => d.classList.toggle('active', i === slideIndex));
-    }
-    function moveSlide(step) { goSlide(slideIndex + step); }
-    function startAutoSlide(total) {
-      if (slideTimer) clearInterval(slideTimer);
-      if (total > 1) slideTimer = setInterval(() => moveSlide(1), 4500);
-    }
-
-    // 图片缩放
-    function openSingleZoom(imgUrl, title) {
-      document.getElementById('shootModalContent').innerHTML = `
-        <h3 style="margin-bottom:10px;">${escapeHtml(title || '产品大图')}</h3>
-        <div class="zoom-wrap">
-          <img id="single-zoom-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title || '')}" onclick="toggleZoom('single-zoom-img')" />
-        </div>
-        <div class="zoom-controls">
-          <button type="button" onclick="setZoom('single-zoom-img', 1)">还原 (100%)</button>
-          <button type="button" onclick="setZoom('single-zoom-img', 1.6)">放大 (160%)</button>
-          <button type="button" onclick="setZoom('single-zoom-img', 2.4)">放大 (240%)</button>
-        </div>
-      `;
-      document.getElementById('shootModal').classList.add('open');
-    }
-
-    function setZoom(imgId, scale) {
-      const img = document.getElementById(imgId);
-      if (!img) return;
-      img.dataset.scale = String(scale);
-      img.style.transform = `scale(${scale})`;
-      img.classList.toggle('zoomed', scale > 1);
-      if (scale <= 1) img.style.transformOrigin = 'center center';
-    }
-
-    function toggleZoom(imgId) {
-      const img = document.getElementById(imgId);
-      if (!img) return;
-      const cur = parseFloat(img.dataset.scale || '1');
-      setZoom(imgId, cur > 1 ? 1 : 2);
-    }
-
-    function closeShootModal() {
-      document.getElementById('shootModal').classList.remove('open');
-    }
-
-    // 询盘表单提交
-    function openInquiryModal() {
-      document.getElementById('inquiryStatus').textContent = '';
-      document.getElementById('inquiryModal').classList.add('open');
-    }
-    function closeInquiryModal() {
-      document.getElementById('inquiryModal').classList.remove('open');
-    }
-
-    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const fd = new FormData(this);
-      const name = fd.get('name');
-      const contact = fd.get('contact');
-      const message = fd.get('message');
-      const inq = (SITE_DATA && SITE_DATA.inquiry_section) || {};
-      const endpoint = (inq.form_endpoint || '').trim();
-      const targetEmail = inq.quick_email || (SITE_DATA && SITE_DATA.footer_contact && SITE_DATA.footer_contact.email) || 'info@yingmuk.com';
-      const statusEl = document.getElementById('inquiryStatus');
-
-      if (endpoint) {
-        statusEl.textContent = 'Submitting...';
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: fd
-        })
-          .then(res => {
-            if (res.ok) {
-              statusEl.textContent = 'Submitted successfully! We will reply soon.';
-              this.reset();
-            } else {
-              statusEl.textContent = 'Submission failed, please check form endpoint or email directly.';
-            }
-          })
-          .catch(() => {
-            statusEl.textContent = 'Network error, please try direct email.';
-          });
-      } else {
-        const subject = encodeURIComponent(`Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name/Company: ${name}\nContact: ${contact}\n\nRequirements:\n${message}`);
-        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${subject}&body=${body}`;
-        statusEl.textContent = `Opening your mail client to ${targetEmail}...`;
-      }
-    });
-  </script>
-</body>
-</html>
+        logoEl.innerHTML = '<a href="#home"><img src="' + escapeHtml(fixImg

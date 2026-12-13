@@ -1,4 +1,10 @@
 {
-  "categories": [],
+  "categories": [
+    {
+      "name": "crocs",
+      "desc": "",
+      "cover": ""
+    }
+  ],
   "products": []
 }

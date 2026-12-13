@@ -1,195 +1,489 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUYU TOY</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-<style>
-  body{font-family:'Helvetica Neue',Arial,sans-serif;}
-  .serif-title{font-family:'Georgia','Times New Roman',serif;letter-spacing:2px;}
-  .nav-link{@apply px-5 py-3 text-gray-800 font-medium hover:text-orange-600 transition;}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YINGMUK</title>
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* 1. 顶部社媒栏 */
+    .topbar { background: #0f172a; color: #f8fafc; padding: 8px 0; font-size: 13px; }
+    .topbar-inner { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); transition: 0.2s; }
+    .social-pill:hover { background: var(--accent); color: #fff; }
+
+    /* 2. Logo 与 3. 五块导航 */
+    header.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+    .logo-bar { text-align: center; padding: 18px 0 10px; }
+    .logo-bar img { max-height: 64px; margin: 0 auto; }
+    .logo-text { font-size: 28px; font-weight: 800; letter-spacing: 1px; color: var(--primary); }
+    nav.main-nav { display: flex; justify-content: center; gap: 8px; padding: 10px 0 16px; flex-wrap: wrap; }
+    nav.main-nav a { padding: 8px 18px; border-radius: 6px; font-weight: 600; color: var(--text); transition: 0.2s; }
+    nav.main-nav a:hover { background: var(--accent); color: #fff; }
+
+    /* 4. 横幅轮播 */
+    .hero-slider { position: relative; overflow: hidden; background: #111827; max-height: 520px; }
+    .slide { display: none; position: relative; }
+    .slide.active { display: block; }
+    .slide img { width: 100%; height: 500px; object-fit: cover; opacity: 0.82; }
+    .slide-caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 24px; background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)); }
+    .slide-caption h2 { font-size: 38px; margin-bottom: 10px; }
+    .slide-caption p { font-size: 17px; max-width: 680px; margin-bottom: 18px; }
+    .btn { display: inline-block; padding: 11px 24px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.45); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 20px; z-index: 5; }
+    .slider-btn.prev { left: 16px; }
+    .slider-btn.next { right: 16px; }
+    .slider-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+    .slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.5); cursor: pointer; }
+    .slider-dots button.active { background: #fff; transform: scale(1.2); }
+
+    /* 通用区块 */
+    section.block { padding: 64px 0; }
+    .block-title { font-size: 28px; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* 5. Latest Products（支持置顶） */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card img { width: 100%; height: 220px; object-fit: cover; cursor: pointer; }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .pin-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .sku-tag { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .spec-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; color: #374151; }
+
+    /* 6. Product Shoot（6个起步，可增加，支持子分类、参数、放大缩小） */
+    .shoot-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .shoot-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .shoot-card img { width: 100%; height: 200px; object-fit: cover; }
+    .shoot-card .info { padding: 14px; }
+
+    /* 7. 询盘板块 */
+    .inquiry-banner { position: relative; min-height: 320px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background-size: cover; background-position: center; background-color: #1e293b; }
+    .inquiry-banner::before { content: ""; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); }
+    .inquiry-content { position: relative; z-index: 2; padding: 36px 20px; max-width: 720px; }
+    .inquiry-content h2 { font-size: 32px; margin-bottom: 18px; }
+    .inquiry-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline { background: rgba(255,255,255,0.15); border: 1px solid #fff; color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 600; }
+
+    /* 8. News */
+    .news-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .news-card img { width: 100%; height: 180px; object-fit: cover; }
+    .news-card .body { padding: 16px; }
+    .news-date { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+
+    /* 9. 底部联系板块 */
+    footer.site-footer { background: #111827; color: #e5e7eb; padding: 48px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; align-items: start; }
+    .footer-logo img { max-height: 54px; margin-bottom: 12px; }
+
+    /* 弹窗 & 图片放大缩小 */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; color: var(--text); border-radius: 12px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: #f3f4f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+    .sub-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; background: #fafafa; }
+    .zoom-wrap { overflow: hidden; border-radius: 8px; border: 1px solid var(--border); background: #f3f4f6; text-align: center; margin: 10px 0; }
+    .zoom-wrap img { max-height: 360px; margin: 0 auto; transition: transform 0.25s ease; cursor: zoom-in; }
+    .zoom-wrap img.zoomed { transform: scale(1.85); cursor: zoom-out; }
+    .zoom-controls { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+    .zoom-controls button { padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+  </style>
 </head>
-<body class="bg-white">
+<body>
 
-  <!-- 顶部黑条：社交（CMS 驱动） -->
-  <div class="bg-gray-900 text-white py-2">
-    <div class="container mx-auto px-4 flex justify-end items-center text-sm">
-      <div id="social-bar" class="flex space-x-4"></div>
-    </div>
+  <!-- 1. 顶部社媒图标栏 -->
+  <div class="topbar">
+    <div class="container topbar-inner" id="cms-social"></div>
   </div>
 
-  <!-- Logo（CMS 驱动：有图用图，无图用 emoji+文字） -->
-  <div class="py-6 border-b border-gray-100">
-    <div class="container mx-auto px-4 flex justify-center">
-      <a href="index.html" id="logo-box" class="text-4xl font-bold text-orange-600 flex items-center"></a>
+  <!-- 2. Logo & 3. 五块导航 -->
+  <header class="site-header" id="home">
+    <div class="container">
+      <div class="logo-bar" id="cms-logo"></div>
+      <nav class="main-nav" id="cms-nav"></nav>
     </div>
-  </div>
+  </header>
 
-  <!-- 导航（CMS 驱动） -->
-  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
-    <div class="container mx-auto px-4 flex flex-wrap justify-center" id="nav-box"></div>
-  </nav>
+  <!-- 4. 图片轮播横幅 -->
+  <section class="hero-slider" id="hero-slider">
+    <div id="cms-slides"></div>
+    <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="上一张">‹</button>
+    <button class="slider-btn next" onclick="moveSlide(1)" aria-label="下一张">›</button>
+    <div class="slider-dots" id="cms-dots"></div>
+  </section>
 
-  <!-- Banner（CMS 驱动） -->
-  <div class="swiper bannerSwiper w-full h-[400px] md:h-[500px]">
-    <div class="swiper-wrapper" id="banner-box"></div>
-    <div class="swiper-pagination"></div>
-    <div class="swiper-button-next text-orange-600"></div>
-    <div class="swiper-button-prev text-orange-600"></div>
-  </div>
+  <!-- 5. Latest Products（支持置顶） -->
+  <section class="block" id="products">
+    <div class="container">
+      <div class="block-title">
+        <span>Latest Products</span>
+      </div>
+      <div class="grid-3" id="cms-latest-products"></div>
+    </div>
+  </section>
 
-  <!-- ===== Latest Products（读 data.json，序号1/2/3） ===== -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <h2 class="text-4xl font-bold text-center text-gray-800 serif-title mb-12">Latest Products</h2>
-      <div id="latest-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="col-span-3 text-center py-10 text-gray-400">Loading...</div>
+  <!-- 6. Product Shoot（6个起步，可增加，支持子分类、参数与图片放大缩小） -->
+  <section class="block" id="product-shoot" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="block-title">
+        <span>Product Shoot</span>
+      </div>
+      <div class="grid-3" id="cms-shoot-categories"></div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="block" id="about">
+    <div class="container">
+      <div class="block-title"><span id="cms-about-title">About Us</span></div>
+      <p id="cms-about-content" style="max-width:860px; color:#374151;"></p>
+    </div>
+  </section>
+
+  <!-- 7. 询盘板块（图片 + 居中按钮 + 快捷邮件/表单） -->
+  <section class="inquiry-banner" id="inquiry">
+    <div class="inquiry-content">
+      <h2 id="cms-inquiry-heading">Need Custom Samples or Quotation?</h2>
+      <div class="inquiry-actions">
+        <button class="btn" id="cms-inquiry-btn" onclick="openInquiryModal()">Inquiry Now</button>
+        <a class="btn-outline" id="cms-quick-mailto" href="mailto:info@yingmuk.com">Send Email Directly</a>
       </div>
     </div>
   </section>
 
-  <!-- 中间横幅 -->
-  <section class="relative h-64 bg-gray-800 flex items-center justify-center bg-cover bg-center" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600');">
-    <div class="text-center text-white px-4">
-      <h3 class="text-3xl md:text-4xl font-bold serif-title mb-4">YUYU TOY OEM Manufacturer</h3>
-      <a href="#contact" class="inline-block border-2 border-white text-white px-8 py-3 rounded hover:bg-white hover:text-gray-900 transition font-bold">GET A QUOTATION</a>
+  <!-- 8. News 板块 -->
+  <section class="block" id="news">
+    <div class="container">
+      <div class="block-title"><span>News</span></div>
+      <div class="grid-3" id="cms-news"></div>
     </div>
   </section>
 
-  <!-- ===== Product Shoot（读 data.json，6 类目） ===== -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-bold text-center text-orange-600 serif-title mb-12">Product Shoot</h2>
-      <div id="cat-grid" class="grid grid-cols-2 md:grid-cols-3 gap-6">
-        <div class="col-span-3 text-center py-10 text-gray-400">Loading...</div>
-      </div>
+  <!-- 9. 底部联系板块（Logo + 联系信息） -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-logo" id="cms-footer-logo"></div>
+      <div id="cms-footer-info"></div>
     </div>
-  </section>
-
-  <!-- Latest News -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <h2 class="text-4xl font-bold text-center text-gray-800 serif-title mb-6">Latest News</h2>
-      <div class="flex justify-center space-x-8 mb-12">
-        <button class="flex flex-col items-center text-gray-700 hover:text-orange-600 transition"><span class="text-3xl mb-1">📰</span><span class="font-bold text-sm">COMPANY NEWS</span></button>
-        <button class="flex flex-col items-center text-gray-700 hover:text-orange-600 transition"><span class="text-3xl mb-1">⚡</span><span class="font-bold text-sm">INDUSTRY NEWS</span></button>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 1</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Company News</h3><p class="text-sm text-gray-500 mt-2">2026-12-01</p></div>
-        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 2</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Industry News</h3><p class="text-sm text-gray-500 mt-2">2026-11-15</p></div>
-        <div class="cursor-pointer group"><div class="overflow-hidden rounded-lg mb-3 bg-gray-100 h-64 flex items-center justify-center text-gray-400">News 3</div><h3 class="font-bold text-lg text-gray-800 group-hover:text-orange-600 transition">Product Launch</h3><p class="text-sm text-gray-500 mt-2">2026-10-20</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
-    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-      <div><h3 class="text-xl font-bold mb-4 text-orange-500">YUYU TOY</h3><p class="text-gray-400 text-sm">Professional toy manufacturer specializing in shoes charms, PVC pins and custom accessories.</p></div>
-      <div><h3 class="text-xl font-bold mb-4 text-orange-500">Quick Links</h3><ul class="space-y-2 text-gray-400 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="products.html" class="hover:text-white">Products</a></li><li><a href="#" class="hover:text-white">About Us</a></li></ul></div>
-      <div><h3 class="text-xl font-bold mb-4 text-orange-500">Contact Us</h3><ul class="space-y-2 text-gray-400 text-sm"><li>📧 info@yuyutoy.com</li><li>📞 +86-123-4567-8900</li><li>📍 Guangdong, China</li></ul></div>
-      <div><h3 class="text-xl font-bold mb-4 text-orange-500">Send Inquiry</h3><form class="space-y-3" onsubmit="event.preventDefault();alert('Sent!');"><input type="text" placeholder="Your Name" class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm text-white"><input type="email" placeholder="Your Email" class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm text-white"><textarea placeholder="Message" rows="3" class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-sm text-white"></textarea><button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 rounded">SUBMIT</button></form></div>
-    </div>
-    <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">© 2026 YUYU TOY. All rights reserved.</div>
   </footer>
 
-  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-8 bg-gray-400 hover:bg-orange-600 text-white w-12 h-12 rounded shadow-lg flex items-center justify-center z-50">↑</button>
+  <!-- Product Shoot 子分类 & 参数 & 放大缩小弹窗 -->
+  <div class="modal-backdrop" id="shootModal" onclick="if(event.target===this) closeShootModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeShootModal()">×</button>
+      <div id="shootModalContent"></div>
+    </div>
+  </div>
 
-<script>
-  // ===== 工具：从对象里取第一个存在的字段名（兼容 CMS 不同命名） =====
-  function pick(o, keys){ if(!o) return undefined; for(const k of keys){ if(o[k]!==undefined && o[k]!==null && o[k]!=='') return o[k]; } return undefined; }
-
-  // ===== 默认兜底（CMS 读不到时用，= 你现在好看的版本） =====
-  const DEFAULT = {
-    social:[{name:'Facebook',url:'#'},{name:'YouTube',url:'#'},{name:'Instagram',url:'#'},{name:'LinkedIn',url:'#'},{name:'Phone',url:'tel:+8612345678900'},{name:'Email',url:'mailto:info@yuyutoy.com'}],
-    logo:'', site_name:'YUYU TOY',
-    nav:[{name:'Home',url:'index.html'},{name:'About Us',url:'#'},{name:'Products',url:'products.html'},{name:'Custom',url:'#'},{name:'News',url:'#'},{name:'Video',url:'#'},{name:'Contact Us',url:'#contact'},{name:'Recruitment',url:'#'},{name:'FAQ',url:'#'}],
-    banners:[{image:'',title:'YUYU TOY',subtitle:'Professional Toy Manufacturer Since 2010',button_text:'Explore Products',button_link:'products.html'}]
-  };
-
-  // ===== 读 CMS 配置（多文件名 + 多字段名 兼容） =====
-  async function loadConfig(){
-    for(const p of ['./site_config.json','./site_config']){
-      try{ const r=await fetch(p,{cache:'no-store'}); if(r.ok){ const b=await r.arrayBuffer(); return JSON.parse(new TextDecoder('utf-8').decode(b)); } }catch(e){}
-    }
-    return null;
-  }
-
-  loadConfig().then(cfg=>{
-    const C = cfg || DEFAULT;
-    const social = pick(C,['social','socials','social_links','links','socialLinks']) || DEFAULT.social;
-    const logo   = pick(C,['logo','logo_image','logo_url','header_logo','logoImage']) || '';
-    const name   = pick(C,['site_name','name','title','logo_alt','siteName','company_name']) || DEFAULT.site_name;
-    const nav    = pick(C,['nav','navigation','menu','nav_items','navbar','navigation_items']) || DEFAULT.nav;
-    const banners= pick(C,['banners','banner','slides','hero','hero_banners','banners_list']) || DEFAULT.banners;
-
-    // 社交
-    document.getElementById('social-bar').innerHTML = (social||[]).map(s=>{
-      const n=pick(s,['name','label','title','text'])||''; const u=pick(s,['url','link','href'])||'#';
-      return `<a href="${u}" class="text-gray-300 hover:text-white">${n}</a>`;
-    }).join('');
-
-    // Logo
-    const lb=document.getElementById('logo-box');
-    if(logo){ lb.innerHTML=`<img src="${logo}" class="h-16" alt="${name}">`; }
-    else { lb.innerHTML=`<span class="text-5xl mr-2">🐻</span> ${name}`; }
-
-    // 导航
-    document.getElementById('nav-box').innerHTML=(nav||[]).map((it,i)=>{
-      const n=pick(it,['name','label','title','text'])||''; const u=pick(it,['url','link','href'])||'#';
-      const cur = (u==='index.html'||u==='./index.html')?' text-orange-600':'';
-      return `<a href="${u}" class="nav-link${cur}">${n}</a>`;
-    }).join('');
-
-    // Banner
-    document.getElementById('banner-box').innerHTML=(banners||[]).map(b=>{
-      const img=pick(b,['image','img','url','src'])||'';
-      const t=pick(b,['title','heading','name'])||'';
-      const st=pick(b,['subtitle','sub_title','description','text'])||'';
-      const bt=pick(b,['button_text','btn_text','button','cta'])||'';
-      const bl=pick(b,['button_link','btn_link','link','url2'])||'#';
-      const bg = img
-        ? `background-image:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('${img}');`
-        : `background-image:linear-gradient(to right,#ffedd5,#fff7ed);`;
-      return `<div class="swiper-slide flex items-center justify-center bg-cover bg-center" style="${bg}">
-        <div class="text-center px-4">
-          <h2 class="text-4xl md:text-6xl font-bold text-orange-800 serif-title mb-4">${t}</h2>
-          <p class="text-xl text-gray-700 mb-6">${st}</p>
-          ${bt?`<a href="${bl}" class="inline-block bg-orange-600 text-white px-8 py-3 rounded hover:bg-orange-700 transition font-bold">${bt}</a>`:''}
+  <!-- 询盘表单弹窗 -->
+  <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
+    <div class="modal-box" style="max-width:520px;">
+      <button class="modal-close" onclick="closeInquiryModal()">×</button>
+      <h3 style="margin-bottom:14px;">Send Inquiry</h3>
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label>Your Name / Company</label>
+          <input type="text" name="name" required placeholder="Name or Company" />
         </div>
-      </div>`;
-    }).join('');
+        <div class="form-group">
+          <label>Email / WhatsApp / WeChat</label>
+          <input type="text" name="contact" required placeholder="your@email.com or WhatsApp" />
+        </div>
+        <div class="form-group">
+          <label>Product / Requirements</label>
+          <textarea name="message" rows="4" required placeholder="Product name, quantity, customization details..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Submit Inquiry</button>
+        <p id="inquiryStatus" style="margin-top:10px; font-size:13px; color:#059669;"></p>
+      </form>
+    </div>
+  </div>
 
-    new Swiper('.bannerSwiper',{loop:true,autoplay:{delay:4000},pagination:{el:'.bannerSwiper .swiper-pagination',clickable:true},navigation:{nextEl:'.bannerSwiper .swiper-button-next',prevEl:'.bannerSwiper .swiper-button-prev'}});
+  <script>
+    let SITE_DATA = null;
+    let slideIndex = 0;
+    let slideTimer = null;
 
-    // ===== 产品区（读 data.json） =====
-    fetch('./data.json',{cache:'no-store'}).then(r=>r.arrayBuffer())
-    .then(b=>JSON.parse(new TextDecoder('utf-8').decode(b))).then(d=>{
-      const prods=d.products||[]; const cats=d.categories||[];
-      const fix=p=>p.cover||(p.gallery&&p.gallery[0])||'';
-      // Latest 1/2/3
-      const box=document.getElementById('latest-grid');
-      const list=prods.filter(p=>p.sort_order&&Number(p.sort_order)>=1&&Number(p.sort_order)<=3).sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
-      const badge={1:['Priority 1','bg-green-100 text-green-700'],2:['Priority 2','bg-green-100 text-green-700'],3:['Priority 3','bg-blue-100 text-blue-700']};
-      box.innerHTML=list.length?list.map(p=>{const img=fix(p);const bd=badge[Number(p.sort_order)]||['Priority','bg-gray-100 text-gray-600'];
-        return `<div class="bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer group" onclick="location.href='product-detail.html?id=${encodeURIComponent(p.name)}'">
-          <div class="h-56 bg-gray-50 flex items-center justify-center overflow-hidden">${img?`<img src="${img}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300">No Image</span>'}</div>
-          <div class="p-5"><h3 class="font-bold text-lg text-gray-800 mb-2">${p.name}</h3><span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${bd[1]}">${bd[0]}</span></div></div>`;}).join('')
-        :'<div class="col-span-3 text-center text-gray-400 py-10">No products with priority 1/2/3 yet.</div>';
-      // Product Shoot 6 类目
-      const cg=document.getElementById('cat-grid');
-      const six=cats.slice(0,6);
-      cg.innerHTML=six.length?six.map(c=>{const img=c.cover||'';
-        return `<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer group border" onclick="location.href='products.html?cat=${encodeURIComponent(c.name)}'">
-          <div class="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">${img?`<img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`:'<span class="text-gray-300 text-sm">No Cover</span>'}</div>
-          <div class="p-5 flex items-center justify-between"><h3 class="font-bold text-lg text-gray-800">${c.name}</h3><span class="text-orange-500 font-bold text-xl">›</span></div></div>`;}).join('')
-        :'<div class="col-span-3 text-center text-gray-400 py-10">No categories yet.</div>';
+    function fixImg(url) {
+      if (!url) return '';
+      return url.replace(/^\/+/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    fetch('data/site.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        SITE_DATA = data;
+        renderAll(data);
+      })
+      .catch(err => console.error('加载 site.json 失败:', err));
+
+    function renderAll(data) {
+      document.title = data.site_name || 'YINGMUK';
+
+      // 1. 社媒图标
+      const socialEl = document.getElementById('cms-social');
+      socialEl.innerHTML = (data.social_links || []).map(item =>
+        `<a class="social-pill" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener">${escapeHtml(item.platform)}</a>`
+      ).join('');
+
+      // 2. Logo
+      const logoEl = document.getElementById('cms-logo');
+      if (data.logo_image) {
+        logoEl.innerHTML = `<a href="#home"><img src="${escapeHtml(fixImg(data.logo_image))}" alt="${escapeHtml(data.site_name || 'Logo')}" /></a>`;
+      } else {
+        logoEl.innerHTML = `<a href="#home" class="logo-text">${escapeHtml(data.site_name || 'YINGMUK')}</a>`;
+      }
+
+      // 3. 五块导航
+      const navEl = document.getElementById('cms-nav');
+      navEl.innerHTML = (data.nav_links || []).map(nav =>
+        `<a href="${escapeHtml(nav.url || '#')}">${escapeHtml(nav.label)}</a>`
+      ).join('');
+
+      // 4. 轮播横幅
+      const slides = data.banner_slides || [];
+      const slidesEl = document.getElementById('cms-slides');
+      const dotsEl = document.getElementById('cms-dots');
+      if (slides.length > 0) {
+        slidesEl.innerHTML = slides.map((s, idx) => `
+          <div class="slide ${idx === 0 ? 'active' : ''}">
+            <img src="${escapeHtml(fixImg(s.image))}" alt="${escapeHtml(s.title || '')}" />
+            <div class="slide-caption">
+              ${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ''}
+              ${s.subtitle ? `<p>${escapeHtml(s.subtitle)}</p>` : ''}
+              ${s.link_text ? `<a class="btn" href="${escapeHtml(s.link_url || '#products')}">${escapeHtml(s.link_text)}</a>` : ''}
+            </div>
+          </div>
+        `).join('');
+        dotsEl.innerHTML = slides.map((_, idx) =>
+          `<button class="${idx === 0 ? 'active' : ''}" onclick="goSlide(${idx})" aria-label="第${idx+1}张"></button>`
+        ).join('');
+        startAutoSlide(slides.length);
+      }
+
+      // 5. Latest Products（置顶优先）
+      const products = [...(data.latest_products || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      document.getElementById('cms-latest-products').innerHTML = products.map(p => `
+        <article class="card">
+          ${p.pinned ? '<span class="pin-badge">PINNED / 置顶</span>' : ''}
+          <img src="${escapeHtml(fixImg(p.image))}" alt="${escapeHtml(p.name)}" onclick="openSingleZoom('${escapeHtml(fixImg(p.image))}', '${escapeHtml(p.name)}')" title="点击放大查看" />
+          <div class="card-body">
+            <div>
+              <div class="sku-tag">${escapeHtml(p.sku || '')}</div>
+              <h3 style="margin-bottom:6px;">${escapeHtml(p.name)}</h3>
+              <p style="font-size:14px; color:#4b5563;">${escapeHtml(p.summary || '')}</p>
+            </div>
+            ${p.specs ? `<div class="spec-box"><strong>参数：</strong>${escapeHtml(p.specs)}</div>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      // 6. Product Shoot 分类（6个起步，可增加）
+      const shootCats = data.product_shoot_categories || [];
+      document.getElementById('cms-shoot-categories').innerHTML = shootCats.map((cat, idx) => `
+        <div class="shoot-card" onclick="openShootCategory(${idx})">
+          <img src="${escapeHtml(fixImg(cat.category_image))}" alt="${escapeHtml(cat.category_name)}" />
+          <div class="info">
+            <h3>${escapeHtml(cat.category_name)}</h3>
+            <p style="font-size:13px; color:var(--muted); margin-top:4px;">${escapeHtml(cat.category_desc || '')}</p>
+            <p style="font-size:12px; color:var(--accent); margin-top:8px; font-weight:600;">查看子分类与参数 ›</p>
+          </div>
+        </div>
+      `).join('');
+
+      // About Us
+      if (data.about_section) {
+        document.getElementById('cms-about-title').textContent = data.about_section.title || 'About Us';
+        document.getElementById('cms-about-content').textContent = data.about_section.content || '';
+      }
+
+      // 7. 询盘板块
+      const inq = data.inquiry_section || {};
+      const inqBanner = document.getElementById('inquiry');
+      if (inq.bg_image) inqBanner.style.backgroundImage = `url('${fixImg(inq.bg_image)}')`;
+      document.getElementById('cms-inquiry-heading').textContent = inq.heading || 'Need Custom Samples or Quotation?';
+      document.getElementById('cms-inquiry-btn').textContent = inq.button_text || 'Inquiry Now';
+      const mailtoLink = document.getElementById('cms-quick-mailto');
+      const targetEmail = inq.quick_email || (data.footer_contact && data.footer_contact.email) || 'info@yingmuk.com';
+      mailtoLink.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent('Website Inquiry - ' + (data.site_name || 'YINGMUK'))}`;
+
+      // 8. News
+      document.getElementById('cms-news').innerHTML = (data.news_list || []).map(n => `
+        <article class="news-card">
+          ${n.image ? `<img src="${escapeHtml(fixImg(n.image))}" alt="${escapeHtml(n.title)}" />` : ''}
+          <div class="body">
+            <div class="news-date">${escapeHtml(n.date || '')}</div>
+            <h3 style="margin-bottom:8px;">${escapeHtml(n.title)}</h3>
+            <p style="font-size:14px; color:#4b5563;">${escapeHtml(n.summary || '')}</p>
+          </div>
+        </article>
+      `).join('');
+
+      // 9. 底部联系板块
+      const fc = data.footer_contact || {};
+      const fLogo = fc.footer_logo || data.logo_image || '';
+      document.getElementById('cms-footer-logo').innerHTML = fLogo
+        ? `<img src="${escapeHtml(fixImg(fLogo))}" alt="Footer Logo" /><p style="font-weight:700;">${escapeHtml(fc.company_name || data.site_name || '')}</p>`
+        : `<h3 style="margin-bottom:8px;">${escapeHtml(fc.company_name || data.site_name || 'YINGMUK')}</h3>`;
+
+      document.getElementById('cms-footer-info').innerHTML = `
+        <h4 style="margin-bottom:10px; font-size:16px;">Contact Info</h4>
+        ${fc.address ? `<p style="font-size:14px; margin-bottom:6px;">Address: ${escapeHtml(fc.address)}</p>` : ''}
+        ${fc.phone ? `<p style="font-size:14px; margin-bottom:6px;">Tel / IM: ${escapeHtml(fc.phone)}</p>` : ''}
+        ${fc.email ? `<p style="font-size:14px; margin-bottom:6px;">Email: <a href="mailto:${escapeHtml(fc.email)}" style="text-decoration:underline;">${escapeHtml(fc.email)}</a></p>` : ''}
+        ${fc.extra_info ? `<p style="font-size:13px; color:#9ca3af; margin-top:10px;">${escapeHtml(fc.extra_info)}</p>` : ''}
+      `;
+    }
+
+    // 轮播控制
+    function goSlide(idx) {
+      const slides = document.querySelectorAll('#cms-slides .slide');
+      const dots = document.querySelectorAll('#cms-dots button');
+      if (!slides.length) return;
+      slideIndex = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === slideIndex));
+      dots.forEach((d, i) => d.classList.toggle('active', i === slideIndex));
+    }
+    function moveSlide(step) { goSlide(slideIndex + step); }
+    function startAutoSlide(total) {
+      if (slideTimer) clearInterval(slideTimer);
+      if (total > 1) slideTimer = setInterval(() => moveSlide(1), 4500);
+    }
+
+    // Product Shoot 子分类 + 参数 + 放大缩小
+    function openShootCategory(catIdx) {
+      const cat = (SITE_DATA && SITE_DATA.product_shoot_categories && SITE_DATA.product_shoot_categories[catIdx]) || null;
+      if (!cat) return;
+      const subs = cat.sub_categories || [];
+      const html = `
+        <h2 style="margin-bottom:6px;">${escapeHtml(cat.category_name)}</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">${escapeHtml(cat.category_desc || '')}</p>
+        ${subs.length === 0 ? '<p>该栏目暂无子分类产品，可在 Pages CMS 中添加。</p>' : subs.map((item, sIdx) => {
+          const imgId = `zoom-img-${catIdx}-${sIdx}`;
+          return `
+            <div class="sub-item">
+              <div style="font-size:12px; color:var(--accent); font-weight:700;">子分类：${escapeHtml(item.sub_name || '默认子分类')}</div>
+              <h3 style="margin:4px 0 8px;">${escapeHtml(item.product_title || '')}</h3>
+              <div class="zoom-wrap">
+                <img id="${imgId}" src="${escapeHtml(fixImg(item.product_image || cat.category_image))}" alt="${escapeHtml(item.product_title || '')}" onclick="toggleZoom('${imgId}')" />
+              </div>
+              <div class="zoom-controls">
+                <button type="button" onclick="setZoom('${imgId}', 1)">还原 (100%)</button>
+                <button type="button" onclick="setZoom('${imgId}', 1.5)">放大 (150%)</button>
+                <button type="button" onclick="setZoom('${imgId}', 2.2)">深度放大 (220%)</button>
+              </div>
+              ${item.parameters ? `<div class="spec-box"><strong>产品参数：</strong><br/>${escapeHtml(item.parameters).replace(/\n/g, '<br/>')}</div>` : ''}
+              ${item.description ? `<p style="margin-top:8px; font-size:14px; color:#374151;">${escapeHtml(item.description)}</p>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+      document.getElementById('shootModalContent').innerHTML = html;
+      document.getElementById('shootModal').classList.add('open');
+    }
+
+    function openSingleZoom(imgUrl, title) {
+      document.getElementById('shootModalContent').innerHTML = `
+        <h3 style="margin-bottom:10px;">${escapeHtml(title || '产品大图')}</h3>
+        <div class="zoom-wrap">
+          <img id="single-zoom-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title || '')}" onclick="toggleZoom('single-zoom-img')" />
+        </div>
+        <div class="zoom-controls">
+          <button type="button" onclick="setZoom('single-zoom-img', 1)">还原 (100%)</button>
+          <button type="button" onclick="setZoom('single-zoom-img', 1.6)">放大 (160%)</button>
+          <button type="button" onclick="setZoom('single-zoom-img', 2.4)">放大 (240%)</button>
+        </div>
+      `;
+      document.getElementById('shootModal').classList.add('open');
+    }
+
+    function setZoom(imgId, scale) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      img.style.transform = `scale(${scale})`;
+      img.style.transformOrigin = 'center center';
+    }
+
+    function toggleZoom(imgId) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      const isZoomed = img.dataset.zoomed === '1';
+      img.dataset.zoomed = isZoomed ? '0' : '1';
+      setZoom(imgId, isZoomed ? 1 : 2);
+    }
+
+    function closeShootModal() {
+      document.getElementById('shootModal').classList.remove('open');
+    }
+
+    // 询盘表单提交
+    function openInquiryModal() {
+      document.getElementById('inquiryStatus').textContent = '';
+      document.getElementById('inquiryModal').classList.add('open');
+    }
+    function closeInquiryModal() {
+      document.getElementById('inquiryModal').classList.remove('open');
+    }
+
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(this);
+      const name = fd.get('name');
+      const contact = fd.get('contact');
+      const message = fd.get('message');
+      const inq = (SITE_DATA && SITE_DATA.inquiry_section) || {};
+      const endpoint = (inq.form_endpoint || '').trim();
+      const targetEmail = inq.quick_email || (SITE_DATA && SITE_DATA.footer_contact && SITE_DATA.footer_contact.email) || 'info@yingmuk.com';
+      const statusEl = document.getElementById('inquiryStatus');
+
+      if (endpoint) {
+        statusEl.textContent = 'Submitting...';
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd
+        })
+          .then(res => {
+            if (res.ok) {
+              statusEl.textContent = 'Submitted successfully! We will reply soon.';
+              this.reset();
+            } else {
+              statusEl.textContent = 'Submission failed, please check form endpoint or email directly.';
+            }
+          })
+          .catch(() => {
+            statusEl.textContent = 'Network error, please try direct email.';
+          });
+      } else {
+        const subject = encodeURIComponent(`Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name/Company: ${name}\nContact: ${contact}\n\nRequirements:\n${message}`);
+        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${subject}&body=${body}`;
+        statusEl.textContent = `Opening your mail client to ${targetEmail}...`;
+      }
     });
-  });
-</script>
+  </script>
 </body>
 </html>

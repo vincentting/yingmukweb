@@ -61,6 +61,23 @@
     {
       "category_name": "bag",
       "category_image": "/images/1797140787594_is231_O1CN011WLnHz1aRorT7oBIn_!!2755213327-0-cib.jpg"
+    },
+    {
+      "category_name": "rings",
+      "category_image": "/images/O1CN01f4Xl552LiZI2Drg5G_!!3335969726-0-cib (2).jpg",
+      "category_desc": "ring",
+      "sub_categories": [
+        {
+          "sub_name": "pvc",
+          "product_title": "pvc ring",
+          "product_image": "/images/O1CN01OeBaQJ2LiZI1zRLyj_!!3335969726-0-cib (1).jpg"
+        },
+        {
+          "sub_name": "card",
+          "product_title": "catd",
+          "product_image": "/images/H0cbb9a42d5d94e089c5b70f3aa3e5738R-1.jpg"
+        }
+      ]
     }
   ],
   "about_section": {

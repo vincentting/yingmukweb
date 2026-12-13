@@ -1,6 +1,31 @@
 {
-  "logo_image": "/images/60b2eaf28a25cdd1193909938c0499c1.jpg",
+  "logo_image": "/images/1797146462472_mtkd_ScreenShot_2026-12-06_094247_160.png",
   "site_name": "YINGMUK",
+  "banner_slides": [
+    {
+      "image": "/images/40509635d6d22b035169233a548af736-1.png"
+    },
+    {
+      "image": "/images/1797140706283_H4f24f61785d14c769061ab3c9189e11aP.jpg"
+    }
+  ],
+  "product_shoot_categories": [
+    {
+      "category_name": "croc",
+      "category_image": "/images/_20260622150701_150_22.jpg",
+      "sub_categories": [
+        {
+          "sub_name": "assortment",
+          "product_title": "pin",
+          "product_image": "/images/_20260622150701_150_22.jpg"
+        }
+      ]
+    },
+    {
+      "category_name": "bag",
+      "category_image": "/images/1797140787594_is231_O1CN011WLnHz1aRorT7oBIn_!!2755213327-0-cib.jpg"
+    }
+  ],
   "about_section": {
     "title": "About Us",
     "content": "Custom manufacturing and wholesale supply for shoe charms, bags, and creative accessories."

@@ -82,23 +82,32 @@
   ],
   "product_shoot_categories": [
     {
-      "category_name": "croc",
+      "category_name": "Cartoon character ",
+      "category_desc": "SK2041",
       "category_image": "/images/_20260622150701_150_22.jpg",
       "sub_categories": [
         {
           "sub_name": "assortment",
           "product_title": "pin",
-          "product_image": "/images/_20260622150701_150_22.jpg",
+          "product_image": "/images/微信图片_20260511110342_79_305.jpg",
           "gallery": [
             {
               "image": "/images/_20260622150732_151_22.jpg"
             }
-          ]
+          ],
+          "parameters": "MOQ1000"
         },
         {
           "sub_name": "ip",
           "product_title": "ip croc",
-          "product_image": "/images/1797140787413_evkfl_H46adc31830834012a63296287a1e2e97k.jpg"
+          "priority": 3,
+          "sku": "SK2043",
+          "product_image": "/images/1797140787413_evkfl_H46adc31830834012a63296287a1e2e97k.jpg",
+          "gallery": [
+            {
+              "image": "/images/微信图片_20260511110357_84_305.jpg"
+            }
+          ]
         }
       ]
     },
@@ -114,6 +123,7 @@
         {
           "sub_name": "pvc",
           "product_title": "pvc ring",
+          "priority": 1,
           "product_image": "/images/O1CN01OeBaQJ2LiZI1zRLyj_!!3335969726-0-cib (1).jpg"
         },
         {

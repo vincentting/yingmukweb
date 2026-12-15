@@ -1,9 +1,9 @@
 {
-  "site_name": "YINGMUK",
-  "logo_image": "/images/1797146462472_mtkd_ScreenShot_2026-12-06_094247_160.png",
+  "site_name": "YUYU toys | Custom Products & Global Supply",
+  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
   "social_links": [
     {
-      "platform": "WhatsAppme",
+      "platform": "WhatsApp",
       "url": "#WhatsApp"
     },
     {
@@ -13,6 +13,10 @@
     {
       "platform": "LinkedIn",
       "url": "#LinkedIn"
+    },
+    {
+      "platform": "Instgram",
+      "url": "#instgram"
     }
   ],
   "nav_links": [
@@ -21,16 +25,20 @@
       "url": "#home"
     },
     {
-      "label": "News",
-      "url": "#news"
+      "label": "About us",
+      "url": "#about us"
     },
     {
       "label": "Products",
-      "url": "#product"
+      "url": "#products"
     },
     {
       "label": "#contact&enquiry",
       "url": "#contact"
+    },
+    {
+      "label": "News",
+      "url": "#news"
     }
   ],
   "banner_slides": [
@@ -38,7 +46,10 @@
       "image": "/images/40509635d6d22b035169233a548af736-1.png"
     },
     {
-      "image": "/images/1797140787938_kyc6p_25670f5712b4acfb61c5d2a1bce79225.jpg"
+      "image": "/images/1797146462472_mtkd_ScreenShot_2026-12-06_094247_160.png",
+      "title": "Latest Products",
+      "link_text": "view",
+      "link_url": "#products"
     }
   ],
   "latest_products": [
@@ -47,13 +58,26 @@
       "sku": "SK1041",
       "pinned": true,
       "image": "/images/ScreenShot_2026-03-20_152029_217.png",
-      "summary": "123"
+      "summary": "use for shoes,bag,stationry decoration"
     },
     {
       "name": "硅胶包",
+      "priority": 2,
       "sku": "SD1071",
       "pinned": false,
-      "image": "/images/H0e0ef87c4a564d26a765f603d00b325bj.jpg"
+      "image": "/images/H422f9530ea27406ea5bc171385997ce5Q.jpg",
+      "gallery": [
+        {
+          "image": "/images/H986c2337e69a4afca0f3ee8d53d590beO.jpg"
+        },
+        {
+          "image": "/images/H738e686cd0a043a09b1921512ab88e34K.jpg"
+        },
+        {
+          "image": "/images/Hac7342430de2459c81a9765a947e9128J.jpg"
+        }
+      ],
+      "summary": "silicon cute DIY fashion bag "
     }
   ],
   "product_shoot_categories": [
@@ -116,7 +140,7 @@
     }
   ],
   "footer_contact": {
-    "company_name": "vincenttrade",
+    "company_name": "Yuyu Toys",
     "address": "siming district",
     "phone": "18559588978",
     "email": "info@yingmuk.com"

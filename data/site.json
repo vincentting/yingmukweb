@@ -78,6 +78,21 @@
         }
       ],
       "summary": "silicon cute DIY fashion bag "
+    },
+    {
+      "name": "Rings",
+      "category": "rings",
+      "priority": 2,
+      "sku": "SK2090",
+      "pinned": false,
+      "image": "/images/O1CN01NRYtQ32LiZI2L1Ooo_!!3335969726-0-cib.jpg",
+      "gallery": [
+        {
+          "image": "/images/O1CN011nmnJ82LiZI1x48dq_!!3335969726-0-cib.jpg"
+        }
+      ],
+      "summary": "rings",
+      "specs": "MOQ 1000BOX"
     }
   ],
   "product_shoot_categories": [
@@ -146,12 +161,19 @@
     {
       "date": "12 12",
       "title": "12 Dec promotion",
-      "image": "/images/1797140787938_kyc6p_25670f5712b4acfb61c5d2a1bce79225.jpg"
+      "image": "/images/1797140787938_kyc6p_25670f5712b4acfb61c5d2a1bce79225.jpg",
+      "summary": "5% Discount offer"
+    },
+    {
+      "date": "16 DEC",
+      "title": "new trend of popcorn pen",
+      "image": "/images/H4f24f61785d14c769061ab3c9189e11aP.jpg",
+      "summary": "popcorn pen"
     }
   ],
   "footer_contact": {
     "company_name": "Yuyu Toys",
-    "address": "siming district",
+    "address": "Jinjiang city,Fujian province,CN",
     "phone": "18559588978",
     "email": "info@yingmuk.com"
   }

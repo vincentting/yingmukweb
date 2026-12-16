@@ -1,3 +1,72 @@
 {
-  "products": []
+  "site_name": "YINGMUK",
+  "logo_image": "",
+  "social_links": [
+    {"platform": "WhatsApp", "url": "https://wa.me/你的号码"},
+    {"platform": "Facebook", "url": "https://facebook.com/你的页面"},
+    {"platform": "LinkedIn", "url": "https://linkedin.com/company/你的公司"},
+    {"platform": "Instagram", "url": "https://instagram.com/你的账号"}
+  ],
+  "nav_items": [
+    {"label": "Home", "url": "#home"},
+    {"label": "Products", "url": "#products"},
+    {"label": "Product Show", "url": "#product-shoot"},
+    {"label": "About Us", "url": "#about"},
+    {"label": "Contact", "url": "#contact"}
+  ],
+  "hero_slides": [
+    {
+      "image": "/images/你的横幅图1.jpg",
+      "title": "Welcome to YINGMUK",
+      "subtitle": "Professional manufacturer of cute fashion accessories",
+      "btn_text": "View Products",
+      "btn_url": "#products"
+    }
+  ],
+  "categories": [
+    {
+      "name": "crocs",
+      "desc": "Shoes charms & pins",
+      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg"
+    }
+  ],
+  "products": [
+    {
+      "name": "pin",
+      "sub_category": "",
+      "sort_order": 1,
+      "is_latest": true,
+      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
+      "gallery": [
+        "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
+        "./images/1797144700571_2vnc_Hbaffa86526954a81899f4b0aa963bd44a.jpg",
+        "./images/1797144702951_pr0y_Hbf3461f6b9104f79b2147f6c76e9cdbcf.jpg"
+      ],
+      "category_name": "crocs"
+    }
+  ],
+  "about": {
+    "title": "About Us",
+    "content": "YINGMUK is a professional manufacturer specializing in cute fashion accessories, shoe charms, and silicone gifts. We provide OEM/ODM services with high quality and competitive prices. Contact us for custom samples and quotation."
+  },
+  "inquiry_banner": {
+    "heading": "Need Custom Samples or Quotation?",
+    "btn_text": "Inquiry Now",
+    "bg_image": ""
+  },
+  "news": [
+    {
+      "title": "Wishing You an Early Merry Christmas!",
+      "date": "Dec 15, 2026",
+      "image": "/images/christmas-2026.jpg",
+      "summary": "As the holiday season approaches, we want to express our heartfelt gratitude. May your holidays be as bright and joyful as the connections we've built together. Wishing you a warm and Merry Christmas!"
+    }
+  ],
+  "footer": {
+    "company": "YINGMUK",
+    "address": "Your Address Here",
+    "phone": "Your Phone Number",
+    "email": "info@yingmuk.com",
+    "tagline": "Professional manufacturer of cute fashion accessories"
+  }
 }

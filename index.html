@@ -58,8 +58,6 @@ section.block { padding:56px 0; }
 .ps-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
 @media (max-width:960px){ .ps-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:580px){ .ps-grid{ grid-template-columns:1fr; } }
-
-/* ===== Detail Page ===== */
 .detail-container { background:#fff; border:1px solid var(--border); border-radius:12px; padding:30px; margin-top:20px; }
 .detail-top { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:30px; }
 @media (max-width:800px){ .detail-top{ grid-template-columns:1fr; } }
@@ -78,27 +76,9 @@ section.block { padding:56px 0; }
 .detail-meta-table td { padding:8px 0; border-bottom:1px solid #f3f4f6; }
 .detail-meta-table td:first-child { color:var(--muted); width:130px; font-weight:600; }
 .detail-desc-short { font-size:15px; color:#4b5563; margin-bottom:20px; line-height:1.6; }
-
-/* 主图下方左右两栏 */
-.detail-mid-row { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin:30px 0; padding:24px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; }
-@media (max-width:800px){ .detail-mid-row{ grid-template-columns:1fr; } }
-.detail-mid-row h4 { font-size:16px; margin-bottom:12px; color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:6px; }
-.detail-mid-row p { font-size:14px; color:#4b5563; margin-bottom:8px; }
-.detail-mid-row b { color:var(--muted); font-weight:600; margin-right:6px; }
-.detail-mid-row a { color:var(--accent); }
-.cat-select { width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; font-size:14px; margin-bottom:12px; background:#fff; }
-.cat-select:focus { outline:none; border-color:var(--accent); }
-
-/* Subscribe in detail */
-.detail-subscribe { margin-top:16px; }
-.detail-subscribe p { font-size:13px; color:var(--muted); margin-bottom:8px; }
-.detail-sub-form { display:flex; gap:8px; }
-.detail-sub-form input { flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:6px 0 0 6px; font-size:14px; }
-.detail-sub-form button { padding:10px 18px; border:none; background:var(--orange); color:#fff; border-radius:0 6px 6px 0; cursor:pointer; font-size:14px; }
-.detail-sub-msg { font-size:13px; color:#059669; margin-top:6px; }
-
-/* Tabs */
-.detail-tabs { border-top:1px solid var(--border); padding-top:30px; margin-top:20px; }
+.desc-text-block { margin:30px 0; padding:20px; background:#fff; border:1px solid var(--border); border-radius:10px; }
+.desc-text-block h3 { font-size:22px; margin-bottom:14px; color:var(--primary); }
+.desc-text-block p { white-space:pre-wrap; line-height:1.8; color:#374151; }
 .tab-nav { display:flex; gap:20px; border-bottom:2px solid var(--border); margin-bottom:20px; flex-wrap:wrap; }
 .tab-btn { padding:10px 20px; cursor:pointer; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-2px; }
 .tab-btn.active { color:var(--accent); border-color:var(--accent); }
@@ -107,18 +87,9 @@ section.block { padding:56px 0; }
 .attr-table { width:100%; border-collapse:collapse; margin-top:10px; }
 .attr-table th, .attr-table td { border:1px solid var(--border); padding:12px; text-align:left; }
 .attr-table th { width:30%; background:#f9fafb; color:#374151; font-weight:600; }
-
-/* Description 文字区 */
-.desc-text-block { margin:30px 0; padding:20px; background:#fff; border:1px solid var(--border); border-radius:10px; }
-.desc-text-block h3 { font-size:22px; margin-bottom:14px; color:var(--primary); }
-.desc-text-block p { white-space:pre-wrap; line-height:1.8; color:#374151; }
-
-/* 竖排大图 */
 .vert-imgs { margin:30px auto; max-width:760px; }
 .vert-imgs h3 { font-size:22px; margin-bottom:20px; text-align:center; color:var(--primary); }
 .vert-imgs img { width:100%; max-height:640px; object-fit:contain; background:#fff; border:1px solid var(--border); border-radius:10px; margin-bottom:24px; padding:10px; }
-
-/* Inquiry + Send Email */
 .inquiry-block { margin:30px 0; padding:30px; background:#fff; border:1px solid var(--border); border-radius:12px; }
 .inquiry-block h3 { font-size:24px; margin-bottom:24px; color:var(--primary); }
 .inq-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
@@ -129,22 +100,33 @@ section.block { padding:56px 0; }
 .inq-field input, .inq-field textarea { width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; }
 .inq-field input:focus, .inq-field textarea:focus { outline:none; border-color:var(--accent); }
 .inq-msg { margin-top:14px; font-size:14px; color:#059669; }
-
-/* Contact block */
-.contact-block { margin:30px 0; padding:30px; background:#111827; color:#e5e7eb; border-radius:12px; text-align:center; }
-.contact-block h3 { font-size:24px; margin-bottom:16px; color:#fff; }
-.contact-block p { margin:6px 0; font-size:15px; }
-.contact-block a { color:#fbbf24; }
-
-/* Related */
+.subscribe-bar { margin:30px 0; padding:24px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; text-align:center; }
+.subscribe-bar h4 { font-size:18px; margin-bottom:8px; color:var(--primary); }
+.subscribe-bar p { font-size:14px; color:var(--muted); margin-bottom:14px; }
+.subscribe-form { display:flex; max-width:420px; margin:0 auto; }
+.subscribe-form input { flex:1; padding:12px 14px; border:1px solid var(--border); border-radius:6px 0 0 6px; font-size:14px; }
+.subscribe-form button { padding:12px 20px; border:none; background:var(--orange); color:#fff; border-radius:0 6px 6px 0; cursor:pointer; font-size:16px; }
+.sub-msg { font-size:13px; color:#059669; margin-top:8px; }
 .related-section { margin:40px 0; }
 .related-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
 @media (max-width:900px){ .related-grid{ grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:520px){ .related-grid{ grid-template-columns:1fr; } }
 .related-grid .card img { height:180px; }
 .related-grid .card .rate { color:var(--orange); font-size:13px; margin-top:4px; }
-
-footer.site-footer { background:#111827; color:#e5e7eb; padding:40px 0; text-align:center; }
+footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
+.footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; }
+@media (max-width:820px){ .footer-grid{ grid-template-columns:1fr; gap:30px; } }
+.footer-col h3 { font-size:22px; color:#fff; margin-bottom:14px; }
+.footer-col h4 { font-size:15px; color:#fff; margin-bottom:14px; text-transform:uppercase; letter-spacing:1px; }
+.footer-col p { font-size:14px; color:#9ca3af; margin-bottom:10px; line-height:1.7; }
+.footer-col .f-line { display:flex; gap:10px; margin-bottom:10px; font-size:14px; color:#d1d5db; }
+.footer-col .f-line b { color:#fff; min-width:70px; font-weight:600; }
+.footer-col a { color:#fbbf24; }
+.footer-col a:hover { text-decoration:underline; }
+.footer-social { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+.footer-social a { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,0.1); color:#fff; font-size:13px; transition:0.2s; }
+.footer-social a:hover { background:var(--accent); }
+.footer-bottom { margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); text-align:center; font-size:13px; color:#6b7280; }
 </style>
 </head>
 <body>
@@ -184,25 +166,34 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:40px 0; text-ali
     </div>
   </div>
 </div></section>
-<section class="block" id="about"><div class="container">
-  <div class="block-title" id="cms-about-title">About Us</div>
-  <p id="cms-about-content" style="max-width:860px; color:#374151;"></p>
-</div></section>
-<section class="block" id="news"><div class="container">
-  <div class="block-title">News</div>
-  <div class="grid-3" id="cms-news"></div>
-</div></section>
 <footer class="site-footer" id="contact"><div class="container">
-  <h3 id="cms-footer-company">YINGMUK</h3>
-  <p id="cms-footer-email">info@yingmuk.com</p>
-  <p id="cms-footer-tagline" style="color:#9ca3af; margin-top:8px;"></p>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 id="ft-company">YINGMUK</h3>
+      <p id="ft-tagline">Professional manufacturer of cute fashion accessories.</p>
+      <div class="footer-social" id="ft-social"></div>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <div class="f-line"><b>Email:</b> <a id="ft-email" href="mailto:info@yingmuk.com">info@yingmuk.com</a></div>
+      <div class="f-line"><b>Phone:</b> <span id="ft-phone">+86 000 0000 0000</span></div>
+      <div class="f-line"><b>WhatsApp:</b> <span id="ft-whatsapp">+86 000 0000 0000</span></div>
+      <div class="f-line"><b>Address:</b> <span id="ft-address">Shenzhen, Guangdong, China</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Business Hours</h4>
+      <div class="f-line"><b>Mon - Sat:</b> <span>9:00 AM - 6:00 PM</span></div>
+      <div class="f-line"><b>Sunday:</b> <span>Closed</span></div>
+      <div class="f-line"><b>Timezone:</b> <span>GMT+8</span></div>
+      <div class="f-line"><b>Response:</b> <span>Within 24 hours</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom" id="ft-copy">© 2026 YINGMUK. All rights reserved.</div>
 </div></footer>
-
 <script>
 var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1, SITE_INFO={};
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-
 Promise.all([
   fetch("data.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
   fetch("data/site.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
@@ -217,26 +208,16 @@ Promise.all([
     var pCat = p.category_name || p.category || "General";
     var catObj = CATEGORIES.find(function(c){ return c.name.toLowerCase() === pCat.toLowerCase(); });
     if(catObj) { catObj.count++; } else { CATEGORIES.push({name: pCat, desc: "", cover: imgs[0]||"", count: 1}); }
-    return { 
-      id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat,
-      cover:imgs[0]||"", images:imgs.length?imgs:[""], 
-      price:p.price||"", moq:p.moq||"", sku:p.sku||"",
-      lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month",
-      package_info:p.package_info||"Standard export packing",
-      summary:p.summary||p.description||"", description:p.description||p.summary||"",
-      attributes:p.attributes||[], 
-      sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned) 
-    };
+    return { id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat, cover:imgs[0]||"", images:imgs.length?imgs:[""], price:p.price||"", moq:p.moq||"", sku:p.sku||"", lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month", package_info:p.package_info||"Standard export packing", summary:p.summary||p.description||"", description:p.description||p.summary||"", attributes:p.attributes||[], sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned) };
   });
   renderSite(site); renderLatest(); renderCategories(); showCategory(-1);
 });
-
 function renderSite(site){
   document.title=site.site_name||"YINGMUK";
   document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   var logoHtml = site.logo_image ? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
   document.getElementById("cms-logo").innerHTML = "<a href=\"#home\">"+logoHtml+"</a>";
-  var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"Products",url:"#products"},{label:"Product Show",url:"#product-shoot"},{label:"About Us",url:"#about"},{label:"Contact",url:"#contact"}];
+  var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"Products",url:"#products"},{label:"Product Show",url:"#product-shoot"},{label:"Contact",url:"#contact"}];
   document.getElementById("cms-nav").innerHTML=nav.map(function(n){ return "<a href=\""+esc(n.url||"#")+"\">"+esc(n.label)+"</a>"; }).join("");
   var slides=site.hero_slides||site.banner_slides||[];
   if(slides.length){
@@ -244,24 +225,25 @@ function renderSite(site){
     document.getElementById("cms-dots").innerHTML=slides.map(function(_,i){ return "<button type=\"button\" class=\""+(i===0?"active":"")+"\" onclick=\"goSlide("+i+")\"></button>"; }).join("");
     startSlideTimer();
   } else { document.getElementById("hero-slider").style.display="none"; }
-  if(site.about){ document.getElementById("cms-about-title").textContent=site.about.title||"About Us"; document.getElementById("cms-about-content").textContent=site.about.content||""; }
-  document.getElementById("cms-news").innerHTML=(site.news||[]).map(function(n){return "<div class=\"card\"><img src=\""+fixImg(n.image)+"\"><div class=\"card-body\"><div class=\"cat-tag\">"+esc(n.date||"")+"</div><h3 style=\"font-size:17px; margin-bottom:6px;\">"+esc(n.title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(n.summary||"")+"</p></div></div>";}).join("");
   var f=site.footer||{};
-  document.getElementById("cms-footer-company").textContent=f.company||site.site_name||"YINGMUK";
-  document.getElementById("cms-footer-email").textContent=f.email||"info@yingmuk.com";
-  document.getElementById("cms-footer-tagline").textContent=f.tagline||"";
+  document.getElementById("ft-company").textContent=f.company||site.site_name||"YINGMUK";
+  document.getElementById("ft-tagline").textContent=f.tagline||"Professional manufacturer of cute fashion accessories.";
+  var email=f.email||"info@yingmuk.com";
+  var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
+  document.getElementById("ft-phone").textContent=f.phone||"+86 000 0000 0000";
+  document.getElementById("ft-whatsapp").textContent=f.whatsapp||f.phone||"+86 000 0000 0000";
+  document.getElementById("ft-address").textContent=f.address||"Shenzhen, Guangdong, China";
+  document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
+  document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(f.company||site.site_name||"YINGMUK")+". All rights reserved.";
 }
-
 function renderLatest(){
   var pool=ALL_PRODUCTS.filter(function(p){return p.is_latest;}).sort(function(a,b){return a.sort_order-b.sort_order;}).slice(0,3);
   if(pool.length<3){ var used={}; pool.forEach(function(p){used[p.id]=1;}); ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).forEach(function(p){ if(pool.length<3&&!used[p.id]){pool.push(p);used[p.id]=1;} }); }
   document.getElementById("cms-latest-products").innerHTML=pool.map(function(p,i){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><span class=\"rank-badge\">TOP "+(i+1)+"</span><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><div class=\"cat-tag\">"+esc(p.category)+"</div><h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3><p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p></div></div>";}).join("");
 }
-
 function renderCategories(){
   document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+")\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
-
 function showCategory(idx){
   document.getElementById("ps-detail-view").style.display="none";
   document.getElementById("ps-catalog-grid").style.display="grid";
@@ -275,7 +257,6 @@ function showCategory(idx){
   document.getElementById("ps-current-cat-count").textContent=list.length+" items";
   document.getElementById("ps-catalog-grid").innerHTML=list.map(function(p){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><h3 style=\"font-size:16px; margin-bottom:4px;\">"+esc(p.name)+"</h3><p style=\"color:var(--accent); font-weight:600;\">"+esc(p.price)+"</p></div></div>";}).join("");
 }
-
 function showDetail(id){
   var p=ALL_PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
   document.getElementById("ps-catalog-grid").style.display="none";
@@ -283,127 +264,37 @@ function showDetail(id){
   document.getElementById("ps-current-cat-count").textContent="";
   document.getElementById("ps-detail-view").style.display="block";
   currentZoom=1;
-
   var thumbs=p.images.map(function(img,i){ return "<img class=\"detail-thumb "+(i===0?"active":"")+"\" src=\""+esc(img)+"\" onclick=\"switchImg(this,'"+esc(img)+"')\">"; }).join("");
   var attrsHtml=p.attributes.length?"<table class=\"attr-table\"><tbody>"+p.attributes.map(function(a){return "<tr><th>"+esc(a.k)+"</th><td>"+esc(a.v)+"</td></tr>";}).join("")+"</tbody></table>":"<p>No specific attributes.</p>";
   var vertImgs = p.images.map(function(img){ return "<img src=\""+esc(img)+"\" alt=\""+esc(p.name)+"\">"; }).join("");
-
-  // 分类下拉选项
-  var catOptions = CATEGORIES.map(function(c){ return "<option value=\""+esc(c.name)+"\" "+(c.name===p.category?"selected":"")+">"+esc(c.name)+" ("+c.count+")</option>"; }).join("");
-
-  // 右侧 Catalog + Type Item
-  var rightInfo = "<p><b>Catalog:</b> <a href=\"#/cat/-1\">"+esc(p.category)+"</a></p>"
-    + "<p><b>Type Items:</b> <a href=\"#/cat/-1\">"+esc(p.category)+"</a></p>"
-    + "<p><b>SKU:</b> "+esc(p.sku||"-")+"</p>"
-    + "<p><b>MOQ:</b> "+esc(p.moq||"Negotiable")+"</p>"
-    + "<p><b>Lead Time:</b> "+esc(p.lead_time)+"</p>";
-
   var html = ""
-    // ① 顶部左图右文
     + "<div class=\"detail-container\">"
     + "<div class=\"detail-top\">"
     + "<div class=\"detail-img-wrap\"><img id=\"ps-main-img\" class=\"detail-main-img\" src=\""+esc(p.cover)+"\" onclick=\"toggleZoom(this)\"><div class=\"detail-thumbs\">"+thumbs+"</div><div class=\"zoom-controls\"><button onclick=\"doZoom(0.2)\">&#128269; Zoom In</button><button onclick=\"doZoom(-0.2)\">&#128269; Zoom Out</button><button onclick=\"doZoom(0)\">&#8634; Reset</button></div></div>"
     + "<div class=\"detail-info\"><h1>"+esc(p.name)+"</h1><div class=\"detail-price\">"+esc(p.price||"Contact for Price")+"</div><table class=\"detail-meta-table\"><tr><td>MOQ</td><td>"+esc(p.moq||"Negotiable")+"</td></tr><tr><td>Lead Time</td><td>"+esc(p.lead_time)+"</td></tr><tr><td>Supply Ability</td><td>"+esc(p.supply_ability)+"</td></tr><tr><td>SKU</td><td>"+esc(p.sku||"-")+"</td></tr></table><p class=\"detail-desc-short\">"+esc(p.summary)+"</p><button class=\"btn\" onclick=\"document.getElementById('inqForm').scrollIntoView({behavior:'smooth'})\">Inquiry Now</button></div>"
     + "</div>"
-
-    // ② 主图下方左右两栏
-    + "<div class=\"detail-mid-row\">"
-    + "<div>"
-    + "<h4>Select Catalog</h4>"
-    + "<select class=\"cat-select\" onchange=\"if(this.value) location.hash='#/cat/'+encodeURIComponent(this.value)\">"
-    + "<option value=\"\">-- Choose a category --</option>"
-    + catOptions
-    + "</select>"
-    + "<div class=\"detail-subscribe\">"
-    + "<h4>Subscription Email</h4>"
-    + "<p>Subscribe to get latest offers and news:</p>"
-    + "<form class=\"detail-sub-form\" onsubmit=\"return doSubscribe(event)\">"
-    + "<input type=\"email\" id=\"subEmail\" placeholder=\"Enter Your email\" required>"
-    + "<button type=\"submit\">&#10148;</button>"
-    + "</form>"
-    + "<div class=\"detail-sub-msg\" id=\"subMsg\"></div>"
-    + "</div>"
-    + "</div>"
-    + "<div>"
-    + "<h4>Product Info</h4>"
-    + rightInfo
-    + "</div>"
-    + "</div>"
-
-    // ③ Description 文字 + Tabs
-    + "<div class=\"desc-text-block\">"
-    + "<h3>Description</h3>"
-    + "<div class=\"tab-nav\"><div class=\"tab-btn active\" onclick=\"switchTab('desc', this)\">Description</div><div class=\"tab-btn\" onclick=\"switchTab('attr', this)\">Specifications</div><div class=\"tab-btn\" onclick=\"switchTab('pack', this)\">Packaging &amp; Delivery</div></div>"
-    + "<div id=\"tab-desc\" class=\"tab-content active\"><p>"+esc(p.description||p.summary)+"</p></div>"
-    + "<div id=\"tab-attr\" class=\"tab-content\">"+attrsHtml+"</div>"
-    + "<div id=\"tab-pack\" class=\"tab-content\"><table class=\"attr-table\"><tr><th>Packaging Details</th><td>"+esc(p.package_info)+"</td></tr><tr><th>Delivery Time</th><td>"+esc(p.lead_time)+"</td></tr><tr><th>Port</th><td>Shenzhen / Guangzhou</td></tr><tr><th>Supply Ability</th><td>"+esc(p.supply_ability)+"</td></tr></table></div>"
-    + "</div>"
-
-    // ④ 竖排大图
+    + "<div class=\"desc-text-block\"><h3>Description</h3><div class=\"tab-nav\"><div class=\"tab-btn active\" onclick=\"switchTab('desc', this)\">Description</div><div class=\"tab-btn\" onclick=\"switchTab('attr', this)\">Specifications</div><div class=\"tab-btn\" onclick=\"switchTab('pack', this)\">Packaging &amp; Delivery</div></div><div id=\"tab-desc\" class=\"tab-content active\"><p>"+esc(p.description||p.summary)+"</p></div><div id=\"tab-attr\" class=\"tab-content\">"+attrsHtml+"</div><div id=\"tab-pack\" class=\"tab-content\"><table class=\"attr-table\"><tr><th>Packaging Details</th><td>"+esc(p.package_info)+"</td></tr><tr><th>Delivery Time</th><td>"+esc(p.lead_time)+"</td></tr><tr><th>Port</th><td>Shenzhen / Guangzhou</td></tr><tr><th>Supply Ability</th><td>"+esc(p.supply_ability)+"</td></tr></table></div></div>"
     + "<div class=\"vert-imgs\"><h3>Product Details</h3>"+vertImgs+"</div>"
-
-    // ⑤ Send Email + Inquiry
     + buildInquiryForm(p)
-
-    // ⑥ Contact
-    + buildContactBlock()
-
+    + buildSubscribeBar()
     + "</div>"
-
-    // Related Products（在 detail-container 外面）
     + buildRelatedBlock(p);
-
   document.getElementById("detail-content-area").innerHTML = html;
   document.getElementById("product-shoot").scrollIntoView({behavior:"smooth"});
 }
-
-function buildContactBlock(){
-  var site=SITE_INFO||{};
-  var f=site.footer||{};
-  var email=f.email||"info@yingmuk.com";
-  var company=f.company||site.site_name||"YINGMUK";
-  var address=f.address||"Shenzhen, China";
-  var phone=f.phone||"";
-  return "<div class=\"contact-block\">"
-    + "<h3>Contact Us</h3>"
-    + "<p><b>Company:</b> "+esc(company)+"</p>"
-    + "<p><b>Email:</b> <a href=\"mailto:"+esc(email)+"\">"+esc(email)+"</a></p>"
-    + (phone?"<p><b>Phone / WhatsApp:</b> "+esc(phone)+"</p>":"")
-    + "<p><b>Address:</b> "+esc(address)+"</p>"
-    + "</div>";
+function buildSubscribeBar(){
+  return "<div class=\"subscribe-bar\"><h4>Subscribe For Latest Offers</h4><p>Subscribe to our newsletter to get important news, amazing offers &amp; inside scoops.</p><form class=\"subscribe-form\" onsubmit=\"return doSubscribe(event)\"><input type=\"email\" id=\"subEmail\" placeholder=\"Enter Your email\" required><button type=\"submit\">&#10148;</button></form><div class=\"sub-msg\" id=\"subMsg\"></div></div>";
 }
-
 function buildRelatedBlock(p){
   var recs = ALL_PRODUCTS.filter(function(x){ return x.id !== p.id && x.category === p.category; });
   if(recs.length < 4){ ALL_PRODUCTS.forEach(function(x){ if(recs.length<4 && x.id!==p.id && recs.indexOf(x)===-1) recs.push(x); }); }
   recs = recs.slice(0,4);
   if(!recs.length) return "";
-  return "<div class=\"related-section\" style=\"padding:0 10px;\"><h3 class=\"block-title\">Related Products</h3><div class=\"related-grid\">"
-    + recs.map(function(r){ return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px; margin-bottom:4px;\">"+esc(r.name)+"</h4><div style=\"color:var(--muted); font-size:13px;\">"+esc(r.category)+"</div><div class=\"rate\">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>"; }).join("")
-    + "</div></div>";
+  return "<div class=\"related-section\" style=\"padding:0 10px;\"><h3 class=\"block-title\">Related Products</h3><div class=\"related-grid\">"+recs.map(function(r){ return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px; margin-bottom:4px;\">"+esc(r.name)+"</h4><div style=\"color:var(--muted); font-size:13px;\">"+esc(r.category)+"</div><div class=\"rate\">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>"; }).join("")+"</div></div>";
 }
-
 function buildInquiryForm(p){
-  return "<div class=\"inquiry-block\">"
-    + "<h3>Send us an Email</h3>"
-    + "<form id=\"inqForm\" onsubmit=\"return doInquiry(event)\">"
-    + "<div class=\"inq-grid\">"
-    + "<div class=\"inq-field\"><label>Name <span class=\"req\">*</span></label><input type=\"text\" name=\"name\" required></div>"
-    + "<div class=\"inq-field\"><label>Email <span class=\"req\">*</span></label><input type=\"email\" name=\"email\" required></div>"
-    + "<div class=\"inq-field\"><label>Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"phone\" required></div>"
-    + "<div class=\"inq-field\"><label>Country / Region <span class=\"req\">*</span></label><input type=\"text\" name=\"country\" required></div>"
-    + "<div class=\"inq-field\"><label>Company Website <span class=\"req\">*</span></label><input type=\"text\" name=\"website\" required></div>"
-    + "<div class=\"inq-field\"><label>Your Company <span class=\"req\">*</span></label><input type=\"text\" name=\"company\" required></div>"
-    + "<div class=\"inq-field\"><label>Mobile Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"mobile\" required></div>"
-    + "<div class=\"inq-field\"><label>Products <span class=\"req\">*</span></label><input type=\"text\" name=\"products\" value=\""+esc(p.name)+"\" required></div>"
-    + "</div>"
-    + "<div class=\"inq-field\"><label>Message <span class=\"req\">*</span></label><textarea name=\"message\" rows=\"5\" required></textarea></div>"
-    + "<button type=\"submit\" class=\"btn\">Send Inquiry</button>"
-    + "<div class=\"inq-msg\" id=\"inqMsg\"></div>"
-    + "</form>"
-    + "</div>";
+  return "<div class=\"inquiry-block\"><h3>Send us an Email</h3><form id=\"inqForm\" onsubmit=\"return doInquiry(event)\"><div class=\"inq-grid\"><div class=\"inq-field\"><label>Name <span class=\"req\">*</span></label><input type=\"text\" name=\"name\" required></div><div class=\"inq-field\"><label>Email <span class=\"req\">*</span></label><input type=\"email\" name=\"email\" required></div><div class=\"inq-field\"><label>Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"phone\" required></div><div class=\"inq-field\"><label>Country / Region <span class=\"req\">*</span></label><input type=\"text\" name=\"country\" required></div><div class=\"inq-field\"><label>Company Website <span class=\"req\">*</span></label><input type=\"text\" name=\"website\" required></div><div class=\"inq-field\"><label>Your Company <span class=\"req\">*</span></label><input type=\"text\" name=\"company\" required></div><div class=\"inq-field\"><label>Mobile Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"mobile\" required></div><div class=\"inq-field\"><label>Products <span class=\"req\">*</span></label><input type=\"text\" name=\"products\" value=\""+esc(p.name)+"\" required></div></div><div class=\"inq-field\"><label>Message <span class=\"req\">*</span></label><textarea name=\"message\" rows=\"5\" required></textarea></div><button type=\"submit\" class=\"btn\">Send Inquiry</button><div class=\"inq-msg\" id=\"inqMsg\"></div></form></div>";
 }
-
 function doSubscribe(e){ e.preventDefault(); var v=document.getElementById("subEmail").value; document.getElementById("subMsg").textContent="Thanks! "+v+" has been subscribed."; document.getElementById("subEmail").value=""; return false; }
 function doInquiry(e){
   e.preventDefault();

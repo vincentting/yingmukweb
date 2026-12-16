@@ -28,7 +28,6 @@ nav.main-nav a:hover { background:var(--accent); color:#fff; }
 .slide.active { display:block; }
 .slide img { width:100%; height:500px; object-fit:cover; }
 @media (max-width:600px){ .slide img{ height:320px; } }
-/* 修复：去掉蒙版，让横幅变亮 */
 .slide-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:24px; background:transparent; }
 .slide-caption h2 { font-size:40px; margin-bottom:10px; text-shadow:2px 2px 6px rgba(0,0,0,0.8); }
 .slide-caption p { font-size:18px; max-width:680px; margin-bottom:18px; text-shadow:1px 1px 4px rgba(0,0,0,0.8); }
@@ -181,13 +180,13 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
   </div>
 </div></section>
 
-<!-- About Us 板块（首页保留，CMS 可编辑） -->
+<!-- About Us 板块 -->
 <section class="block" id="about"><div class="container">
   <div class="block-title" id="cms-about-title">About Us</div>
   <p id="cms-about-content" style="max-width:860px; color:#374151; font-size:16px; line-height:1.8;"></p>
 </div></section>
 
-<!-- News 板块（首页保留，CMS 可编辑） -->
+<!-- News 板块 -->
 <section class="block" id="news" style="background:#fff; border-top:1px solid var(--border);"><div class="container">
   <div class="block-title">News</div>
   <div class="grid-3" id="cms-news"></div>
@@ -221,20 +220,44 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
 var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1, SITE_INFO={};
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// 导航链接映射：把 CMS 里可能填错的链接自动修正
+var NAV_LINK_MAP = {
+  "#home": "#home",
+  "#about us": "#about",
+  "#aboutus": "#about",
+  "#about": "#about",
+  "#products": "#products",
+  "#product show": "#product-shoot",
+  "#productshow": "#product-shoot",
+  "#product-shoot": "#product-shoot",
+  "#news": "#news",
+  "#contact": "#contact",
+  "#contact&enquiry": "#contact",
+  "#contact&enquery": "#contact",
+  "#contact-enquiry": "#contact"
+};
+function fixNavLink(url){
+  if(!url) return "#home";
+  var lower = url.toLowerCase().trim();
+  if(NAV_LINK_MAP[lower]) return NAV_LINK_MAP[lower];
+  // 去掉空格
+  return lower.replace(/\s+/g, "-");
+}
+
 window.goHome = function() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   backToList();
   if(location.hash) history.pushState(null, null, window.location.pathname);
 };
+
 Promise.all([
   fetch("data.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
   fetch("data/site.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
 ]).then(function(res){
   var data=res[0]||{}, site=res[1]||{};
   SITE_INFO = site;
-  // 调试：在控制台输出 news 数据，方便排查
-  console.log("site.news 数据:", site.news);
-  console.log("site.news_list 数据:", site.news_list);
+  console.log("site.json 完整数据:", site);
   
   var cmsCats = site.product_shoot_categories || [];
   CATEGORIES = cmsCats.map(function(c){ return { name: c.category_name, desc: c.category_desc||"", cover: fixImg(c.category_image||""), count: 0 }; });
@@ -248,35 +271,47 @@ Promise.all([
   });
   renderSite(site); renderLatest(); renderCategories(); showCategory(-1);
 });
+
 function renderSite(site){
   document.title=site.site_name||"YINGMUK";
   document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   var logoHtml = site.logo_image ? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
   document.getElementById("cms-logo").innerHTML = "<a href=\"javascript:goHome()\">"+logoHtml+"</a>";
+  
+  // 导航：用 fixNavLink 修正链接
   var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"About Us",url:"#about"},{label:"Products",url:"#products"},{label:"News",url:"#news"},{label:"Contact",url:"#contact"}];
   var navHtml = nav.map(function(n){
-    var label=n.label, url=n.url||"#";
-    if(label==="Home" || url==="#home") return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
+    var label=n.label||n['导航文字']||"Home";
+    var rawUrl = n.url || n['跳转链接'] || n.link || "#home";
+    var url = fixNavLink(rawUrl);
+    if(label.toLowerCase()==="home" || url==="#home") return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
     return "<a href=\""+esc(url)+"\">"+esc(label)+"</a>";
   }).join("");
   document.getElementById("cms-nav").innerHTML=navHtml;
+  
   var slides=site.hero_slides||site.banner_slides||[];
   if(slides.length){
     document.getElementById("cms-slides").innerHTML=slides.map(function(s,i){var cap=""; if(s.title) cap+="<h2>"+esc(s.title)+"</h2>"; if(s.subtitle) cap+="<p>"+esc(s.subtitle)+"</p>"; if(s.btn_text) cap+="<a class=\"btn\" href=\""+esc(s.btn_url||"#products")+"\">"+esc(s.btn_text)+"</a>"; return "<div class=\"slide "+(i===0?"active":"")+"\"><img src=\""+fixImg(s.image)+"\"><div class=\"slide-caption\">"+cap+"</div></div>";}).join("");
     document.getElementById("cms-dots").innerHTML=slides.map(function(_,i){ return "<button type=\"button\" class=\""+(i===0?"active":"")+"\" onclick=\"goSlide("+i+")\"></button>"; }).join("");
     startSlideTimer();
   } else { document.getElementById("hero-slider").style.display="none"; }
-  if(site.about){ document.getElementById("cms-about-title").textContent=site.about.title||"About Us"; document.getElementById("cms-about-content").textContent=site.about.content||""; }
   
-  // 修复：兼容中英文字段名，同时读 news 和 news_list
-  var newsList = site.news || site.news_list || [];
-  console.log("最终 newsList:", newsList);
+  // About Us：兼容中英文字段名 + 多种 key
+  var aboutObj = site.about || site.about_us || site['关于我们'] || site['about us'] || {};
+  var aboutTitle = aboutObj.title || aboutObj['栏目名称'] || aboutObj.name || "About Us";
+  var aboutContent = aboutObj.content || aboutObj['公司介绍'] || aboutObj.desc || aboutObj.description || "";
+  document.getElementById("cms-about-title").textContent = aboutTitle;
+  document.getElementById("cms-about-content").textContent = aboutContent;
+  console.log("About Us 数据:", aboutObj);
+  
+  // News：兼容中英文字段名
+  var newsList = site.news || site.news_list || site['新闻动态'] || site['新闻'] || [];
+  console.log("News 数据:", newsList);
   document.getElementById("cms-news").innerHTML = newsList.map(function(n){
-    // 兼容中英文字段名
-    var date = n.date || n['日期'] || '';
-    var title = n.title || n['新闻标题'] || n['title'] || '';
-    var image = n.image || n['配图'] || n['img'] || n['cover'] || '';
-    var summary = n.summary || n['摘要'] || n['desc'] || n['description'] || '';
+    var date = n.date || n['日期'] || n.Date || '';
+    var title = n.title || n['新闻标题'] || n.Title || n.headline || '';
+    var image = n.image || n['配图'] || n.img || n.cover || n.Image || '';
+    var summary = n.summary || n['摘要'] || n.desc || n.description || n.Summary || '';
     return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
   }).join("");
   
@@ -291,6 +326,7 @@ function renderSite(site){
   document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(f.company||site.site_name||"YINGMUK")+". All rights reserved.";
 }
+
 function renderLatest(){
   var pool=ALL_PRODUCTS.filter(function(p){return p.is_latest;}).sort(function(a,b){return a.sort_order-b.sort_order;}).slice(0,3);
   if(pool.length<3){ var used={}; pool.forEach(function(p){used[p.id]=1;}); ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).forEach(function(p){ if(pool.length<3&&!used[p.id]){pool.push(p);used[p.id]=1;} }); }

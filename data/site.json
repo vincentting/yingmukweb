@@ -1,11 +1,26 @@
 {
   "site_name": "YINGMUK",
-  "logo_image": "/images/yuyu-toys-logo.png",
+  "logo_image": "",
+  "social_links": [
+    {"platform": "WhatsApp", "url": "https://wa.me/你的号码"},
+    {"platform": "Facebook", "url": "https://facebook.com/你的页面"},
+    {"platform": "LinkedIn", "url": "https://linkedin.com/company/你的公司"},
+    {"platform": "Instagram", "url": "https://instagram.com/你的账号"}
+  ],
+  "nav_items": [
+    {"label": "Home", "url": "#home"},
+    {"label": "Products", "url": "#products"},
+    {"label": "Product Show", "url": "#product-shoot"},
+    {"label": "About Us", "url": "#about"},
+    {"label": "Contact", "url": "#contact"}
+  ],
   "hero_slides": [
     {
-      "image": "/images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
+      "image": "/images/40509635d6d22b035169233a548af736-1.png",
       "title": "Welcome to YINGMUK",
-      "subtitle": "Professional manufacturer of cute fashion accessories"
+      "subtitle": "Professional manufacturer of cute fashion accessories",
+      "btn_text": "View Products",
+      "btn_url": "#products"
     }
   ],
   "about": {

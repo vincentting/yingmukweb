@@ -58,6 +58,18 @@ section.block { padding:56px 0; }
 .ps-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
 @media (max-width:960px){ .ps-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:580px){ .ps-grid{ grid-template-columns:1fr; } }
+
+/* 侧边栏订阅框 */
+.sidebar-subscribe { margin-top:18px; padding-top:16px; border-top:1px solid var(--border); }
+.sidebar-subscribe h4 { font-size:14px; font-weight:700; color:var(--primary); margin-bottom:6px; }
+.sidebar-subscribe p { font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.5; }
+.sidebar-sub-form { display:flex; flex-direction:column; gap:8px; }
+.sidebar-sub-form input { width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:6px; font-size:13px; }
+.sidebar-sub-form input:focus { outline:none; border-color:var(--accent); }
+.sidebar-sub-form button { width:100%; padding:9px; border:none; background:var(--orange); color:#fff; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600; }
+.sidebar-sub-form button:hover { background:#ea580c; }
+.sidebar-sub-msg { font-size:12px; color:#059669; margin-top:6px; }
+
 .detail-container { background:#fff; border:1px solid var(--border); border-radius:12px; padding:30px; margin-top:20px; }
 .detail-top { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:30px; }
 @media (max-width:800px){ .detail-top{ grid-template-columns:1fr; } }
@@ -100,13 +112,6 @@ section.block { padding:56px 0; }
 .inq-field input, .inq-field textarea { width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; font-size:14px; font-family:inherit; }
 .inq-field input:focus, .inq-field textarea:focus { outline:none; border-color:var(--accent); }
 .inq-msg { margin-top:14px; font-size:14px; color:#059669; }
-.subscribe-bar { margin:30px 0; padding:24px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; text-align:center; }
-.subscribe-bar h4 { font-size:18px; margin-bottom:8px; color:var(--primary); }
-.subscribe-bar p { font-size:14px; color:var(--muted); margin-bottom:14px; }
-.subscribe-form { display:flex; max-width:420px; margin:0 auto; }
-.subscribe-form input { flex:1; padding:12px 14px; border:1px solid var(--border); border-radius:6px 0 0 6px; font-size:14px; }
-.subscribe-form button { padding:12px 20px; border:none; background:var(--orange); color:#fff; border-radius:0 6px 6px 0; cursor:pointer; font-size:16px; }
-.sub-msg { font-size:13px; color:#059669; margin-top:8px; }
 .related-section { margin:40px 0; }
 .related-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
 @media (max-width:900px){ .related-grid{ grid-template-columns:repeat(2, 1fr); } }
@@ -152,6 +157,16 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
       <button type="button" class="ps-cat-btn" onclick="showCategory(-1)" id="btn-all" style="background:#e5e7eb; margin-bottom:6px;">&#8592; All Products</button>
       <div class="ps-sidebar-title">Categories</div>
       <ul class="ps-cat-list" id="ps-sidebar-list"></ul>
+      <!-- 订阅框：放在 Categories 列表下面 -->
+      <div class="sidebar-subscribe">
+        <h4>Subscribe For Latest Offers</h4>
+        <p>Get important news, amazing offers &amp; inside scoops.</p>
+        <form class="sidebar-sub-form" onsubmit="return doSidebarSubscribe(event)">
+          <input type="email" id="sidebarSubEmail" placeholder="Enter Your email" required>
+          <button type="submit">&#10148; Subscribe</button>
+        </form>
+        <div class="sidebar-sub-msg" id="sidebarSubMsg"></div>
+      </div>
     </aside>
     <div>
       <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
@@ -276,14 +291,10 @@ function showDetail(id){
     + "<div class=\"desc-text-block\"><h3>Description</h3><div class=\"tab-nav\"><div class=\"tab-btn active\" onclick=\"switchTab('desc', this)\">Description</div><div class=\"tab-btn\" onclick=\"switchTab('attr', this)\">Specifications</div><div class=\"tab-btn\" onclick=\"switchTab('pack', this)\">Packaging &amp; Delivery</div></div><div id=\"tab-desc\" class=\"tab-content active\"><p>"+esc(p.description||p.summary)+"</p></div><div id=\"tab-attr\" class=\"tab-content\">"+attrsHtml+"</div><div id=\"tab-pack\" class=\"tab-content\"><table class=\"attr-table\"><tr><th>Packaging Details</th><td>"+esc(p.package_info)+"</td></tr><tr><th>Delivery Time</th><td>"+esc(p.lead_time)+"</td></tr><tr><th>Port</th><td>Shenzhen / Guangzhou</td></tr><tr><th>Supply Ability</th><td>"+esc(p.supply_ability)+"</td></tr></table></div></div>"
     + "<div class=\"vert-imgs\"><h3>Product Details</h3>"+vertImgs+"</div>"
     + buildInquiryForm(p)
-    + buildSubscribeBar()
     + "</div>"
     + buildRelatedBlock(p);
   document.getElementById("detail-content-area").innerHTML = html;
   document.getElementById("product-shoot").scrollIntoView({behavior:"smooth"});
-}
-function buildSubscribeBar(){
-  return "<div class=\"subscribe-bar\"><h4>Subscribe For Latest Offers</h4><p>Subscribe to our newsletter to get important news, amazing offers &amp; inside scoops.</p><form class=\"subscribe-form\" onsubmit=\"return doSubscribe(event)\"><input type=\"email\" id=\"subEmail\" placeholder=\"Enter Your email\" required><button type=\"submit\">&#10148;</button></form><div class=\"sub-msg\" id=\"subMsg\"></div></div>";
 }
 function buildRelatedBlock(p){
   var recs = ALL_PRODUCTS.filter(function(x){ return x.id !== p.id && x.category === p.category; });
@@ -295,7 +306,13 @@ function buildRelatedBlock(p){
 function buildInquiryForm(p){
   return "<div class=\"inquiry-block\"><h3>Send us an Email</h3><form id=\"inqForm\" onsubmit=\"return doInquiry(event)\"><div class=\"inq-grid\"><div class=\"inq-field\"><label>Name <span class=\"req\">*</span></label><input type=\"text\" name=\"name\" required></div><div class=\"inq-field\"><label>Email <span class=\"req\">*</span></label><input type=\"email\" name=\"email\" required></div><div class=\"inq-field\"><label>Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"phone\" required></div><div class=\"inq-field\"><label>Country / Region <span class=\"req\">*</span></label><input type=\"text\" name=\"country\" required></div><div class=\"inq-field\"><label>Company Website <span class=\"req\">*</span></label><input type=\"text\" name=\"website\" required></div><div class=\"inq-field\"><label>Your Company <span class=\"req\">*</span></label><input type=\"text\" name=\"company\" required></div><div class=\"inq-field\"><label>Mobile Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"mobile\" required></div><div class=\"inq-field\"><label>Products <span class=\"req\">*</span></label><input type=\"text\" name=\"products\" value=\""+esc(p.name)+"\" required></div></div><div class=\"inq-field\"><label>Message <span class=\"req\">*</span></label><textarea name=\"message\" rows=\"5\" required></textarea></div><button type=\"submit\" class=\"btn\">Send Inquiry</button><div class=\"inq-msg\" id=\"inqMsg\"></div></form></div>";
 }
-function doSubscribe(e){ e.preventDefault(); var v=document.getElementById("subEmail").value; document.getElementById("subMsg").textContent="Thanks! "+v+" has been subscribed."; document.getElementById("subEmail").value=""; return false; }
+function doSidebarSubscribe(e){
+  e.preventDefault();
+  var v=document.getElementById("sidebarSubEmail").value;
+  document.getElementById("sidebarSubMsg").textContent="Thanks! "+v+" subscribed.";
+  document.getElementById("sidebarSubEmail").value="";
+  return false;
+}
 function doInquiry(e){
   e.preventDefault();
   var fd=new FormData(e.target);

@@ -50,9 +50,6 @@
       "title": "Latest Products",
       "link_text": "view",
       "link_url": "#products"
-    },
-    {
-      "image": "/images/H128167681902483fa6f969bd8fa5bf0eP.png"
     }
   ],
   "about_section": {
@@ -82,7 +79,5 @@
     "address": "Jinjiang city,Fujian province,CN",
     "phone": "18559588978",
     "email": "info@yingmuk.com"
-  },
-  "latest_products": [],
-  "product_shoot_categories": []
+  }
 }

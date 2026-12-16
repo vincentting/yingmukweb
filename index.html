@@ -118,8 +118,8 @@
   </div></header>
   <section class="hero-slider" id="hero-slider">
     <div id="cms-slides"></div>
-    <button type="button" class="slider-btn prev" onclick="moveSlide(-1)" aria-label="prev">‹</button>
-    <button type="button" class="slider-btn next" onclick="moveSlide(1)" aria-label="next">›</button>
+    <button type="button" class="slider-btn prev" data-act="prev" aria-label="prev">‹</button>
+    <button type="button" class="slider-btn next" data-act="next" aria-label="next">›</button>
     <div class="slider-dots" id="cms-dots"></div>
   </section>
   <section class="block" id="products"><div class="container">
@@ -131,7 +131,7 @@
     <div class="grid-3" id="cms-shoot-categories"></div>
     <div id="ps-catalog-view" class="ps-catalog-wrap" style="display:none;">
       <aside class="ps-sidebar">
-        <button type="button" class="ps-back-btn" onclick="backToSixCategories()">← 返回分类总览</button>
+        <button type="button" class="ps-back-btn" data-act="all">← 全部产品</button>
         <div class="ps-sidebar-title">Categories</div>
         <ul class="ps-cat-list" id="ps-sidebar-list"></ul>
       </aside>
@@ -144,7 +144,7 @@
       </div>
     </div>
     <div id="ps-detail-view" class="ps-detail-box" style="display:none;">
-      <div class="ps-detail-top"><button type="button" class="ps-back-btn" onclick="backFromDetail()">← 返回上一层</button></div>
+      <div class="ps-detail-top"><button type="button" class="ps-back-btn" data-act="back">← 返回上一层</button></div>
       <div id="ps-detail-body"></div>
     </div>
   </div></section>
@@ -155,7 +155,7 @@
   <section class="inquiry-banner" id="inquiry"><div class="inquiry-content">
     <h2 id="cms-inquiry-heading">Need Custom Samples or Quotation?</h2>
     <div class="inquiry-actions">
-      <button type="button" class="btn" id="cms-inquiry-btn" onclick="openInquiryModal()">Inquiry Now</button>
+      <button type="button" class="btn" id="cms-inquiry-btn" data-act="inq">Inquiry Now</button>
       <a class="btn-outline" id="cms-quick-mailto" href="mailto:info@yingmuk.com">Send Email Directly</a>
     </div>
   </div></section>
@@ -167,12 +167,12 @@
     <div class="footer-logo" id="cms-footer-logo"></div>
     <div id="cms-footer-info"></div>
   </div></footer>
-  <div class="modal-backdrop" id="shootModal" onclick="if(event.target===this) closeShootModal()">
-    <div class="modal-box"><button type="button" class="modal-close" onclick="closeShootModal()">×</button><div id="shootModalContent"></div></div>
+  <div class="modal-backdrop" id="shootModal" data-act="closebg">
+    <div class="modal-box"><button type="button" class="modal-close" data-act="closeshoot">×</button><div id="shootModalContent"></div></div>
   </div>
-  <div class="modal-backdrop" id="inquiryModal" onclick="if(event.target===this) closeInquiryModal()">
+  <div class="modal-backdrop" id="inquiryModal" data-act="closebg">
     <div class="modal-box" style="max-width:520px;">
-      <button type="button" class="modal-close" onclick="closeInquiryModal()">×</button>
+      <button type="button" class="modal-close" data-act="closeinq">×</button>
       <h3 style="margin-bottom:14px;">Send Inquiry</h3>
       <form id="inquiryForm">
         <div class="form-group"><label>Your Name / Company</label><input type="text" name="name" required placeholder="Name or Company"></div>
@@ -185,13 +185,25 @@
   </div>
   <script>
     var SITE_DATA = null, CATEGORIES = [], ALL_PRODUCTS = [];
-    var slideIndex = 0, slideTimer = null, activeCategoryName = "", detailReturnTo = "catalog", currentDetailZoom = 1;
+    var slideIndex = 0, slideTimer = null, currentDetailZoom = 1, currentCatIdx = -1;
+
     function fixImg(url){ if(!url) return ""; return String(url).trim().replace(/^\.\//, "").replace(/^\/+/, ""); }
     function escapeHtml(str){
       var s = String(str == null ? "" : str);
       s = s.split("&").join("&amp;"); s = s.split("<").join("&lt;"); s = s.split(">").join("&gt;");
-      s = s.split("\"").join("&quot;"); s = s.split(String.fromCharCode(39)).join("&#39;");
+      s = s.split(String.fromCharCode(34)).join("&quot;"); s = s.split(String.fromCharCode(39)).join("&#39;");
       return s;
+    }
+    function mergeProd(base, over){
+      var o = Object.assign({}, base, over);
+      o.cover = (over.cover && over.cover !== "" ? over.cover : base.cover) || over.image || over.product_image || base.cover || "";
+      o.gallery = (over.gallery && over.gallery.length ? over.gallery : base.gallery) || [];
+      o.is_latest = Boolean(base.is_latest || over.is_latest || over.pinned);
+      o.sort_order = (base.sort_order != null ? base.sort_order : over.sort_order);
+      o.category_name = over.category_name || base.category_name;
+      o.sku = over.sku || base.sku;
+      o.summary = over.summary || base.summary;
+      return o;
     }
     function translateData(raw){
       var d = Object.assign({}, raw);
@@ -201,13 +213,19 @@
       if(!d.inquiry_banner) d.inquiry_banner = d.inquiry_section;
       if(!d.news) d.news = d.news_list;
       if(!d.footer) d.footer = d.footer_contact;
-      var existingProds = Array.isArray(d.products) ? d.products : [];
-      var latestProds = Array.isArray(d.latest_products) ? d.latest_products : [];
       var shootCats = Array.isArray(d.product_shoot_categories) ? d.product_shoot_categories : [];
-      var shootProds = [];
       if(!d.categories || !d.categories.length){
         d.categories = shootCats.map(function(c){ return { name: c.category_name || c.name || "", cover: c.category_image || c.cover || "" }; });
       }
+      var map = {}, order = [];
+      function put(p){
+        var key = (p.name || "").trim().toLowerCase();
+        if(!key) return;
+        if(!map[key]){ map[key] = Object.assign({}, p); order.push(key); }
+        else { map[key] = mergeProd(map[key], p); }
+      }
+      (Array.isArray(d.products) ? d.products : []).forEach(put);
+      (Array.isArray(d.latest_products) ? d.latest_products : []).forEach(put);
       shootCats.forEach(function(cat){
         (cat.sub_categories || []).forEach(function(sub){
           var imgs = [];
@@ -216,19 +234,10 @@
             var u = typeof g === "string" ? g : (g && g.image);
             if(u && imgs.indexOf(u) === -1) imgs.push(u);
           });
-          shootProds.push({ name: sub.product_title || "", category_name: cat.category_name || "", cover: sub.product_image || (imgs[0] || ""), gallery: imgs, is_latest: false });
+          put({ name: sub.product_title || "", category_name: cat.category_name || "", cover: sub.product_image || (imgs[0] || ""), gallery: imgs, is_latest: false });
         });
       });
-      var allProds = existingProds.concat(latestProds, shootProds);
-      var seen = {};
-      d.products = allProds.filter(function(p){
-        var key = (p.name || "").trim().toLowerCase();
-        if(!key || seen[key]) return false;
-        seen[key] = true; return true;
-      });
-      d.products = d.products.map(function(p){
-        return Object.assign({}, p, { cover: p.cover || p.image || p.product_image || "", is_latest: p.is_latest !== undefined ? p.is_latest : (p.pinned || false) });
-      });
+      d.products = order.map(function(k){ return map[k]; });
       return d;
     }
     function loadBothJsons(){
@@ -238,7 +247,7 @@
       ]).then(function(results){
         var merged = Object.assign({}, results[0] || {}, results[1] || {});
         var translated = translateData(merged);
-        SITE_DATA = translated; normalizeData(translated); renderAll(translated);
+        SITE_DATA = translated; normalizeData(translated); renderAll(translated); route();
       });
     }
     function normalizeData(data){
@@ -246,10 +255,10 @@
       CATEGORIES = rawCats.map(function(c, idx){
         return { id: c.id || ("cat-" + idx), name: c.name || c.category_name || ("Category " + (idx + 1)), desc: c.desc || c.category_desc || "", cover: fixImg(c.cover || c.category_image || "") };
       });
-      var rawProds = Array.isArray(data.products) && data.products.length ? data.products : (data.catalog_products || []);
+      var rawProds = Array.isArray(data.products) ? data.products : [];
       ALL_PRODUCTS = rawProds.map(function(p, idx){
         var imgs = [];
-        var mainImg = fixImg(p.cover || p.image || "");
+        var mainImg = fixImg(p.cover || p.image || p.product_image || "");
         if(mainImg) imgs.push(mainImg);
         if(Array.isArray(p.gallery)){
           p.gallery.forEach(function(g){
@@ -260,7 +269,7 @@
         var catName = p.category_name || p.category || (CATEGORIES[0] && CATEGORIES[0].name) || "General";
         var matchedCat = CATEGORIES.find(function(c){ return c.name === catName; });
         if(!imgs.length && matchedCat && matchedCat.cover) imgs.push(matchedCat.cover);
-        return { id: String(p.id || ("prod-" + idx)), name: p.name || p.product_title || "Unnamed Product", sku: p.sku || "", category: catName, subCategory: p.sub_category || "", sortOrder: Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : (Number.isFinite(Number(p.priority)) ? Number(p.priority) : 999 + idx), isLatest: Boolean(p.is_latest), images: imgs.length ? imgs : [""], summary: p.summary || p.description || (matchedCat ? matchedCat.desc : ""), specs: p.specs || p.parameters || "" };
+        return { id: String(p.id || ("prod-" + idx)), name: p.name || p.product_title || "Unnamed Product", sku: p.sku || "", category: catName, subCategory: p.sub_category || "", sortOrder: Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : (Number.isFinite(Number(p.priority)) ? Number(p.priority) : 999 + idx), isLatest: Boolean(p.is_latest || p.pinned), images: imgs.length ? imgs : [""], summary: p.summary || p.description || (matchedCat ? matchedCat.desc : ""), specs: p.specs || p.parameters || "" };
       });
     }
     function renderAll(data){
@@ -278,15 +287,14 @@
         document.getElementById("cms-slides").innerHTML = slides.map(function(s, i){
           return "<div class=\"slide " + (i === 0 ? "active" : "") + "\"><img src=\"" + escapeHtml(fixImg(s.image)) + "\" alt=\"" + escapeHtml(s.title || "") + "\"><div class=\"slide-caption\">" + (s.title ? "<h2>" + escapeHtml(s.title) + "</h2>" : "") + (s.subtitle ? "<p>" + escapeHtml(s.subtitle) + "</p>" : "") + (s.btn_text ? "<a class=\"btn\" href=\"" + escapeHtml(s.btn_url || "#products") + "\">" + escapeHtml(s.btn_text) + "</a>" : "") + "</div></div>";
         }).join("");
-        document.getElementById("cms-dots").innerHTML = slides.map(function(_, i){ return "<button type=\"button\" class=\"" + (i === 0 ? "active" : "") + "\" onclick=\"goSlide(" + i + ")\"></button>"; }).join("");
+        document.getElementById("cms-dots").innerHTML = slides.map(function(_, i){ return "<button type=\"button\" class=\"" + (i === 0 ? "active" : "") + "\" data-slide=\"" + i + "\"></button>"; }).join("");
         startSlideTimer();
       } else { document.getElementById("hero-slider").style.display = "none"; }
       var latestPool = ALL_PRODUCTS.filter(function(p){ return p.isLatest; });
       var topLatest = (latestPool.length ? latestPool : ALL_PRODUCTS).slice().sort(function(a,b){ return a.sortOrder - b.sortOrder; }).slice(0,3);
       document.getElementById("cms-latest-products").innerHTML = topLatest.map(function(p, i){
-        return "<div class=\"card\" data-id=\"" + escapeHtml(p.id) + "\"><span class=\"rank-badge\">TOP " + (i + 1) + "</span><img src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"><div class=\"card-body\"><div><div class=\"cat-tag\">" + escapeHtml(p.category) + "</div>" + (p.sku ? "<div class=\"sku-tag\">SKU: " + escapeHtml(p.sku) + "</div>" : "") + "<h3 style=\"font-size:18px; margin-bottom:6px;\">" + escapeHtml(p.name) + "</h3><p style=\"font-size:13px; color:var(--muted);\">" + escapeHtml(p.summary) + "</p></div><div class=\"card-link-hint\">View Details →</div></div></div>";
+        return "<a class=\"card\" href=\"#/prod/" + encodeURIComponent(p.id) + "\"><span class=\"rank-badge\">TOP " + (i + 1) + "</span><img src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"><div class=\"card-body\"><div><div class=\"cat-tag\">" + escapeHtml(p.category) + "</div>" + (p.sku ? "<div class=\"sku-tag\">SKU: " + escapeHtml(p.sku) + "</div>" : "") + "<h3 style=\"font-size:18px; margin-bottom:6px;\">" + escapeHtml(p.name) + "</h3><p style=\"font-size:13px; color:var(--muted);\">" + escapeHtml(p.summary) + "</p></div><div class=\"card-link-hint\">View Details →</div></div></a>";
       }).join("");
-      renderCategoriesOverview();
       if(data.about){ document.getElementById("cms-about-title").textContent = data.about.title || "About Us"; document.getElementById("cms-about-content").textContent = data.about.content || ""; }
       if(data.inquiry_banner){
         var bannerEl = document.getElementById("inquiry");
@@ -303,45 +311,43 @@
       document.getElementById("cms-quick-mailto").href = "mailto:" + email;
       document.getElementById("cms-footer-info").innerHTML = "<h4 style=\"margin-bottom:12px; color:#fff;\">Contact Us</h4>" + (f.company ? "<p style=\"margin-bottom:6px;\"><strong>Company:</strong> " + escapeHtml(f.company) + "</p>" : "") + (f.address ? "<p style=\"margin-bottom:6px;\"><strong>Address:</strong> " + escapeHtml(f.address) + "</p>" : "") + (f.phone ? "<p style=\"margin-bottom:6px;\"><strong>Phone / WhatsApp:</strong> " + escapeHtml(f.phone) + "</p>" : "") + "<p style=\"margin-bottom:6px;\"><strong>Email:</strong> <a href=\"mailto:" + escapeHtml(email) + "\" style=\"text-decoration:underline;\">" + escapeHtml(email) + "</a></p>";
     }
-    function renderCategoriesOverview(){
-      document.getElementById("cms-shoot-categories").innerHTML = CATEGORIES.map(function(c, idx){
-        var count = ALL_PRODUCTS.filter(function(p){ return p.category === c.name; }).length;
-        return "<div class=\"shoot-card\" data-idx=\"" + idx + "\"><img src=\"" + escapeHtml(c.cover) + "\" alt=\"" + escapeHtml(c.name) + "\"><div class=\"info\"><h3 style=\"font-size:17px; margin-bottom:6px;\">" + escapeHtml(c.name) + "</h3><p style=\"font-size:13px; color:var(--muted);\">" + escapeHtml(c.desc) + "</p><p style=\"font-size:12px; color:var(--accent); margin-top:8px;\">" + count + " products →</p></div></div>";
-      }).join("");
-    }
-    function openCategoryView(idx){
-      activeCategoryName = CATEGORIES[idx].name;
+    function showList(catIdx){
+      currentCatIdx = catIdx;
       document.getElementById("cms-shoot-categories").style.display = "none";
-      document.getElementById("ps-catalog-view").style.display = "grid";
       document.getElementById("ps-detail-view").style.display = "none";
-      detailReturnTo = "categories";
-      var catProducts = ALL_PRODUCTS.filter(function(p){ return p.category === activeCategoryName; });
-      document.getElementById("ps-current-cat-title").textContent = activeCategoryName;
-      document.getElementById("ps-current-cat-count").textContent = catProducts.length + " items";
-      document.getElementById("ps-sidebar-list").innerHTML = CATEGORIES.map(function(c, i){
-        return "<li><button type=\"button\" class=\"ps-cat-btn " + (i === idx ? "active" : "") + "\" data-idx=\"" + i + "\">" + escapeHtml(c.name) + "<span style=\"font-size:12px; color:var(--muted);\">" + ALL_PRODUCTS.filter(function(p){ return p.category === c.name; }).length + "</span></button></li>";
+      document.getElementById("ps-catalog-view").style.display = "grid";
+      var list = ALL_PRODUCTS.filter(function(p){ return catIdx < 0 ? true : p.category === CATEGORIES[catIdx].name; });
+      var title = catIdx < 0 ? "All Products" : CATEGORIES[catIdx].name;
+      document.getElementById("ps-current-cat-title").textContent = title;
+      document.getElementById("ps-current-cat-count").textContent = list.length + " items";
+      document.getElementById("ps-sidebar-list").innerHTML = "<li><a href=\"#/cat/-1\" class=\"ps-cat-btn " + (catIdx < 0 ? "active" : "") + "\">All<span style=\"font-size:12px; color:var(--muted);\">" + ALL_PRODUCTS.length + "</span></a></li>" + CATEGORIES.map(function(c, i){
+        return "<li><a href=\"#/cat/" + i + "\" class=\"ps-cat-btn " + (i === catIdx ? "active" : "") + "\">" + escapeHtml(c.name) + "<span style=\"font-size:12px; color:var(--muted);\">" + ALL_PRODUCTS.filter(function(p){ return p.category === c.name; }).length + "</span></a></li>";
       }).join("");
-      document.getElementById("ps-catalog-grid").innerHTML = catProducts.map(function(p){
-        return "<div class=\"shoot-card\" data-id=\"" + escapeHtml(p.id) + "\"><img src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"><div class=\"info\"><h4 style=\"font-size:15px; margin-bottom:4px;\">" + escapeHtml(p.name) + "</h4><p style=\"font-size:12px; color:var(--muted);\">" + escapeHtml(p.summary) + "</p></div></div>";
+      document.getElementById("ps-catalog-grid").innerHTML = list.map(function(p){
+        return "<a class=\"shoot-card\" href=\"#/prod/" + encodeURIComponent(p.id) + "\"><img src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"><div class=\"info\"><h4 style=\"font-size:15px; margin-bottom:4px;\">" + escapeHtml(p.name) + "</h4><p style=\"font-size:12px; color:var(--muted);\">" + escapeHtml(p.summary) + "</p></div></a>";
       }).join("");
     }
-    function switchCategory(idx){ openCategoryView(idx); }
-    function backToSixCategories(){ document.getElementById("cms-shoot-categories").style.display = "grid"; document.getElementById("ps-catalog-view").style.display = "none"; document.getElementById("ps-detail-view").style.display = "none"; }
-    function openProductDetail(prodId, from){
+    function showDetail(prodId){
       var p = ALL_PRODUCTS.find(function(x){ return x.id === prodId; });
-      if(!p) return;
-      detailReturnTo = from;
+      if(!p){ showList(currentCatIdx); return; }
       document.getElementById("cms-shoot-categories").style.display = "none";
       document.getElementById("ps-catalog-view").style.display = "none";
       document.getElementById("ps-detail-view").style.display = "block";
-      var thumbsHtml = p.images.map(function(img, i){ return "<div class=\"ps-thumb " + (i === 0 ? "active" : "") + "\" data-src=\"" + escapeHtml(img) + "\"><img src=\"" + escapeHtml(img) + "\" alt=\"thumb " + i + "\"></div>"; }).join("");
+      var thumbsHtml = p.images.map(function(img, i){ return "<div class=\"ps-thumb " + (i === 0 ? "active" : "") + "\" data-thumb=\"" + escapeHtml(img) + "\"><img src=\"" + escapeHtml(img) + "\" alt=\"thumb " + i + "\"></div>"; }).join("");
       var specsHtml = "";
       if(p.specs){
         if(typeof p.specs === "object"){ specsHtml = "<table class=\"ps-spec-table\"><tbody>" + Object.keys(p.specs).map(function(k){ return "<tr><th>" + escapeHtml(k) + "</th><td>" + escapeHtml(p.specs[k]) + "</td></tr>"; }).join("") + "</tbody></table>"; }
         else { specsHtml = "<p style=\"margin-top:14px; color:#374151;\">" + escapeHtml(p.specs) + "</p>"; }
       }
-      document.getElementById("ps-detail-body").innerHTML = "<div class=\"ps-detail-grid\"><div><div class=\"zoom-wrap\"><img id=\"ps-main-img\" src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"></div><div class=\"ps-gallery-thumbs\">" + thumbsHtml + "</div><div class=\"zoom-controls\"><button type=\"button\" onclick=\"zoomDetail(0.2)\">放大</button><button type=\"button\" onclick=\"zoomDetail(-0.2)\">缩小</button><button type=\"button\" onclick=\"zoomDetail(0)\">重置</button></div></div><div><h2 style=\"font-size:24px; margin-bottom:10px;\">" + escapeHtml(p.name) + "</h2>" + (p.sku ? "<p style=\"font-size:13px; color:var(--muted); margin-bottom:10px;\">SKU: " + escapeHtml(p.sku) + "</p>" : "") + "<p style=\"font-size:14px; color:var(--accent); font-weight:600; margin-bottom:14px;\">" + escapeHtml(p.category) + "</p><p style=\"font-size:15px; color:#374151; margin-bottom:14px;\">" + escapeHtml(p.summary) + "</p>" + specsHtml + "<button type=\"button\" class=\"btn\" style=\"margin-top:18px;\" onclick=\"openInquiryModal()\">Inquiry This Product</button></div></div>";
+      document.getElementById("ps-detail-body").innerHTML = "<div class=\"ps-detail-grid\"><div><div class=\"zoom-wrap\"><img id=\"ps-main-img\" src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"></div><div class=\"ps-gallery-thumbs\">" + thumbsHtml + "</div><div class=\"zoom-controls\"><button type=\"button\" data-zoom=\"0.2\">放大</button><button type=\"button\" data-zoom=\"-0.2\">缩小</button><button type=\"button\" data-zoom=\"0\">重置</button></div></div><div><h2 style=\"font-size:24px; margin-bottom:10px;\">" + escapeHtml(p.name) + "</h2>" + (p.sku ? "<p style=\"font-size:13px; color:var(--muted); margin-bottom:10px;\">SKU: " + escapeHtml(p.sku) + "</p>" : "") + "<p style=\"font-size:14px; color:var(--accent); font-weight:600; margin-bottom:14px;\">" + escapeHtml(p.category) + "</p><p style=\"font-size:15px; color:#374151; margin-bottom:14px;\">" + escapeHtml(p.summary) + "</p>" + specsHtml + "<button type=\"button\" class=\"btn\" style=\"margin-top:18px;\" data-act=\"inq\">Inquiry This Product</button></div></div>";
       currentDetailZoom = 1; applyDetailZoom();
+      document.getElementById("product-shoot").scrollIntoView({ behavior:"smooth" });
+    }
+    function route(){
+      var h = location.hash || "";
+      if(h.indexOf("#/prod/") === 0){ showDetail(decodeURIComponent(h.slice(7))); }
+      else if(h.indexOf("#/cat/") === 0){ showList(parseInt(h.slice(6), 10)); }
+      else { showList(-1); }
     }
     function switchDetailImage(thumbEl, src){
       document.querySelectorAll(".ps-thumb").forEach(function(t){ t.classList.remove("active"); });
@@ -351,7 +357,6 @@
     }
     function zoomDetail(delta){ if(delta === 0) currentDetailZoom = 1; else currentDetailZoom = Math.max(0.5, Math.min(3, currentDetailZoom + delta)); applyDetailZoom(); }
     function applyDetailZoom(){ var img = document.getElementById("ps-main-img"); if(!img) return; img.style.transform = "scale(" + currentDetailZoom + ")"; img.style.transformOrigin = "center center"; img.classList.toggle("zoomed", currentDetailZoom > 1); }
-    function backFromDetail(){ document.getElementById("ps-detail-view").style.display = "none"; if(detailReturnTo === "catalog") document.getElementById("ps-catalog-view").style.display = "grid"; else document.getElementById("cms-shoot-categories").style.display = "grid"; }
     function showSlide(n){
       var slides = document.querySelectorAll("#cms-slides .slide");
       var dots = document.querySelectorAll("#cms-dots button");
@@ -363,23 +368,31 @@
     function moveSlide(step){ showSlide(slideIndex + step); startSlideTimer(); }
     function goSlide(idx){ showSlide(idx); startSlideTimer(); }
     function startSlideTimer(){ if(slideTimer) clearInterval(slideTimer); slideTimer = setInterval(function(){ showSlide(slideIndex + 1); }, 5000); }
-    function openShootModal(imgUrl){ document.getElementById("shootModalContent").innerHTML = "<div class=\"zoom-wrap\"><img src=\"" + escapeHtml(imgUrl) + "\" style=\"max-height:70vh;\"></div>"; document.getElementById("shootModal").classList.add("open"); }
-    function closeShootModal(){ document.getElementById("shootModal").classList.remove("open"); }
     function openInquiryModal(){ document.getElementById("inquiryModal").classList.add("open"); }
     function closeInquiryModal(){ document.getElementById("inquiryModal").classList.remove("open"); }
+    function closeShootModal(){ document.getElementById("shootModal").classList.remove("open"); }
     document.addEventListener("click", function(e){
       var t = e.target;
-      var card = t.closest ? t.closest("#cms-latest-products .card") : null;
-      if(card){ openProductDetail(card.getAttribute("data-id"), "latest"); return; }
-      var shoot = t.closest ? t.closest("#cms-shoot-categories .shoot-card") : null;
-      if(shoot){ openCategoryView(parseInt(shoot.getAttribute("data-idx"), 10)); return; }
-      var catItem = t.closest ? t.closest("#ps-catalog-grid .shoot-card") : null;
-      if(catItem){ openProductDetail(catItem.getAttribute("data-id"), "catalog"); return; }
-      var catBtn = t.closest ? t.closest("#ps-sidebar-list .ps-cat-btn") : null;
-      if(catBtn){ switchCategory(parseInt(catBtn.getAttribute("data-idx"), 10)); return; }
-      var thumb = t.closest ? t.closest(".ps-thumb") : null;
-      if(thumb){ switchDetailImage(thumb, thumb.getAttribute("data-src")); return; }
+      var act = t.closest ? t.closest("[data-act]") : null;
+      if(act){
+        var a = act.getAttribute("data-act");
+        if(a === "prev"){ moveSlide(-1); return; }
+        if(a === "next"){ moveSlide(1); return; }
+        if(a === "all"){ location.hash = "#/cat/-1"; return; }
+        if(a === "back"){ location.hash = currentCatIdx >= 0 ? ("#/cat/" + currentCatIdx) : "#/cat/-1"; return; }
+        if(a === "inq"){ openInquiryModal(); return; }
+        if(a === "closeshoot"){ closeShootModal(); return; }
+        if(a === "closeinq"){ closeInquiryModal(); return; }
+        if(a === "closebg"){ if(e.target === act){ if(act.id === "shootModal") closeShootModal(); else closeInquiryModal(); } return; }
+      }
+      var sd = t.closest ? t.closest("[data-slide]") : null;
+      if(sd){ goSlide(parseInt(sd.getAttribute("data-slide"), 10)); return; }
+      var zm = t.closest ? t.closest("[data-zoom]") : null;
+      if(zm){ zoomDetail(parseFloat(zm.getAttribute("data-zoom"))); return; }
+      var th = t.closest ? t.closest("[data-thumb]") : null;
+      if(th){ switchDetailImage(th, th.getAttribute("data-thumb")); return; }
     });
+    window.addEventListener("hashchange", route);
     document.getElementById("inquiryForm").addEventListener("submit", function(e){
       e.preventDefault();
       var fd = new FormData(e.target);
@@ -390,5 +403,6 @@
     });
     loadBothJsons();
   </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7c1d1fa8545747c9995fa237aff0e2e2","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

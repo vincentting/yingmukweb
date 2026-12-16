@@ -40,6 +40,37 @@
         }
       ],
       "description": "cute,DIY,various"
+    },
+    {
+      "id": "prod_1797405381730",
+      "name": "silicon bag",
+      "category_name": "bags",
+      "cover": "/images/img_1797405277758_0_H0bcdae10bdff4fecbbf5e55e64b0fc4dP.jpg",
+      "gallery": [
+        "/images/img_1797405282140_1_H544dce0cfa044959ab29b64bd57e75e0T.jpg",
+        "/images/img_1797405285487_2_Hef576f61014d40718aeb3b60a7330203X.jpg",
+        "/images/img_1797405289016_3_Hf8186875c5044529a9c476f7f8e20626N.jpg",
+        "/images/img_1797405291840_4_H8503dee8f9494f84a0cde81079c6390dL.jpg",
+        "/images/img_1797405294734_5_He45eed68b45240cf84665c43d02aaedaB.jpg",
+        "/images/img_1797405297593_6_H037dc40a4fe340c4ac5220d9d03513f2Q.jpg",
+        "/images/img_1797405302065_7_H422f9530ea27406ea5bc171385997ce5Q.jpg"
+      ],
+      "summary": "Silicon Diy bag",
+      "sku": "SD2070",
+      "sort_order": 2,
+      "is_latest": false,
+      "price": "7~9",
+      "moq": "500",
+      "lead_time": "20",
+      "supply_ability": "10000",
+      "package_info": "240pcs/ctn",
+      "attributes": [
+        {
+          "k": "material",
+          "v": "silicon"
+        }
+      ],
+      "description": "coloful"
     }
   ]
 }

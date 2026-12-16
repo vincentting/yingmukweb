@@ -1,3 +1,45 @@
 {
-  "products": []
+  "products": [
+    {
+      "id": "prod_1797402936410",
+      "name": "Shoes charm",
+      "category_name": "crocs",
+      "cover": "/images/img_1797402772371_0______20260622151741_168_22.jpg",
+      "gallery": [
+        "/images/img_1797402775749_1______20260622151745_173_22.jpg",
+        "/images/img_1797402778933_2______20260622151738_164_22.jpg",
+        "/images/img_1797402782124_3______20260622151738_165_22.jpg",
+        "/images/img_1797402785382_4______20260622151740_167_22.jpg",
+        "/images/img_1797402788457_5______20260622151742_169_22.jpg",
+        "/images/img_1797402791245_6______20260622151743_170_22.jpg",
+        "/images/img_1797402794095_7______20260622151743_171_22.jpg",
+        "/images/img_1797402797083_8______20260622151744_172_22.jpg",
+        "/images/img_1797402800774_9______20260622150701_150_22.jpg"
+      ],
+      "summary": "fashion",
+      "sku": "SK1041",
+      "sort_order": 1,
+      "is_latest": true,
+      "price": "0.20~0.25",
+      "moq": "500",
+      "lead_time": "7-15days",
+      "supply_ability": "5000000per month",
+      "package_info": "sealed bag/card/box",
+      "attributes": [
+        {
+          "k": "Materials",
+          "v": "Resin"
+        },
+        {
+          "k": "Style",
+          "v": "Fashion"
+        },
+        {
+          "k": "Size",
+          "v": "2.5~3cm"
+        }
+      ],
+      "description": "cute,DIY,various"
+    }
+  ]
 }

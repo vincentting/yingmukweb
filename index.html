@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +59,7 @@ section.block { padding:56px 0; }
 @media (max-width:960px){ .ps-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:580px){ .ps-grid{ grid-template-columns:1fr; } }
 
-/* 详情页样式 (阿里风格) */
+/* Detail Page Styles */
 .detail-container { background:#fff; border:1px solid var(--border); border-radius:12px; padding:30px; margin-top:20px; }
 .detail-top { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:40px; }
 @media (max-width:800px){ .detail-top{ grid-template-columns:1fr; } }
@@ -70,12 +70,13 @@ section.block { padding:56px 0; }
 .detail-thumb { width:60px; height:60px; object-fit:cover; border-radius:6px; border:2px solid transparent; cursor:pointer; }
 .detail-thumb.active { border-color:var(--accent); }
 .zoom-controls { margin-top:10px; display:flex; gap:10px; }
-.zoom-controls button { padding:5px 12px; border:1px solid var(--border); background:#fff; border-radius:4px; cursor:pointer; }
+.zoom-controls button { padding:6px 14px; border:1px solid var(--border); background:#fff; border-radius:4px; cursor:pointer; font-size:13px; color:var(--text); display:flex; align-items:center; gap:5px; }
+.zoom-controls button:hover { background:#f3f4f6; }
 .detail-info h1 { font-size:28px; margin-bottom:10px; color:#111827; }
 .detail-price { font-size:24px; color:var(--accent); font-weight:700; margin:15px 0; }
 .detail-meta-table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
 .detail-meta-table td { padding:8px 0; border-bottom:1px solid #f3f4f6; }
-.detail-meta-table td:first-child { color:var(--muted); width:120px; }
+.detail-meta-table td:first-child { color:var(--muted); width:120px; font-weight:600; }
 .detail-desc-short { font-size:15px; color:#4b5563; margin-bottom:20px; line-height:1.6; }
 .detail-tabs { border-top:1px solid var(--border); padding-top:30px; }
 .tab-nav { display:flex; gap:20px; border-bottom:2px solid var(--border); margin-bottom:20px; }
@@ -86,6 +87,10 @@ section.block { padding:56px 0; }
 .attr-table { width:100%; border-collapse:collapse; margin-top:10px; }
 .attr-table th, .attr-table td { border:1px solid var(--border); padding:12px; text-align:left; }
 .attr-table th { width:30%; background:#f9fafb; color:#374151; font-weight:600; }
+/* Description 里的图片网格 */
+.desc-img-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:15px; margin-top:20px; }
+@media (max-width:768px){ .desc-img-grid{ grid-template-columns:repeat(2, 1fr); } }
+.desc-img-grid img { width:100%; height:200px; object-fit:cover; border-radius:8px; border:1px solid var(--border); }
 .recommended-section { margin-top:50px; }
 .recommended-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
 @media (max-width:900px){ .recommended-grid{ grid-template-columns:repeat(2, 1fr); } }
@@ -230,6 +235,10 @@ function showDetail(id){
   
   var thumbs=p.images.map(function(img,i){ return "<img class=\"detail-thumb "+(i===0?"active":"")+"\" src=\""+esc(img)+"\" onclick=\"switchImg(this,'"+esc(img)+"')\">"; }).join("");
   var attrsHtml=p.attributes.length?"<table class=\"attr-table\"><tbody>"+p.attributes.map(function(a){return "<tr><th>"+esc(a.k)+"</th><td>"+esc(a.v)+"</td></tr>";}).join("")+"</tbody></table>":"<p>No specific attributes.</p>";
+  
+  // Description 里的图片网格
+  var descImgsHtml = p.images.length > 1 ? "<h4 style=\"margin-top:30px; margin-bottom:15px;\">Product Images</h4><div class=\"desc-img-grid\">"+p.images.map(function(img){return "<img src=\""+esc(img)+"\">";}).join("")+"</div>" : "";
+  
   var recs = ALL_PRODUCTS.filter(function(x){ return x.id !== p.id && (x.category === p.category || x.is_latest); }).slice(0,4);
   var recHtml = recs.length ? "<div class=\"recommended-section\"><h3 class=\"block-title\">Recommended Products</h3><div class=\"recommended-grid\">"+recs.map(function(r){return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px;\">"+esc(r.name)+"</h4><p style=\"color:var(--accent); font-size:13px;\">"+esc(r.price)+"</p></div></div>";}).join("")+"</div></div>" : "";
 
@@ -240,9 +249,9 @@ function showDetail(id){
           <img id="ps-main-img" class="detail-main-img" src="${esc(p.cover)}" onclick="toggleZoom(this)">
           <div class="detail-thumbs">${thumbs}</div>
           <div class="zoom-controls">
-            <button onclick="doZoom(0.2)">🔍 放大</button>
-            <button onclick="doZoom(-0.2)">🔍 缩小</button>
-            <button onclick="doZoom(0)">↺ 重置</button>
+            <button onclick="doZoom(0.2)">🔍 Zoom In</button>
+            <button onclick="doZoom(-0.2)">🔍 Zoom Out</button>
+            <button onclick="doZoom(0)">↺ Reset</button>
           </div>
         </div>
         <div class="detail-info">
@@ -264,7 +273,10 @@ function showDetail(id){
           <div class="tab-btn" onclick="switchTab('attr', this)">Specifications</div>
           <div class="tab-btn" onclick="switchTab('pack', this)">Packaging & Delivery</div>
         </div>
-        <div id="tab-desc" class="tab-content active"><p style="white-space:pre-wrap; line-height:1.8;">${esc(p.description||p.summary)}</p></div>
+        <div id="tab-desc" class="tab-content active">
+          <p style="white-space:pre-wrap; line-height:1.8;">${esc(p.description||p.summary)}</p>
+          ${descImgsHtml}
+        </div>
         <div id="tab-attr" class="tab-content">${attrsHtml}</div>
         <div id="tab-pack" class="tab-content">
           <table class="attr-table">

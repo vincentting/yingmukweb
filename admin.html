@@ -50,13 +50,12 @@ header h1{font-size:20px;color:#111827}
 <body>
 <div class="container">
 <header>
-<h1>🎨 产品管理后台 Pro</h1>
+<h1>🎨 产品管理后台 Pro (批量上传版)</h1>
 <div>
 <button class="btn btn-secondary" onclick="loadFromGitHub()">🔄 从网站加载数据</button>
 </div>
 </header>
 
-<!-- 设置区 (首次使用) -->
 <div class="section" id="settingsSection">
 <h2>⚙️ GitHub 连接设置</h2>
 <div class="grid3">
@@ -69,7 +68,6 @@ header h1{font-size:20px;color:#111827}
 <div class="status-box" id="setStatus"></div>
 </div>
 
-<!-- 产品列表区 -->
 <div class="section">
 <h2>📦 产品列表</h2>
 <div style="margin-bottom:20px">
@@ -81,7 +79,6 @@ header h1{font-size:20px;color:#111827}
 </div>
 </div>
 
-<!-- 编辑弹窗 -->
 <div class="modal" id="productModal">
 <div class="modal-content">
 <div class="modal-header">
@@ -91,16 +88,14 @@ header h1{font-size:20px;color:#111827}
 <form id="pForm" onsubmit="return false;">
 <input type="hidden" id="pId">
   
-  <!-- 1. 基础信息 -->
   <h4 style="margin-bottom:12px;color:#e11d48">1. 基础信息</h4>
   <div class="grid2">
     <div class="form-group"><label>产品标题 (Name) *</label><input type="text" id="pName" required></div>
-    <div class="form-group"><label>分类 (Category) *</label><input type="text" id="pCat" required placeholder="如 rings, charms"><div class="hint">填相同的名字会自动归类</div></div>
+    <div class="form-group"><label>分类 (Category) *</label><input type="text" id="pCat" required placeholder="如 rings, charms"></div>
   </div>
   <div class="form-group"><label>短描述 (Summary)</label><input type="text" id="pSummary" placeholder="显示在列表页的一句话介绍"></div>
   
-  <!-- 2. 交易信息 -->
-  <h4 style="margin:20px 0 12px;color:#e11d48">2. 交易信息 (仿阿里)</h4>
+  <h4 style="margin:20px 0 12px;color:#e11d48">2. 交易信息</h4>
   <div class="grid3">
     <div class="form-group"><label>价格范围 (Price)</label><input type="text" id="pPrice" placeholder="CN¥0.50 - CN¥0.80"></div>
     <div class="form-group"><label>最小起订量 (MOQ)</label><input type="text" id="pMoq" placeholder="10 pieces"></div>
@@ -108,12 +103,11 @@ header h1{font-size:20px;color:#111827}
   </div>
   <div class="grid2">
     <div class="form-group"><label>包装信息 (Package)</label><input type="text" id="pPackage" placeholder="100pcs/box"></div>
-    <div class="form-group"><label>优先级 (Sort Order)</label><input type="number" id="pSort" value="999"><div class="hint">越小越靠前，1-3 上首页</div></div>
+    <div class="form-group"><label>优先级 (Sort Order)</label><input type="number" id="pSort" value="999"></div>
   </div>
   <div class="form-group"><label><input type="checkbox" id="pLatest"> 设为首页推荐 (Latest Products)</label></div>
 
-  <!-- 3. 图片 -->
-  <h4 style="margin:20px 0 12px;color:#e11d48">3. 图片</h4>
+  <h4 style="margin:20px 0 12px;color:#e11d48">3. 图片 (支持批量选择)</h4>
   <div class="form-group">
     <label>主图 (Cover) *</label>
     <div style="display:flex;gap:10px">
@@ -124,20 +118,21 @@ header h1{font-size:20px;color:#111827}
   <div class="form-group">
     <label>相册/推荐图 (Gallery)</label>
     <div id="galleryList"></div>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="addGalleryRow()">+ 添加图片行</button>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="triggerUploadGallery()">上传新图并添加</button>
-    <input type="file" id="galleryUploadInput" style="display:none" onchange="handleGalleryUpload(this)">
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="addGalleryRow()">+ 手动添加链接</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="triggerUploadGallery()">📤 批量上传图片</button>
+    </div>
+    <input type="file" id="galleryUploadInput" multiple accept="image/*" style="display:none" onchange="handleGalleryUpload(this)">
+    <p class="hint">点"批量上传图片"可以一次选多张，会自动排队上传。</p>
   </div>
 
-  <!-- 4. 详细属性 -->
   <h4 style="margin:20px 0 12px;color:#e11d48">4. 详细属性 (Attributes)</h4>
   <div id="attrList"></div>
   <button type="button" class="btn btn-secondary btn-sm" onclick="addAttrRow()">+ 添加属性行 (如 Material: PVC)</button>
 
-  <!-- 5. 长描述 -->
   <h4 style="margin:20px 0 12px;color:#e11d48">5. 详细描述 (Description)</h4>
   <div class="form-group">
-    <textarea id="pDesc" rows="6" placeholder="产品的详细介绍，支持换行..."></textarea>
+    <textarea id="pDesc" rows="6" placeholder="产品的详细介绍..."></textarea>
   </div>
 
   <div style="margin-top:30px;display:flex;gap:10px;justify-content:flex-end">
@@ -154,7 +149,7 @@ header h1{font-size:20px;color:#111827}
 <script>
 var products = [];
 var GITHUB_API = "https://api.github.com";
-var currentGallery = []; // 临时存储当前编辑产品的 gallery
+var currentGallery = []; 
 
 function getSettings(){
   return {
@@ -181,35 +176,53 @@ function ghHeaders(){ return { "Authorization":"token "+getSettings().token, "Ac
 function showStatus(id, cls, msg){ var el=document.getElementById(id); el.className="status-box "+cls; el.textContent=msg; }
 function utf8ToBase64(str){ var bytes = new TextEncoder().encode(str); var bin = ""; bytes.forEach(function(b){ bin += String.fromCharCode(b); }); return btoa(bin); }
 
-async function ghGetFile(path){
+// 修复 409 的核心：获取最新 SHA
+async function getLatestSha(path){
   var s = getSettings();
-  var r = await fetch(GITHUB_API+"/repos/"+s.owner+"/"+s.repo+"/contents/"+path+"?ref="+s.branch, { headers: ghHeaders() });
-  if(r.status === 404) return { exists:false };
-  if(!r.ok) throw new Error("HTTP "+r.status);
-  var j = await r.json();
-  return { exists:true, sha:j.sha, text:decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))) };
+  var url = GITHUB_API+"/repos/"+s.owner+"/"+s.repo+"/contents/"+path+"?ref="+s.branch;
+  var r = await fetch(url, { headers: ghHeaders() });
+  if(r.ok){ var j = await r.json(); return j.sha; }
+  return null;
 }
+
+// 修复 409 的核心：写入文件（带自动重试）
 async function ghPutFile(path, contentStr, message){
   var s = getSettings();
   var url = GITHUB_API+"/repos/"+s.owner+"/"+s.repo+"/contents/"+path;
-  var sha = null;
-  var g = await fetch(url+"?ref="+s.branch, { headers: ghHeaders() });
-  if(g.ok){ var gj = await g.json(); sha = gj.sha; }
   var body = { message: message, content: utf8ToBase64(contentStr), branch: s.branch };
+  
+  // 第一次尝试
+  var sha = await getLatestSha(path);
   if(sha) body.sha = sha;
+  
   var r = await fetch(url, { method:"PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+  
+  // 如果遇到 409 冲突，重新获取 SHA 再试一次
+  if(r.status === 409) {
+    console.log("遇到冲突，重试中...");
+    var newSha = await getLatestSha(path);
+    if(newSha) body.sha = newSha;
+    r = await fetch(url, { method:"PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+  }
+  
   if(!r.ok) throw new Error("写入失败 HTTP "+r.status);
+  return true;
 }
+
 async function ghPutBinary(path, base64, message){
   var s = getSettings();
   var url = GITHUB_API+"/repos/"+s.owner+"/"+s.repo+"/contents/"+path;
-  var sha = null;
-  var g = await fetch(url+"?ref="+s.branch, { headers: ghHeaders() });
-  if(g.ok){ var gj = await g.json(); sha = gj.sha; }
   var body = { message: message, content: base64, branch: s.branch };
+  var sha = await getLatestSha(path);
   if(sha) body.sha = sha;
   var r = await fetch(url, { method:"PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+  if(r.status === 409) { // 图片上传也可能冲突
+    var newSha = await getLatestSha(path);
+    if(newSha) body.sha = newSha;
+    r = await fetch(url, { method:"PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+  }
   if(!r.ok) throw new Error("上传失败 HTTP "+r.status);
+  return true;
 }
 
 async function testToken(){
@@ -217,7 +230,7 @@ async function testToken(){
   try{
     showStatus("setStatus","info","测试中...");
     var r = await fetch(GITHUB_API+"/repos/"+getSettings().owner+"/"+getSettings().repo, { headers: ghHeaders() });
-    showStatus("setStatus", r.ok?"ok":"err", r.ok?"✓ 连接成功":"✗ 失败");
+    showStatus("setStatus", r.ok?"ok":"err", r.ok?"✓ 连接成功":"✗ 失败 HTTP "+r.status);
   }catch(e){ showStatus("setStatus","err",e.message); }
 }
 
@@ -225,9 +238,12 @@ async function loadFromGitHub(){
   if(!getSettings().token){ showStatus("syncStatus","err","先填 Token"); return; }
   try{
     showStatus("syncStatus","info","加载中...");
-    var dj = await ghGetFile("data.json").catch(()=>({exists:false}));
-    var dataObj = dj.exists ? JSON.parse(dj.text) : {};
-    // 简单映射，把旧数据读出来
+    var dj = await fetch(GITHUB_API+"/repos/"+getSettings().owner+"/"+getSettings().repo+"/contents/data.json?ref=main", { headers: ghHeaders() });
+    if(!dj.ok) throw new Error("读取 data.json 失败");
+    var j = await dj.json();
+    var text = decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));
+    var dataObj = JSON.parse(text);
+    
     products = (dataObj.products || []).map(function(p){
       return {
         id: p.id || Date.now().toString(),
@@ -244,14 +260,13 @@ async function loadFromGitHub(){
 
 function renderList(){
   var list = document.getElementById("productList");
-  if(!products.length){ list.innerHTML="<p class='hint'>暂无产品</p>"; return; }
+  if(!products.length){ list.innerHTML="<p class='hint' style='padding:20px;text-align:center'>暂无产品，请点击上方"添加新产品"</p>"; return; }
   list.innerHTML = products.map(function(p,i){
     return "<div class='product-item'>"
       + "<img src='"+(p.cover||"")+"' onerror='this.style.visibility=hidden'>"
       + "<div class='product-item-info'>"
-      + "<h3>"+esc(p.name)+" <span class='tag'>"+esc(p.category_name)+"</span>" + (p.is_latest?"<span class='tag' style='background:#fee2e2;color:#991b1b'>首页推荐</span>":"") + "</h3>"
+      + "<h3>"+esc(p.name)+" <span class='tag'>"+esc(p.category_name)+"</span>" + (p.is_latest?"<span class='tag' style='background:#fee2e2;color:#991b1b'>首页</span>":"") + "</h3>"
       + "<p>价格: "+esc(p.price||"-")+" | MOQ: "+esc(p.moq||"-")+"</p>"
-      + "<p>"+esc(p.summary||"")+"</p>"
       + "</div>"
       + "<div><button class='btn btn-secondary btn-sm' onclick='openModal("+i+")'>编辑</button> <button class='btn btn-danger btn-sm' onclick='delProd("+i+")'>删除</button></div>"
       + "</div>";
@@ -275,11 +290,9 @@ function openModal(idx){
   document.getElementById("pCover").value = p?p.cover:"";
   document.getElementById("pDesc").value = p?p.description:"";
   
-  // 渲染 Gallery
   currentGallery = p ? (p.gallery||[]) : [];
   renderGalleryInputs();
   
-  // 渲染 Attributes
   var attrs = p ? (p.attributes||[]) : [];
   renderAttrInputs(attrs);
   
@@ -292,25 +305,47 @@ function renderGalleryInputs(){
   var html = currentGallery.map(function(url, i){
     return "<div class='dynamic-row'><input type='text' value='"+url+"' onchange='currentGallery["+i+"]=this.value'><button type='button' class='btn btn-danger btn-sm' onclick='currentGallery.splice("+i+",1);renderGalleryInputs()'>删除</button></div>";
   }).join("");
-  document.getElementById("galleryList").innerHTML = html;
+  document.getElementById("galleryList").innerHTML = html || "<p class='hint'>暂无图片</p>";
 }
 function addGalleryRow(){ currentGallery.push(""); renderGalleryInputs(); }
 function triggerUploadGallery(){ document.getElementById("galleryUploadInput").click(); }
+
+// 修复：批量上传逻辑
 function handleGalleryUpload(input){
-  var file = input.files[0]; if(!file) return;
-  var reader = new FileReader();
-  reader.onload = async function(){
-    try{
-      showStatus("modalStatus","info","上传中...");
-      var b64 = reader.result.split(",")[1];
-      var name = "img_"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9.]/g,"_");
-      await ghPutBinary("images/"+name, b64, "upload");
-      currentGallery.push("/images/"+name);
-      renderGalleryInputs();
-      showStatus("modalStatus","ok","✓ 上传成功");
-    }catch(e){ showStatus("modalStatus","err",e.message); }
-  };
-  reader.readAsDataURL(file);
+  var files = input.files;
+  if(!files.length) return;
+  var total = files.length;
+  var index = 0;
+  
+  showStatus("modalStatus", "info", "准备上传 "+total+" 张图片...");
+  
+  function uploadNext(){
+    if(index >= total) {
+      showStatus("modalStatus", "ok", "✓ 全部上传完成！");
+      input.value = ""; // 重置，允许下次选同名文件
+      return;
+    }
+    var file = files[index];
+    showStatus("modalStatus", "info", "正在上传... ("+(index+1)+"/"+total+") "+file.name);
+    
+    var reader = new FileReader();
+    reader.onload = async function(){
+      try{
+        var b64 = reader.result.split(",")[1];
+        var name = "img_"+Date.now()+"_"+index+"_"+file.name.replace(/[^a-zA-Z0-9.]/g,"_");
+        await ghPutBinary("images/"+name, b64, "upload");
+        currentGallery.push("/images/"+name);
+        renderGalleryInputs();
+        index++;
+        uploadNext(); // 递归传下一张
+      }catch(e){ 
+        showStatus("modalStatus", "err", "✗ "+file.name+" 失败: "+e.message); 
+        index++; uploadNext(); // 失败也继续传下一张
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+  uploadNext();
 }
 
 function renderAttrInputs(list){
@@ -322,7 +357,7 @@ function renderAttrInputs(list){
 function addAttrRow(){
   var div = document.createElement("div");
   div.className = "dynamic-row";
-  div.innerHTML = "<input type='text' placeholder='Key (如 Material)' id='attr_new_k'><input type='text' placeholder='Value (如 PVC)' id='attr_new_v'><button type='button' class='btn btn-danger btn-sm' onclick='this.parentElement.remove()'>删除</button>";
+  div.innerHTML = "<input type='text' placeholder='Key' id='attr_new_k'><input type='text' placeholder='Value' id='attr_new_v'><button type='button' class='btn btn-danger btn-sm' onclick='this.parentElement.remove()'>删除</button>";
   document.getElementById("attrList").appendChild(div);
 }
 
@@ -332,12 +367,12 @@ function handleMainUpload(input, targetId){
   var reader = new FileReader();
   reader.onload = async function(){
     try{
-      showStatus("modalStatus","info","上传中...");
+      showStatus("modalStatus","info","上传主图中...");
       var b64 = reader.result.split(",")[1];
       var name = "main_"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9.]/g,"_");
       await ghPutBinary("images/"+name, b64, "upload");
       document.getElementById(targetId).value = "/images/"+name;
-      showStatus("modalStatus","ok","✓ 上传成功");
+      showStatus("modalStatus","ok","✓ 主图上传成功");
     }catch(e){ showStatus("modalStatus","err",e.message); }
   };
   reader.readAsDataURL(file);
@@ -348,15 +383,13 @@ function saveProduct(){
   var cat = document.getElementById("pCat").value.trim();
   if(!name || !cat){ showStatus("modalStatus","err","标题和分类必填"); return; }
   
-  // 收集属性
   var attrs = [];
   document.querySelectorAll("#attrList .dynamic-row").forEach(function(row){
-    var k = row.querySelector("input[placeholder*='Key']").value.trim();
-    var v = row.querySelector("input[placeholder*='Value']").value.trim();
+    var inputs = row.querySelectorAll("input");
+    var k = inputs[0].value.trim(); var v = inputs[1].value.trim();
     if(k) attrs.push({k:k, v:v});
   });
   
-  // 收集 Gallery (从 input 值更新 currentGallery)
   var galleryInputs = document.querySelectorAll("#galleryList input");
   var finalGallery = [];
   galleryInputs.forEach(function(inp){ if(inp.value.trim()) finalGallery.push(inp.value.trim()); });
@@ -390,9 +423,16 @@ function delProd(i){ if(confirm("确定删除?")){ products.splice(i,1); renderL
 
 async function syncToGitHub(){
   if(!getSettings().token){ showStatus("syncStatus","err","先填 Token"); return; }
+  
+  // 防呆：如果列表为空，确认是否要清空网站
+  if(products.length === 0) {
+    if(!confirm("⚠️ 警告：当前产品列表为空！\n\n点击确定将会把网站的产品数据清空（变成 0 个产品）。\n\n如果你只是还没加载数据，请先点'从网站加载数据'。\n\n确定要清空吗？")) {
+      return;
+    }
+  }
+
   try{
-    showStatus("syncStatus","info","正在同步到 GitHub...");
-    // 只保留需要的字段，清理数据
+    showStatus("syncStatus","info","正在同步 "+products.length+" 个产品到 GitHub...");
     var cleanProducts = products.map(function(p){
       return {
         name:p.name, category_name:p.category_name, cover:p.cover, gallery:p.gallery,
@@ -404,11 +444,13 @@ async function syncToGitHub(){
     var json = { products: cleanProducts };
     await ghPutFile("data.json", JSON.stringify(json,null,2), "Update products via Admin Pro");
     
-    // 清理 site.json 里的旧产品数据防冲突
+    // 清理 site.json
     try{
-      var sj = await ghGetFile("data/site.json");
-      if(sj.exists){
-        var sObj = JSON.parse(sj.text);
+      var sj = await fetch(GITHUB_API+"/repos/"+getSettings().owner+"/"+getSettings().repo+"/contents/data/site.json?ref=main", { headers: ghHeaders() });
+      if(sj.ok){
+        var sjData = await sj.json();
+        var sText = decodeURIComponent(escape(atob(sjData.content.replace(/\n/g,""))));
+        var sObj = JSON.parse(sText);
         sObj.latest_products = []; sObj.product_shoot_categories = [];
         await ghPutFile("data/site.json", JSON.stringify(sObj,null,2), "Clean up");
       }

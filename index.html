@@ -28,7 +28,8 @@ nav.main-nav a:hover { background:var(--accent); color:#fff; }
 .slide.active { display:block; }
 .slide img { width:100%; height:500px; object-fit:cover; }
 @media (max-width:600px){ .slide img{ height:320px; } }
-.slide-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:24px; background:linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)); }
+/* 修复：去掉蒙版，让横幅变亮 */
+.slide-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:24px; background:transparent; }
 .slide-caption h2 { font-size:40px; margin-bottom:10px; text-shadow:2px 2px 6px rgba(0,0,0,0.8); }
 .slide-caption p { font-size:18px; max-width:680px; margin-bottom:18px; text-shadow:1px 1px 4px rgba(0,0,0,0.8); }
 .btn { display:inline-block; padding:11px 24px; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; border:none; cursor:pointer; }
@@ -231,6 +232,10 @@ Promise.all([
 ]).then(function(res){
   var data=res[0]||{}, site=res[1]||{};
   SITE_INFO = site;
+  // 调试：在控制台输出 news 数据，方便排查
+  console.log("site.news 数据:", site.news);
+  console.log("site.news_list 数据:", site.news_list);
+  
   var cmsCats = site.product_shoot_categories || [];
   CATEGORIES = cmsCats.map(function(c){ return { name: c.category_name, desc: c.category_desc||"", cover: fixImg(c.category_image||""), count: 0 }; });
   ALL_PRODUCTS=(data.products||[]).map(function(p,i){
@@ -248,7 +253,7 @@ function renderSite(site){
   document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   var logoHtml = site.logo_image ? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
   document.getElementById("cms-logo").innerHTML = "<a href=\"javascript:goHome()\">"+logoHtml+"</a>";
-  var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"Products",url:"#products"},{label:"Product Show",url:"#product-shoot"},{label:"About Us",url:"#about"},{label:"News",url:"#news"},{label:"Contact",url:"#contact"}];
+  var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"About Us",url:"#about"},{label:"Products",url:"#products"},{label:"News",url:"#news"},{label:"Contact",url:"#contact"}];
   var navHtml = nav.map(function(n){
     var label=n.label, url=n.url||"#";
     if(label==="Home" || url==="#home") return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
@@ -261,10 +266,20 @@ function renderSite(site){
     document.getElementById("cms-dots").innerHTML=slides.map(function(_,i){ return "<button type=\"button\" class=\""+(i===0?"active":"")+"\" onclick=\"goSlide("+i+")\"></button>"; }).join("");
     startSlideTimer();
   } else { document.getElementById("hero-slider").style.display="none"; }
-  // 渲染 About Us
   if(site.about){ document.getElementById("cms-about-title").textContent=site.about.title||"About Us"; document.getElementById("cms-about-content").textContent=site.about.content||""; }
-  // 渲染 News
-  document.getElementById("cms-news").innerHTML=(site.news||[]).map(function(n){return "<div class=\"card\"><img src=\""+fixImg(n.image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(n.date||"")+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(n.title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(n.summary||"")+"</p></div></div>";}).join("");
+  
+  // 修复：兼容中英文字段名，同时读 news 和 news_list
+  var newsList = site.news || site.news_list || [];
+  console.log("最终 newsList:", newsList);
+  document.getElementById("cms-news").innerHTML = newsList.map(function(n){
+    // 兼容中英文字段名
+    var date = n.date || n['日期'] || '';
+    var title = n.title || n['新闻标题'] || n['title'] || '';
+    var image = n.image || n['配图'] || n['img'] || n['cover'] || '';
+    var summary = n.summary || n['摘要'] || n['desc'] || n['description'] || '';
+    return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
+  }).join("");
+  
   var f=site.footer||{};
   document.getElementById("ft-company").textContent=f.company||site.site_name||"YINGMUK";
   document.getElementById("ft-tagline").textContent=f.tagline||"Professional manufacturer of cute fashion accessories.";

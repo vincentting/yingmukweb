@@ -34,56 +34,12 @@ header{background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;display
 </head>
 <body>
 <div class="container">
-<header>
-<h1>🎨 产品管理</h1>
-<button class="btn btn-secondary" onclick="loadData()">🔄 加载数据</button>
-</header>
-
-<div class="section">
-<h2>⚙️ GitHub 设置</h2>
-<div class="grid3">
-<div class="form-group"><label>Token</label><input type="password" id="token"></div>
-<div class="form-group"><label>用户名</label><input type="text" id="owner" value="vincentting"></div>
-<div class="form-group"><label>仓库</label><input type="text" id="repo" value="yingmukweb"></div>
+<header><h1>🎨 产品管理</h1><button class="btn btn-secondary" onclick="loadData()">🔄 加载数据</button></header>
+<div class="section"><h2>⚙️ GitHub 设置</h2><div class="grid3"><div class="form-group"><label>Token</label><input type="password" id="token"></div><div class="form-group"><label>用户名</label><input type="text" id="owner" value="vincentting"></div><div class="form-group"><label>仓库</label><input type="text" id="repo" value="yingmukweb"></div></div><button class="btn btn-primary" onclick="saveSettings()">保存</button><button class="btn btn-secondary" onclick="testConnection()">测试</button><div class="status" id="status"></div></div>
+<div class="section"><h2>📦 产品列表</h2><button class="btn btn-primary" onclick="openModal()">+ 添加产品</button><button class="btn btn-success" onclick="sync()">🚀 同步</button><div class="product-list" id="list" style="margin-top:20px"></div></div>
 </div>
-<button class="btn btn-primary" onclick="saveSettings()">保存</button>
-<button class="btn btn-secondary" onclick="testConnection()">测试</button>
-<div class="status" id="status"></div>
-</div>
-
-<div class="section">
-<h2>📦 产品列表</h2>
-<button class="btn btn-primary" onclick="openModal()">+ 添加产品</button>
-<button class="btn btn-success" onclick="sync()">🚀 同步</button>
-<div class="product-list" id="list" style="margin-top:20px"></div>
-</div>
-</div>
-
-<div class="modal" id="modal">
-<div class="modal-content">
-<button class="close-btn" onclick="closeModal()">×</button>
-<h3 style="margin-bottom:20px">编辑产品</h3>
-<input type="hidden" id="pId">
-<div class="grid3">
-<div class="form-group"><label>名称 *</label><input type="text" id="pName"></div>
-<div class="form-group"><label>分类 *</label><input type="text" id="pCat"></div>
-<div class="form-group"><label>SKU</label><input type="text" id="pSku"></div>
-</div>
-<div class="form-group"><label>主图</label><input type="text" id="pCover"><button class="btn btn-secondary" onclick="uploadMain()" style="margin-top:5px">上传</button></div>
-<div class="form-group"><label>描述</label><textarea id="pSummary" rows="2"></textarea></div>
-<div class="grid3">
-<div class="form-group"><label>价格</label><input type="text" id="pPrice"></div>
-<div class="form-group"><label>MOQ</label><input type="text" id="pMoq"></div>
-<div class="form-group"><label>优先级</label><input type="number" id="pSort" value="999"></div>
-</div>
-<div class="form-group"><label><input type="checkbox" id="pLatest"> 设为首页推荐</label></div>
-<div class="form-group"><label>相册</label><div id="gallery"></div><button class="btn btn-secondary" onclick="addGallery()" style="margin-top:5px">+ 添加</button><button class="btn btn-secondary" onclick="uploadGallery()" style="margin-top:5px">📤 批量上传</button><input type="file" id="galUpload" multiple style="display:none" onchange="handleGalUpload(this)"></div>
-<div class="form-group"><label>详细描述</label><textarea id="pDesc" rows="4"></textarea></div>
-<button class="btn btn-primary" onclick="save()">保存</button>
-</div>
-</div>
+<div class="modal" id="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal()">×</button><h3 style="margin-bottom:20px">编辑产品</h3><input type="hidden" id="pId"><div class="grid3"><div class="form-group"><label>名称 *</label><input type="text" id="pName"></div><div class="form-group"><label>分类 *</label><input type="text" id="pCat"></div><div class="form-group"><label>SKU</label><input type="text" id="pSku"></div></div><div class="form-group"><label>主图</label><input type="text" id="pCover"><button class="btn btn-secondary" onclick="uploadMain()" style="margin-top:5px">上传</button></div><div class="form-group"><label>描述</label><textarea id="pSummary" rows="2"></textarea></div><div class="grid3"><div class="form-group"><label>价格</label><input type="text" id="pPrice"></div><div class="form-group"><label>MOQ</label><input type="text" id="pMoq"></div><div class="form-group"><label>优先级</label><input type="number" id="pSort" value="999"></div></div><div class="form-group"><label><input type="checkbox" id="pLatest"> 设为首页推荐</label></div><div class="form-group"><label>相册</label><div id="gallery"></div><button class="btn btn-secondary" onclick="addGallery()" style="margin-top:5px">+ 添加</button><button class="btn btn-secondary" onclick="uploadGallery()" style="margin-top:5px">📤 批量上传</button><input type="file" id="galUpload" multiple style="display:none" onchange="handleGalUpload(this)"></div><div class="form-group"><label>详细描述</label><textarea id="pDesc" rows="4"></textarea></div><button class="btn btn-primary" onclick="save()">保存</button></div></div>
 <input type="file" id="mainUpload" style="display:none">
-
 <script>
 var products=[],API="https://api.github.com",gal=[];
 function S(){return{token:document.getElementById("token").value,owner:document.getElementById("owner").value,repo:document.getElementById("repo").value}}

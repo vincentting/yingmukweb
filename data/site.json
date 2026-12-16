@@ -1,51 +1,89 @@
 {
   "site_name": "YINGMUK",
-  "logo_image": "",
+  "logo_image": "/images/chatgpt_com_20261212-072746_image.png",
   "social_links": [
-    {"platform": "WhatsApp", "url": "https://wa.me/123456789"},
-    {"platform": "Facebook", "url": "https://facebook.com"},
-    {"platform": "LinkedIn", "url": "https://linkedin.com"},
-    {"platform": "Instagram", "url": "https://instagram.com"}
-  ],
-  "nav_items": [
-    {"label": "Home", "url": "#home"},
-    {"label": "Products", "url": "#products"},
-    {"label": "Product Show", "url": "#product-shoot"},
-    {"label": "About Us", "url": "#about"},
-    {"label": "Contact", "url": "#contact"}
-  ],
-  "hero_slides": [
     {
-      "image": "/images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
-      "title": "Welcome to YINGMUK",
-      "subtitle": "Professional manufacturer of cute fashion accessories",
-      "btn_text": "View Products",
-      "btn_url": "#products"
+      "platform": "WhatsApp",
+      "url": "https://wa.me/123456789"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://facebook.com"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://instagram.com"
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Home",
+      "url": "#home"
+    },
+    {
+      "label": "About us",
+      "url": "#about us"
+    },
+    {
+      "label": "Products",
+      "url": "#products"
+    },
+    {
+      "label": "News",
+      "url": "#news"
+    },
+    {
+      "label": "Contact&Enquiry",
+      "url": "#contact"
+    }
+  ],
+  "banner_slides": [
+    {
+      "image": "/images/1797140787413_evkfl_H46adc31830834012a63296287a1e2e97k.jpg"
+    },
+    {
+      "image": "/images/H2d1fa9f71ffb44f9954343640a30fce9d.jpg"
+    },
+    {
+      "image": "/images/40509635d6d22b035169233a548af736-1.png"
     }
   ],
   "product_shoot_categories": [
-    {"category_name": "crocs", "category_desc": "Shoe charms & pins", "category_image": "/images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg"},
-    {"category_name": "rings", "category_desc": "Fashion rings for kids", "category_image": ""},
-    {"category_name": "bags", "category_desc": "Cute silicone bags", "category_image": ""},
-    {"category_name": "stationery", "category_desc": "Pens and stickers", "category_image": ""},
-    {"category_name": "toys", "category_desc": "Funny toys", "category_image": ""},
-    {"category_name": "accessories", "category_desc": "Other accessories", "category_image": ""}
-  ],
-  "about": {
-    "title": "About Us",
-    "content": "YINGMUK is a professional manufacturer specializing in cute fashion accessories, shoe charms, and silicone gifts. We provide OEM/ODM services with high quality and competitive prices."
-  },
-  "news": [
     {
-      "title": "Merry Christmas!",
-      "date": "Dec 15, 2026",
-      "image": "/images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
-      "summary": "Wishing you a warm and Merry Christmas!"
+      "category_name": "crocs",
+      "category_desc": "crocs",
+      "category_image": "/images/_20260622151740_167_22.jpg"
+    },
+    {
+      "category_name": "rings",
+      "category_desc": "rings",
+      "category_image": "/images/1778441090093--1045264585.jpg"
     }
   ],
-  "footer": {
-    "company": "YINGMUK",
-    "email": "info@yingmuk.com",
-    "tagline": "Professional manufacturer"
+  "about_section": {
+    "title": "about us",
+    "content": "yuyu"
+  },
+  "inquiry_section": {
+    "heading": "Enquiry",
+    "button_text": "More Info",
+    "quick_email": "wenyuanding2@gmail.com"
+  },
+  "news_list": [
+    {
+      "date": "15TH DEC",
+      "title": "MERRY XMAS",
+      "image": "/images/1797140787938_kyc6p_25670f5712b4acfb61c5d2a1bce79225.jpg"
+    }
+  ],
+  "footer_contact": {
+    "company_name": "YUYU TOYS",
+    "address": "siming district",
+    "phone": "18559588978",
+    "email": "wenyuanding2@gmail.com"
   }
 }

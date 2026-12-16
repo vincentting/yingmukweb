@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/images/favicon.png">
 <title>YINGMUK</title>
 <style>
 :root { --primary:#111827; --accent:#e11d48; --bg:#f8fafc; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --orange:#f97316; }
@@ -180,13 +181,11 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
   </div>
 </div></section>
 
-<!-- About Us 板块 -->
 <section class="block" id="about"><div class="container">
   <div class="block-title" id="cms-about-title">About Us</div>
   <p id="cms-about-content" style="max-width:860px; color:#374151; font-size:16px; line-height:1.8;"></p>
 </div></section>
 
-<!-- News 板块 -->
 <section class="block" id="news" style="background:#fff; border-top:1px solid var(--border);"><div class="container">
   <div class="block-title">News</div>
   <div class="grid-3" id="cms-news"></div>
@@ -221,34 +220,51 @@ var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-// 导航链接映射：把 CMS 里可能填错的链接自动修正
+// 从对象里按候选 key 顺序取第一个非空值
+function pick(obj, names){
+  if(!obj) return "";
+  for(var i=0;i<names.length;i++){
+    var v=obj[names[i]];
+    if(v!=null && v!=="") return v;
+  }
+  return "";
+}
+// 智能查找 about 对象：先试常见 key，再扫描所有含 about/关于 的 key
+function findAbout(site){
+  var direct=[site.about, site.about_us, site.about_section, site.aboutus, site['关于我们'], site['about us']];
+  for(var i=0;i<direct.length;i++){
+    var c=direct[i];
+    if(c && typeof c==='object' && Object.keys(c).length) return c;
+    if(typeof c==='string' && c.trim()) return {content:c};
+  }
+  var keys=Object.keys(site);
+  for(var j=0;j<keys.length;j++){
+    var kl=keys[j].toLowerCase();
+    if(kl.indexOf('about')>-1 || keys[j].indexOf('关于')>-1){
+      var v=site[keys[j]];
+      if(v && typeof v==='object' && Object.keys(v).length) return v;
+      if(typeof v==='string' && v.trim()) return {content:v};
+    }
+  }
+  return {};
+}
+
 var NAV_LINK_MAP = {
-  "#home": "#home",
-  "#about us": "#about",
-  "#aboutus": "#about",
-  "#about": "#about",
-  "#products": "#products",
-  "#product show": "#product-shoot",
-  "#productshow": "#product-shoot",
-  "#product-shoot": "#product-shoot",
-  "#news": "#news",
-  "#contact": "#contact",
-  "#contact&enquiry": "#contact",
-  "#contact&enquery": "#contact",
-  "#contact-enquiry": "#contact"
+  "#home":"#home", "#about us":"#about", "#aboutus":"#about", "#about":"#about",
+  "#products":"#products", "#product show":"#product-shoot", "#productshow":"#product-shoot",
+  "#product-shoot":"#product-shoot", "#news":"#news", "#contact":"#contact",
+  "#contact&enquiry":"#contact", "#contact&enquery":"#contact", "#contact-enquiry":"#contact"
 };
 function fixNavLink(url){
   if(!url) return "#home";
-  var lower = url.toLowerCase().trim();
+  var lower=url.toLowerCase().trim();
   if(NAV_LINK_MAP[lower]) return NAV_LINK_MAP[lower];
-  // 去掉空格
-  return lower.replace(/\s+/g, "-");
+  return lower.replace(/\s+/g,"-");
 }
-
-window.goHome = function() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+window.goHome=function(){
+  window.scrollTo({top:0,behavior:'smooth'});
   backToList();
-  if(location.hash) history.pushState(null, null, window.location.pathname);
+  if(location.hash) history.pushState(null,null,window.location.pathname);
 };
 
 Promise.all([
@@ -256,75 +272,74 @@ Promise.all([
   fetch("data/site.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
 ]).then(function(res){
   var data=res[0]||{}, site=res[1]||{};
-  SITE_INFO = site;
-  console.log("site.json 完整数据:", site);
-  
-  var cmsCats = site.product_shoot_categories || [];
-  CATEGORIES = cmsCats.map(function(c){ return { name: c.category_name, desc: c.category_desc||"", cover: fixImg(c.category_image||""), count: 0 }; });
+  SITE_INFO=site;
+  console.log("site 顶层keys:", Object.keys(site));
+  var cmsCats=site.product_shoot_categories||[];
+  CATEGORIES=cmsCats.map(function(c){ return {name:c.category_name, desc:c.category_desc||"", cover:fixImg(c.category_image||""), count:0}; });
   ALL_PRODUCTS=(data.products||[]).map(function(p,i){
     var imgs=[]; var main=fixImg(p.cover||p.image||p.product_image||""); if(main) imgs.push(main);
     (p.gallery||[]).forEach(function(g){ var u=fixImg(typeof g==="string"?g:(g&&(g.image||g.url))); if(u&&imgs.indexOf(u)===-1) imgs.push(u); });
-    var pCat = p.category_name || p.category || "General";
-    var catObj = CATEGORIES.find(function(c){ return c.name.toLowerCase() === pCat.toLowerCase(); });
-    if(catObj) { catObj.count++; } else { CATEGORIES.push({name: pCat, desc: "", cover: imgs[0]||"", count: 1}); }
-    return { id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat, cover:imgs[0]||"", images:imgs.length?imgs:[""], price:p.price||"", moq:p.moq||"", sku:p.sku||"", lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month", package_info:p.package_info||"Standard export packing", summary:p.summary||p.description||"", description:p.description||p.summary||"", attributes:p.attributes||[], sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned) };
+    var pCat=p.category_name||p.category||"General";
+    var catObj=CATEGORIES.find(function(c){ return c.name.toLowerCase()===pCat.toLowerCase(); });
+    if(catObj){ catObj.count++; } else { CATEGORIES.push({name:pCat, desc:"", cover:imgs[0]||"", count:1}); }
+    return {id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat, cover:imgs[0]||"", images:imgs.length?imgs:[""], price:p.price||"", moq:p.moq||"", sku:p.sku||"", lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month", package_info:p.package_info||"Standard export packing", summary:p.summary||p.description||"", description:p.description||p.summary||"", attributes:p.attributes||[], sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned)};
   });
   renderSite(site); renderLatest(); renderCategories(); showCategory(-1);
 });
 
 function renderSite(site){
   document.title=site.site_name||"YINGMUK";
-  document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
-  var logoHtml = site.logo_image ? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
-  document.getElementById("cms-logo").innerHTML = "<a href=\"javascript:goHome()\">"+logoHtml+"</a>";
-  
-  // 导航：用 fixNavLink 修正链接
+  document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform||it.name||"")+"</a>";}).join("");
+  var logoHtml=site.logo_image? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
+  document.getElementById("cms-logo").innerHTML="<a href=\"javascript:goHome()\">"+logoHtml+"</a>";
   var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"About Us",url:"#about"},{label:"Products",url:"#products"},{label:"News",url:"#news"},{label:"Contact",url:"#contact"}];
-  var navHtml = nav.map(function(n){
+  var navHtml=nav.map(function(n){
     var label=n.label||n['导航文字']||"Home";
-    var rawUrl = n.url || n['跳转链接'] || n.link || "#home";
-    var url = fixNavLink(rawUrl);
-    if(label.toLowerCase()==="home" || url==="#home") return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
+    var rawUrl=n.url||n['跳转链接']||n.link||"#home";
+    var url=fixNavLink(rawUrl);
+    if(label.toLowerCase()==="home"||url==="#home") return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
     return "<a href=\""+esc(url)+"\">"+esc(label)+"</a>";
   }).join("");
   document.getElementById("cms-nav").innerHTML=navHtml;
-  
   var slides=site.hero_slides||site.banner_slides||[];
   if(slides.length){
     document.getElementById("cms-slides").innerHTML=slides.map(function(s,i){var cap=""; if(s.title) cap+="<h2>"+esc(s.title)+"</h2>"; if(s.subtitle) cap+="<p>"+esc(s.subtitle)+"</p>"; if(s.btn_text) cap+="<a class=\"btn\" href=\""+esc(s.btn_url||"#products")+"\">"+esc(s.btn_text)+"</a>"; return "<div class=\"slide "+(i===0?"active":"")+"\"><img src=\""+fixImg(s.image)+"\"><div class=\"slide-caption\">"+cap+"</div></div>";}).join("");
     document.getElementById("cms-dots").innerHTML=slides.map(function(_,i){ return "<button type=\"button\" class=\""+(i===0?"active":"")+"\" onclick=\"goSlide("+i+")\"></button>"; }).join("");
     startSlideTimer();
   } else { document.getElementById("hero-slider").style.display="none"; }
-  
-  // About Us：兼容中英文字段名 + 多种 key
-  var aboutObj = site.about || site.about_us || site['关于我们'] || site['about us'] || {};
-  var aboutTitle = aboutObj.title || aboutObj['栏目名称'] || aboutObj.name || "About Us";
-  var aboutContent = aboutObj.content || aboutObj['公司介绍'] || aboutObj.desc || aboutObj.description || "";
-  document.getElementById("cms-about-title").textContent = aboutTitle;
-  document.getElementById("cms-about-content").textContent = aboutContent;
-  console.log("About Us 数据:", aboutObj);
-  
-  // News：兼容中英文字段名
-  var newsList = site.news || site.news_list || site['新闻动态'] || site['新闻'] || [];
-  console.log("News 数据:", newsList);
-  document.getElementById("cms-news").innerHTML = newsList.map(function(n){
-    var date = n.date || n['日期'] || n.Date || '';
-    var title = n.title || n['新闻标题'] || n.Title || n.headline || '';
-    var image = n.image || n['配图'] || n.img || n.cover || n.Image || '';
-    var summary = n.summary || n['摘要'] || n.desc || n.description || n.Summary || '';
+
+  // ===== About Us：智能查找 + 多 key 兼容 =====
+  var aboutObj=findAbout(site);
+  console.log("About Us 命中对象:", aboutObj);
+  var aboutTitle=pick(aboutObj,["title","section_name","栏目名称","name","heading","标题"]);
+  var aboutContent=pick(aboutObj,["content","company_intro","公司介绍","desc","description","text","intro","body"]);
+  // 如果 aboutObj 本身是空，但 site 顶层直接有 about 文本，兜底
+  if(!aboutContent){
+    aboutContent=pick(site,["about_text","company_intro","公司介绍"]);
+  }
+  document.getElementById("cms-about-title").textContent=aboutTitle||"About Us";
+  document.getElementById("cms-about-content").textContent=aboutContent||"";
+
+  // ===== News：兼容中英文 =====
+  var newsList=site.news||site.news_list||site['新闻动态']||site['新闻']||[];
+  document.getElementById("cms-news").innerHTML=newsList.map(function(n){
+    var date=pick(n,["date","日期","Date"]);
+    var title=pick(n,["title","新闻标题","Title","headline"]);
+    var image=pick(n,["image","配图","img","cover","Image"]);
+    var summary=pick(n,["summary","摘要","desc","description","Summary"]);
     return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
   }).join("");
-  
+
   var f=site.footer||{};
-  document.getElementById("ft-company").textContent=f.company||site.site_name||"YINGMUK";
-  document.getElementById("ft-tagline").textContent=f.tagline||"Professional manufacturer of cute fashion accessories.";
-  var email=f.email||"info@yingmuk.com";
+  document.getElementById("ft-company").textContent=pick(f,["company","site_name"])||site.site_name||"YINGMUK";
+  document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
+  var email=pick(f,["email"])||"info@yingmuk.com";
   var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
-  document.getElementById("ft-phone").textContent=f.phone||"+86 000 0000 0000";
-  document.getElementById("ft-whatsapp").textContent=f.whatsapp||f.phone||"+86 000 0000 0000";
-  document.getElementById("ft-address").textContent=f.address||"Shenzhen, Guangdong, China";
-  document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
-  document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(f.company||site.site_name||"YINGMUK")+". All rights reserved.";
+  document.getElementById("ft-phone").textContent=pick(f,["phone"])||"+86 000 0000 0000";
+  document.getElementById("ft-whatsapp").textContent=pick(f,["whatsapp","phone"])||"+86 000 0000 0000";
+  document.getElementById("ft-address").textContent=pick(f,["address"])||"Shenzhen, Guangdong, China";
+  document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform||it.name||"")+"</a>";}).join("");
+  document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
 function renderLatest(){
@@ -341,7 +356,7 @@ function showCategory(idx){
   document.getElementById("ps-current-cat-title").style.display="block";
   document.querySelectorAll(".ps-cat-btn").forEach(function(b){b.classList.remove("active");});
   var all=document.getElementById("btn-all");
-  if(idx<0){ if(all) {all.style.background="var(--accent)"; all.style.color="#fff";} }
+  if(idx<0){ if(all){all.style.background="var(--accent)"; all.style.color="#fff";} }
   else { if(all){all.style.background="#e5e7eb"; all.style.color="var(--text)";} var cur=document.querySelector(".ps-cat-btn[data-idx='"+idx+"']"); if(cur) cur.classList.add("active"); }
   var list=idx<0?ALL_PRODUCTS:ALL_PRODUCTS.filter(function(p){return p.category.toLowerCase()===CATEGORIES[idx].name.toLowerCase();});
   document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":CATEGORIES[idx].name;
@@ -357,27 +372,27 @@ function showDetail(id){
   currentZoom=1;
   var thumbs=p.images.map(function(img,i){ return "<img class=\"detail-thumb "+(i===0?"active":"")+"\" src=\""+esc(img)+"\" onclick=\"switchImg(this,'"+esc(img)+"')\">"; }).join("");
   var attrsHtml=p.attributes.length?"<table class=\"attr-table\"><tbody>"+p.attributes.map(function(a){return "<tr><th>"+esc(a.k)+"</th><td>"+esc(a.v)+"</td></tr>";}).join("")+"</tbody></table>":"<p>No specific attributes.</p>";
-  var vertImgs = p.images.map(function(img){ return "<img src=\""+esc(img)+"\" alt=\""+esc(p.name)+"\">"; }).join("");
-  var html = ""
-    + "<div class=\"detail-container\">"
-    + "<div class=\"detail-top\">"
-    + "<div class=\"detail-img-wrap\"><img id=\"ps-main-img\" class=\"detail-main-img\" src=\""+esc(p.cover)+"\" onclick=\"toggleZoom(this)\"><div class=\"detail-thumbs\">"+thumbs+"</div><div class=\"zoom-controls\"><button onclick=\"doZoom(0.2)\">&#128269; Zoom In</button><button onclick=\"doZoom(-0.2)\">&#128269; Zoom Out</button><button onclick=\"doZoom(0)\">&#8634; Reset</button></div></div>"
-    + "<div class=\"detail-info\"><h1>"+esc(p.name)+"</h1><div class=\"detail-price\">"+esc(p.price||"Contact for Price")+"</div><table class=\"detail-meta-table\"><tr><td>MOQ</td><td>"+esc(p.moq||"Negotiable")+"</td></tr><tr><td>Lead Time</td><td>"+esc(p.lead_time)+"</td></tr><tr><td>Supply Ability</td><td>"+esc(p.supply_ability)+"</td></tr><tr><td>SKU</td><td>"+esc(p.sku||"-")+"</td></tr></table><p class=\"detail-desc-short\">"+esc(p.summary)+"</p><button class=\"btn\" onclick=\"document.getElementById('inqForm').scrollIntoView({behavior:'smooth'})\">Inquiry Now</button></div>"
-    + "</div>"
-    + "<div class=\"desc-text-block\"><h3>Description</h3><div class=\"tab-nav\"><div class=\"tab-btn active\" onclick=\"switchTab('desc', this)\">Description</div><div class=\"tab-btn\" onclick=\"switchTab('attr', this)\">Specifications</div><div class=\"tab-btn\" onclick=\"switchTab('pack', this)\">Packaging &amp; Delivery</div></div><div id=\"tab-desc\" class=\"tab-content active\"><p>"+esc(p.description||p.summary)+"</p></div><div id=\"tab-attr\" class=\"tab-content\">"+attrsHtml+"</div><div id=\"tab-pack\" class=\"tab-content\"><table class=\"attr-table\"><tr><th>Packaging Details</th><td>"+esc(p.package_info)+"</td></tr><tr><th>Delivery Time</th><td>"+esc(p.lead_time)+"</td></tr><tr><th>Port</th><td>Shenzhen / Guangzhou</td></tr><tr><th>Supply Ability</th><td>"+esc(p.supply_ability)+"</td></tr></table></div></div>"
-    + "<div class=\"vert-imgs\"><h3>Product Details</h3>"+vertImgs+"</div>"
-    + buildInquiryForm(p)
-    + "</div>"
-    + buildRelatedBlock(p);
-  document.getElementById("detail-content-area").innerHTML = html;
+  var vertImgs=p.images.map(function(img){ return "<img src=\""+esc(img)+"\" alt=\""+esc(p.name)+"\">"; }).join("");
+  var html=""
+    +"<div class=\"detail-container\">"
+    +"<div class=\"detail-top\">"
+    +"<div class=\"detail-img-wrap\"><img id=\"ps-main-img\" class=\"detail-main-img\" src=\""+esc(p.cover)+"\" onclick=\"toggleZoom(this)\"><div class=\"detail-thumbs\">"+thumbs+"</div><div class=\"zoom-controls\"><button onclick=\"doZoom(0.2)\">&#128269; Zoom In</button><button onclick=\"doZoom(-0.2)\">&#128269; Zoom Out</button><button onclick=\"doZoom(0)\">&#8634; Reset</button></div></div>"
+    +"<div class=\"detail-info\"><h1>"+esc(p.name)+"</h1><div class=\"detail-price\">"+esc(p.price||"Contact for Price")+"</div><table class=\"detail-meta-table\"><tr><td>MOQ</td><td>"+esc(p.moq||"Negotiable")+"</td></tr><tr><td>Lead Time</td><td>"+esc(p.lead_time)+"</td></tr><tr><td>Supply Ability</td><td>"+esc(p.supply_ability)+"</td></tr><tr><td>SKU</td><td>"+esc(p.sku||"-")+"</td></tr></table><p class=\"detail-desc-short\">"+esc(p.summary)+"</p><button class=\"btn\" onclick=\"document.getElementById('inqForm').scrollIntoView({behavior:'smooth'})\">Inquiry Now</button></div>"
+    +"</div>"
+    +"<div class=\"desc-text-block\"><h3>Description</h3><div class=\"tab-nav\"><div class=\"tab-btn active\" onclick=\"switchTab('desc', this)\">Description</div><div class=\"tab-btn\" onclick=\"switchTab('attr', this)\">Specifications</div><div class=\"tab-btn\" onclick=\"switchTab('pack', this)\">Packaging &amp; Delivery</div></div><div id=\"tab-desc\" class=\"tab-content active\"><p>"+esc(p.description||p.summary)+"</p></div><div id=\"tab-attr\" class=\"tab-content\">"+attrsHtml+"</div><div id=\"tab-pack\" class=\"tab-content\"><table class=\"attr-table\"><tr><th>Packaging Details</th><td>"+esc(p.package_info)+"</td></tr><tr><th>Delivery Time</th><td>"+esc(p.lead_time)+"</td></tr><tr><th>Port</th><td>Shenzhen / Guangzhou</td></tr><tr><th>Supply Ability</th><td>"+esc(p.supply_ability)+"</td></tr></table></div></div>"
+    +"<div class=\"vert-imgs\"><h3>Product Details</h3>"+vertImgs+"</div>"
+    +buildInquiryForm(p)
+    +"</div>"
+    +buildRelatedBlock(p);
+  document.getElementById("detail-content-area").innerHTML=html;
   document.getElementById("product-shoot").scrollIntoView({behavior:"smooth"});
 }
 function buildRelatedBlock(p){
-  var recs = ALL_PRODUCTS.filter(function(x){ return x.id !== p.id && x.category === p.category; });
-  if(recs.length < 4){ ALL_PRODUCTS.forEach(function(x){ if(recs.length<4 && x.id!==p.id && recs.indexOf(x)===-1) recs.push(x); }); }
-  recs = recs.slice(0,4);
+  var recs=ALL_PRODUCTS.filter(function(x){return x.id!==p.id && x.category===p.category;});
+  if(recs.length<4){ ALL_PRODUCTS.forEach(function(x){ if(recs.length<4 && x.id!==p.id && recs.indexOf(x)===-1) recs.push(x); }); }
+  recs=recs.slice(0,4);
   if(!recs.length) return "";
-  return "<div class=\"related-section\" style=\"padding:0 10px;\"><h3 class=\"block-title\">Related Products</h3><div class=\"related-grid\">"+recs.map(function(r){ return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px; margin-bottom:4px;\">"+esc(r.name)+"</h4><div style=\"color:var(--muted); font-size:13px;\">"+esc(r.category)+"</div><div class=\"rate\">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>"; }).join("")+"</div></div>";
+  return "<div class=\"related-section\" style=\"padding:0 10px;\"><h3 class=\"block-title\">Related Products</h3><div class=\"related-grid\">"+recs.map(function(r){return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px; margin-bottom:4px;\">"+esc(r.name)+"</h4><div style=\"color:var(--muted); font-size:13px;\">"+esc(r.category)+"</div><div class=\"rate\">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>";}).join("")+"</div></div>";
 }
 function buildInquiryForm(p){
   return "<div class=\"inquiry-block\"><h3>Send us an Email</h3><form id=\"inqForm\" onsubmit=\"return doInquiry(event)\"><div class=\"inq-grid\"><div class=\"inq-field\"><label>Name <span class=\"req\">*</span></label><input type=\"text\" name=\"name\" required></div><div class=\"inq-field\"><label>Email <span class=\"req\">*</span></label><input type=\"email\" name=\"email\" required></div><div class=\"inq-field\"><label>Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"phone\" required></div><div class=\"inq-field\"><label>Country / Region <span class=\"req\">*</span></label><input type=\"text\" name=\"country\" required></div><div class=\"inq-field\"><label>Company Website <span class=\"req\">*</span></label><input type=\"text\" name=\"website\" required></div><div class=\"inq-field\"><label>Your Company <span class=\"req\">*</span></label><input type=\"text\" name=\"company\" required></div><div class=\"inq-field\"><label>Mobile Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"mobile\" required></div><div class=\"inq-field\"><label>Products <span class=\"req\">*</span></label><input type=\"text\" name=\"products\" value=\""+esc(p.name)+"\" required></div></div><div class=\"inq-field\"><label>Message <span class=\"req\">*</span></label><textarea name=\"message\" rows=\"5\" required></textarea></div><button type=\"submit\" class=\"btn\">Send Inquiry</button><div class=\"inq-msg\" id=\"inqMsg\"></div></form></div>";
@@ -398,7 +413,7 @@ function doInquiry(e){
   document.getElementById("inqMsg").textContent="Opening your email app... please send.";
   return false;
 }
-function switchTab(name, btn){ document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");}); document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active");}); btn.classList.add("active"); document.getElementById("tab-"+name).classList.add("active"); }
+function switchTab(name,btn){ document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");}); document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active");}); btn.classList.add("active"); document.getElementById("tab-"+name).classList.add("active"); }
 function switchImg(t,src){ document.querySelectorAll(".detail-thumb").forEach(function(x){x.classList.remove("active");}); t.classList.add("active"); document.getElementById("ps-main-img").src=src; currentZoom=1; applyZoom(); }
 function toggleZoom(img){ if(currentZoom>1){currentZoom=1;}else{currentZoom=2;} applyZoom(); img.classList.toggle("zoomed",currentZoom>1); }
 function doZoom(delta){ if(delta===0)currentZoom=1; else currentZoom=Math.max(0.5,Math.min(3,currentZoom+delta)); applyZoom(); document.getElementById("ps-main-img").classList.toggle("zoomed",currentZoom>1); }

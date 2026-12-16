@@ -1,6 +1,6 @@
 {
   "site_name": "YINGMUK",
-  "logo_image": "",
+  "logo_image": "/images/yuyu-toys-logo.png",
   "social_links": [
     {"platform": "WhatsApp", "url": "https://wa.me/你的号码"},
     {"platform": "Facebook", "url": "https://facebook.com/你的页面"},
@@ -16,7 +16,7 @@
   ],
   "hero_slides": [
     {
-      "image": "/images/你的横幅图1.jpg",
+      "image": "/images/banner1.jpg",
       "title": "Welcome to YINGMUK",
       "subtitle": "Professional manufacturer of cute fashion accessories",
       "btn_text": "View Products",
@@ -24,25 +24,109 @@
     }
   ],
   "categories": [
-    {
-      "name": "crocs",
-      "desc": "Shoes charms & pins",
-      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg"
-    }
+    {"name": "crocs", "desc": "Shoes charms & pins", "cover": "/images/crocs-cover.jpg"},
+    {"name": "rings", "desc": "Fashion rings for kids", "cover": "/images/rings-cover.jpg"},
+    {"name": "bags", "desc": "Cute silicone bags", "cover": "/images/bags-cover.jpg"}
   ],
   "products": [
     {
       "name": "pin",
-      "sub_category": "",
+      "category_name": "crocs",
+      "cover": "/images/pin-main.jpg",
+      "gallery": ["/images/pin-1.jpg", "/images/pin-2.jpg", "/images/pin-3.jpg"],
+      "summary": "Shoes charms & pins",
+      "sku": "SK1001",
       "sort_order": 1,
       "is_latest": true,
-      "cover": "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
-      "gallery": [
-        "./images/1797144696778_edlh_H70cdc2e1fb97420591987bf67b1156011.jpg",
-        "./images/1797144700571_2vnc_Hbaffa86526954a81899f4b0aa963bd44a.jpg",
-        "./images/1797144702951_pr0y_Hbf3461f6b9104f79b2147f6c76e9cdbcf.jpg"
-      ],
-      "category_name": "crocs"
+      "price": "CN¥0.50 - CN¥0.80",
+      "moq": "100 pieces",
+      "package_info": "100pcs/box",
+      "attributes": [{"k": "Material", "v": "PVC"}, {"k": "Style", "v": "Cartoon"}],
+      "description": "Cute cartoon shoe charms for Crocs and other shoes."
+    },
+    {
+      "name": "Charms cute",
+      "category_name": "crocs",
+      "cover": "/images/charms-main.jpg",
+      "gallery": ["/images/charms-1.jpg"],
+      "summary": "use for shoes, bag, stationery decoration",
+      "sku": "SK1041",
+      "sort_order": 2,
+      "is_latest": true,
+      "price": "CN¥0.40 - CN¥0.70",
+      "moq": "200 pieces",
+      "attributes": [{"k": "Material", "v": "PVC"}],
+      "description": "Colorful shoe charms for decoration."
+    },
+    {
+      "name": "硅胶包",
+      "category_name": "bags",
+      "cover": "/images/bag-main.jpg",
+      "gallery": ["/images/bag-1.jpg", "/images/bag-2.jpg"],
+      "summary": "silicon cute DIY fashion bag",
+      "sku": "SK2001",
+      "sort_order": 3,
+      "is_latest": true,
+      "price": "CN¥5.00 - CN¥8.00",
+      "moq": "50 pieces",
+      "attributes": [{"k": "Material", "v": "Silicone"}],
+      "description": "Cute silicone bags for kids."
+    },
+    {
+      "name": "Fashion Jewelry Box",
+      "category_name": "rings",
+      "cover": "/images/jewelry-main.jpg",
+      "gallery": ["/images/jewelry-1.jpg"],
+      "summary": "Fashion jewelry accessories",
+      "sku": "SK3001",
+      "sort_order": 4,
+      "is_latest": false,
+      "price": "CN¥2.00 - CN¥5.00",
+      "moq": "100 pieces",
+      "attributes": [{"k": "Material", "v": "Alloy"}],
+      "description": "Fashion jewelry boxes for storage."
+    },
+    {
+      "name": "Cartoon Stickers",
+      "category_name": "rings",
+      "cover": "/images/sticker-main.jpg",
+      "gallery": ["/images/sticker-1.jpg"],
+      "summary": "Cute cartoon stickers",
+      "sku": "SK3002",
+      "sort_order": 5,
+      "is_latest": false,
+      "price": "CN¥0.20 - CN¥0.50",
+      "moq": "500 pieces",
+      "attributes": [{"k": "Material", "v": "Paper"}],
+      "description": "Colorful cartoon stickers for decoration."
+    },
+    {
+      "name": "Hair Clips",
+      "category_name": "rings",
+      "cover": "/images/clip-main.jpg",
+      "gallery": ["/images/clip-1.jpg"],
+      "summary": "Cute hair clips for kids",
+      "sku": "SK3003",
+      "sort_order": 6,
+      "is_latest": false,
+      "price": "CN¥0.30 - CN¥0.60",
+      "moq": "300 pieces",
+      "attributes": [{"k": "Material", "v": "Plastic"}],
+      "description": "Colorful hair clips for girls."
+    },
+    {
+      "name": "Bracelets",
+      "category_name": "rings",
+      "cover": "/images/bracelet-main.jpg",
+      "gallery": ["/images/bracelet-1.jpg"],
+      "summary": "Fashion bracelets for kids",
+      "sku": "SK3004",
+      "sort_order": 7,
+      "is_latest": false,
+      "price": "CN¥1.00 - CN¥3.00",
+      "moq": "200 pieces",
+      "attributes": [{"k": "Material", "v": "Silicone"}],
+      "description": "Cute silicone bracelets."
     }
   ],
   "about": {

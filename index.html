@@ -27,18 +27,18 @@
     .hero-slider { position:relative; overflow:hidden; background:#111827; max-height:520px; }
     .slide { display:none; position:relative; }
     .slide.active { display:block; }
-    .slide img { width:100%; height:500px; object-fit:cover; opacity:0.82; }
+    .slide img { width:100%; height:500px; object-fit:cover; }
     @media (max-width:600px){ .slide img{ height:320px; } .slide-caption h2{ font-size:24px; } .slide-caption p{ font-size:14px; } }
-    .slide-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:24px; background:linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)); }
+    .slide-caption { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:24px; background:linear-gradient(rgba(0,0,0,0.10), rgba(0,0,0,0.28)); }
     .slide-caption h2 { font-size:38px; margin-bottom:10px; }
     .slide-caption p { font-size:17px; max-width:680px; margin-bottom:18px; }
     .btn { display:inline-block; padding:11px 24px; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; border:none; cursor:pointer; transition:0.2s; }
     .btn:hover { opacity:0.9; }
-    .slider-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.45); color:#fff; border:none; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:20px; z-index:5; }
+    .slider-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.35); color:#fff; border:none; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:20px; z-index:5; }
     .slider-btn.prev { left:16px; }
     .slider-btn.next { right:16px; }
     .slider-dots { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:5; }
-    .slider-dots button { width:10px; height:10px; border-radius:50%; border:none; background:rgba(255,255,255,0.5); cursor:pointer; }
+    .slider-dots button { width:10px; height:10px; border-radius:50%; border:none; background:rgba(255,255,255,0.6); cursor:pointer; }
     .slider-dots button.active { background:#fff; transform:scale(1.2); }
     section.block { padding:56px 0; }
     @media (max-width:600px){ section.block{ padding:36px 0; } }
@@ -50,7 +50,7 @@
     .card:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.06); }
     .card img { width:100%; height:220px; object-fit:cover; background:#fff; }
     .card-body { padding:16px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
-    .rank-badge { position:absolute; top:10px; left:10px; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
+    .rank-badge { position:absolute; top:10px; left:10px; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; z-index:2; }
     .cat-tag { font-size:12px; color:var(--accent); font-weight:600; margin-bottom:4px; text-transform:uppercase; }
     .sku-tag { font-size:12px; color:var(--muted); margin-bottom:4px; }
     .card-link-hint { margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); font-size:13px; color:var(--accent); font-weight:600; }
@@ -186,7 +186,6 @@
   <script>
     var SITE_DATA = null, CATEGORIES = [], ALL_PRODUCTS = [];
     var slideIndex = 0, slideTimer = null, currentDetailZoom = 1, currentCatIdx = -1;
-
     function fixImg(url){ if(!url) return ""; return String(url).trim().replace(/^\.\//, "").replace(/^\/+/, ""); }
     function escapeHtml(str){
       var s = String(str == null ? "" : str);
@@ -271,6 +270,19 @@
         if(!imgs.length && matchedCat && matchedCat.cover) imgs.push(matchedCat.cover);
         return { id: String(p.id || ("prod-" + idx)), name: p.name || p.product_title || "Unnamed Product", sku: p.sku || "", category: catName, subCategory: p.sub_category || "", sortOrder: Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : (Number.isFinite(Number(p.priority)) ? Number(p.priority) : 999 + idx), isLatest: Boolean(p.is_latest || p.pinned), images: imgs.length ? imgs : [""], summary: p.summary || p.description || (matchedCat ? matchedCat.desc : ""), specs: p.specs || p.parameters || "" };
       });
+      var catMapLower = {};
+      CATEGORIES.forEach(function(c){ catMapLower[c.name.toLowerCase()] = c; });
+      var seenLower = {};
+      var newCats = [];
+      ALL_PRODUCTS.forEach(function(p){
+        var cn = p.category; if(!cn) return;
+        var lk = cn.toLowerCase();
+        if(seenLower[lk]) return;
+        seenLower[lk] = 1;
+        var base = catMapLower[lk] || {};
+        newCats.push({ id: base.id || ("cat-" + lk), name: cn, desc: base.desc || "", cover: base.cover || (p.images && p.images[0]) || "" });
+      });
+      if(newCats.length) CATEGORIES = newCats;
     }
     function renderAll(data){
       document.title = data.site_name || "YINGMUK";
@@ -285,13 +297,24 @@
       var slides = data.hero_slides || [];
       if(slides.length > 0){
         document.getElementById("cms-slides").innerHTML = slides.map(function(s, i){
-          return "<div class=\"slide " + (i === 0 ? "active" : "") + "\"><img src=\"" + escapeHtml(fixImg(s.image)) + "\" alt=\"" + escapeHtml(s.title || "") + "\"><div class=\"slide-caption\">" + (s.title ? "<h2>" + escapeHtml(s.title) + "</h2>" : "") + (s.subtitle ? "<p>" + escapeHtml(s.subtitle) + "</p>" : "") + (s.btn_text ? "<a class=\"btn\" href=\"" + escapeHtml(s.btn_url || "#products") + "\">" + escapeHtml(s.btn_text) + "</a>" : "") + "</div></div>";
+          var capInner = "";
+          if(s.title) capInner += "<h2>" + escapeHtml(s.title) + "</h2>";
+          if(s.subtitle) capInner += "<p>" + escapeHtml(s.subtitle) + "</p>";
+          if(s.btn_text) capInner += "<a class=\"btn\" href=\"" + escapeHtml(s.btn_url || "#products") + "\">" + escapeHtml(s.btn_text) + "</a>";
+          var capHtml = capInner ? "<div class=\"slide-caption\">" + capInner + "</div>" : "";
+          return "<div class=\"slide " + (i === 0 ? "active" : "") + "\"><img src=\"" + escapeHtml(fixImg(s.image)) + "\" alt=\"" + escapeHtml(s.title || "") + "\">" + capHtml + "</div>";
         }).join("");
         document.getElementById("cms-dots").innerHTML = slides.map(function(_, i){ return "<button type=\"button\" class=\"" + (i === 0 ? "active" : "") + "\" data-slide=\"" + i + "\"></button>"; }).join("");
         startSlideTimer();
       } else { document.getElementById("hero-slider").style.display = "none"; }
-      var latestPool = ALL_PRODUCTS.filter(function(p){ return p.isLatest; });
-      var topLatest = (latestPool.length ? latestPool : ALL_PRODUCTS).slice().sort(function(a,b){ return a.sortOrder - b.sortOrder; }).slice(0,3);
+      var latestSorted = ALL_PRODUCTS.filter(function(p){ return p.isLatest; }).sort(function(a,b){ return a.sortOrder - b.sortOrder; });
+      var topLatest = latestSorted.slice(0,3);
+      if(topLatest.length < 3){
+        var usedId = {}; topLatest.forEach(function(p){ usedId[p.id] = 1; });
+        ALL_PRODUCTS.slice().sort(function(a,b){ return a.sortOrder - b.sortOrder; }).forEach(function(p){
+          if(topLatest.length < 3 && !usedId[p.id]){ topLatest.push(p); usedId[p.id] = 1; }
+        });
+      }
       document.getElementById("cms-latest-products").innerHTML = topLatest.map(function(p, i){
         return "<a class=\"card\" href=\"#/prod/" + encodeURIComponent(p.id) + "\"><span class=\"rank-badge\">TOP " + (i + 1) + "</span><img src=\"" + escapeHtml(p.images[0]) + "\" alt=\"" + escapeHtml(p.name) + "\"><div class=\"card-body\"><div><div class=\"cat-tag\">" + escapeHtml(p.category) + "</div>" + (p.sku ? "<div class=\"sku-tag\">SKU: " + escapeHtml(p.sku) + "</div>" : "") + "<h3 style=\"font-size:18px; margin-bottom:6px;\">" + escapeHtml(p.name) + "</h3><p style=\"font-size:13px; color:var(--muted);\">" + escapeHtml(p.summary) + "</p></div><div class=\"card-link-hint\">View Details →</div></div></a>";
       }).join("");
@@ -403,6 +426,5 @@
     });
     loadBothJsons();
   </script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7c1d1fa8545747c9995fa237aff0e2e2","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

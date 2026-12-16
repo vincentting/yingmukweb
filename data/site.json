@@ -50,18 +50,24 @@
       "title": "Latest Products",
       "link_text": "view",
       "link_url": "#products"
+    },
+    {
+      "image": "/images/H128167681902483fa6f969bd8fa5bf0eP.png"
     }
   ],
   "latest_products": [
     {
       "name": "Charms cute",
+      "category": "croc",
+      "priority": 1,
       "sku": "SK1041",
       "pinned": true,
       "image": "/images/ScreenShot_2026-03-20_152029_217.png",
       "summary": "use for shoes,bag,stationry decoration"
     },
     {
-      "name": "硅胶包",
+      "name": "silicon bag",
+      "category": "bag",
       "priority": 2,
       "sku": "SD1071",
       "pinned": false,
@@ -82,7 +88,7 @@
     {
       "name": "Rings",
       "category": "rings",
-      "priority": 2,
+      "priority": 3,
       "sku": "SK2090",
       "pinned": false,
       "image": "/images/O1CN01NRYtQ32LiZI2L1Ooo_!!3335969726-0-cib.jpg",

@@ -112,6 +112,46 @@
         }
       ],
       "description": "PRODUCT HIGHLIGHTS\nChristmas Theme: Festive PVC designs suit seasonal promotions and gift campaigns for key retailers.\nCustom Anime Style: Cartoon-inspired shapes help create branded keychains for targeted promotional use.\nPrinted Detail: Letterpress printing delivers clear graphics and defined patterns on each key holder.\nStainless Steel Ring: Metal key rings provide secure attachment for everyday key carrying use.\nWaterproof Material: PVC rubber construction is suitable for regular key use and simple cleaning."
+    },
+    {
+      "id": "prod_1797427386219",
+      "name": "Popcorn Pen",
+      "category_name": "stationery",
+      "cover": "/images/img_1797427265077_0_H4f24f61785d14c769061ab3c9189e11aP.jpg",
+      "gallery": [
+        "/images/img_1797427269320_1_H70cdc2e1fb97420591987bf67b1156011.jpg",
+        "/images/img_1797427273115_2_Hbaffa86526954a81899f4b0aa963bd44a.jpg",
+        "/images/img_1797427276998_3_Hbf3461f6b9104f79b2147f6c76e9cdbcf.jpg",
+        "/images/img_1797427280278_4_H205c6b21ac7b43e88c2688a9bf7dd652I.png",
+        "/images/img_1797427285777_5_Hde3ffeb0f15b4944af843adb7c7b2aa6R.png",
+        "/images/img_1797427289912_6_H0668e8a828154e1e8d55af266d2e6d1dq.png",
+        "/images/img_1797427294689_7_H12013e04fbf445b396408a79801b0cabb.png",
+        "/images/img_1797427299007_8_Hbc6b7ba25e1447ff99e24d850aea7ce0X.png"
+      ],
+      "summary": "Magic popcorn pen",
+      "sku": "WJ5001",
+      "sort_order": 2,
+      "is_latest": true,
+      "price": "1.5~3.0",
+      "moq": "500",
+      "lead_time": "25",
+      "supply_ability": "20000",
+      "package_info": "6pcs/box 12pcs/box",
+      "attributes": [
+        {
+          "k": "Material",
+          "v": "Ink"
+        },
+        {
+          "k": "Style",
+          "v": "Colorful"
+        },
+        {
+          "k": "Feature",
+          "v": "Expansion"
+        }
+      ],
+      "description": "fantasy"
     }
   ]
 }

@@ -7,7 +7,7 @@
 <style>
 :root { --primary:#111827; --accent:#e11d48; --bg:#f8fafc; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --orange:#f97316; }
 * { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; scroll-behavior: smooth; }
 a { text-decoration:none; color:inherit; }
 img { max-width:100%; display:block; }
 .container { max-width:1200px; margin:0 auto; padding:0 20px; }
@@ -20,7 +20,7 @@ header.site-header { background:#fff; border-bottom:1px solid var(--border); pos
 .logo-bar img { max-height:64px; margin:0 auto; }
 .logo-text { font-size:28px; font-weight:800; letter-spacing:1px; color:var(--primary); }
 nav.main-nav { display:flex; justify-content:center; gap:8px; padding:8px 0 16px; flex-wrap:wrap; }
-nav.main-nav a { padding:8px 18px; border-radius:6px; font-weight:600; color:var(--text); transition:0.2s; }
+nav.main-nav a { padding:8px 18px; border-radius:6px; font-weight:600; color:var(--text); transition:0.2s; cursor: pointer; }
 nav.main-nav a:hover { background:var(--accent); color:#fff; }
 .hero-slider { position:relative; overflow:hidden; background:#111827; max-height:520px; }
 .slide { display:none; position:relative; }
@@ -49,7 +49,7 @@ section.block { padding:56px 0; }
 .cat-tag { font-size:12px; color:var(--accent); font-weight:600; text-transform:uppercase; margin-bottom:4px; }
 .ps-layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:24px; align-items:start; }
 @media (max-width:820px){ .ps-layout{ grid-template-columns:1fr; } }
-.ps-sidebar { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; }
+.ps-sidebar { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; position: sticky; top: 100px; }
 .ps-sidebar-title { font-size:15px; font-weight:700; margin:12px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
 .ps-cat-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
 .ps-cat-btn { width:100%; text-align:left; padding:9px 12px; border-radius:7px; border:none; background:transparent; color:var(--text); font-size:14px; cursor:pointer; display:flex; justify-content:space-between; }
@@ -209,6 +209,19 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
 var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1, SITE_INFO={};
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// 核心修复：Home 按钮逻辑
+window.goHome = function() {
+  // 1. 强制滚动到页面最顶部（看到社媒、Logo、横幅）
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // 2. 退出详情页/分类页，重置视图
+  backToList();
+  // 3. 清除 URL 后面的 #/prod/xxx 等后缀
+  if(location.hash) {
+    history.pushState(null, null, window.location.pathname);
+  }
+};
+
 Promise.all([
   fetch("data.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
   fetch("data/site.json?t="+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
@@ -227,13 +240,27 @@ Promise.all([
   });
   renderSite(site); renderLatest(); renderCategories(); showCategory(-1);
 });
+
 function renderSite(site){
   document.title=site.site_name||"YINGMUK";
   document.getElementById("cms-social").innerHTML=(site.social_links||[]).map(function(it){return "<a class=\"social-pill\" href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   var logoHtml = site.logo_image ? "<img src=\""+fixImg(site.logo_image)+"\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'\" alt=\"Logo\"><div class=\"logo-text\" style=\"display:none\">"+esc(site.site_name||"YINGMUK")+"</div>" : "<div class=\"logo-text\">"+esc(site.site_name||"YINGMUK")+"</div>";
-  document.getElementById("cms-logo").innerHTML = "<a href=\"#home\">"+logoHtml+"</a>";
+  document.getElementById("cms-logo").innerHTML = "<a href=\"javascript:goHome()\">"+logoHtml+"</a>";
+  
+  // 导航栏生成：Home 链接特殊处理
   var nav=site.nav_items||site.nav_links||[{label:"Home",url:"#home"},{label:"Products",url:"#products"},{label:"Product Show",url:"#product-shoot"},{label:"Contact",url:"#contact"}];
-  document.getElementById("cms-nav").innerHTML=nav.map(function(n){ return "<a href=\""+esc(n.url||"#")+"\">"+esc(n.label)+"</a>"; }).join("");
+  var navHtml = nav.map(function(n){
+    var label = n.label;
+    var url = n.url || "#";
+    // 如果是 Home 链接，使用 goHome 函数
+    if(label === "Home" || url === "#home") {
+      return "<a href=\"javascript:void(0)\" onclick=\"goHome()\">Home</a>";
+    }
+    // 其他链接保持锚点滚动
+    return "<a href=\""+esc(url)+"\">"+esc(label)+"</a>";
+  }).join("");
+  document.getElementById("cms-nav").innerHTML = navHtml;
+
   var slides=site.hero_slides||site.banner_slides||[];
   if(slides.length){
     document.getElementById("cms-slides").innerHTML=slides.map(function(s,i){var cap=""; if(s.title) cap+="<h2>"+esc(s.title)+"</h2>"; if(s.subtitle) cap+="<p>"+esc(s.subtitle)+"</p>"; if(s.btn_text) cap+="<a class=\"btn\" href=\""+esc(s.btn_url||"#products")+"\">"+esc(s.btn_text)+"</a>"; return "<div class=\"slide "+(i===0?"active":"")+"\"><img src=\""+fixImg(s.image)+"\"><div class=\"slide-caption\">"+cap+"</div></div>";}).join("");
@@ -251,14 +278,17 @@ function renderSite(site){
   document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform)+"</a>";}).join("");
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(f.company||site.site_name||"YINGMUK")+". All rights reserved.";
 }
+
 function renderLatest(){
   var pool=ALL_PRODUCTS.filter(function(p){return p.is_latest;}).sort(function(a,b){return a.sort_order-b.sort_order;}).slice(0,3);
   if(pool.length<3){ var used={}; pool.forEach(function(p){used[p.id]=1;}); ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).forEach(function(p){ if(pool.length<3&&!used[p.id]){pool.push(p);used[p.id]=1;} }); }
   document.getElementById("cms-latest-products").innerHTML=pool.map(function(p,i){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><span class=\"rank-badge\">TOP "+(i+1)+"</span><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><div class=\"cat-tag\">"+esc(p.category)+"</div><h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3><p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p></div></div>";}).join("");
 }
+
 function renderCategories(){
   document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+")\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
+
 function showCategory(idx){
   document.getElementById("ps-detail-view").style.display="none";
   document.getElementById("ps-catalog-grid").style.display="grid";
@@ -272,6 +302,7 @@ function showCategory(idx){
   document.getElementById("ps-current-cat-count").textContent=list.length+" items";
   document.getElementById("ps-catalog-grid").innerHTML=list.map(function(p){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><h3 style=\"font-size:16px; margin-bottom:4px;\">"+esc(p.name)+"</h3><p style=\"color:var(--accent); font-weight:600;\">"+esc(p.price)+"</p></div></div>";}).join("");
 }
+
 function showDetail(id){
   var p=ALL_PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
   document.getElementById("ps-catalog-grid").style.display="none";
@@ -296,6 +327,7 @@ function showDetail(id){
   document.getElementById("detail-content-area").innerHTML = html;
   document.getElementById("product-shoot").scrollIntoView({behavior:"smooth"});
 }
+
 function buildRelatedBlock(p){
   var recs = ALL_PRODUCTS.filter(function(x){ return x.id !== p.id && x.category === p.category; });
   if(recs.length < 4){ ALL_PRODUCTS.forEach(function(x){ if(recs.length<4 && x.id!==p.id && recs.indexOf(x)===-1) recs.push(x); }); }
@@ -303,9 +335,11 @@ function buildRelatedBlock(p){
   if(!recs.length) return "";
   return "<div class=\"related-section\" style=\"padding:0 10px;\"><h3 class=\"block-title\">Related Products</h3><div class=\"related-grid\">"+recs.map(function(r){ return "<div class=\"card\" onclick=\"showDetail('"+esc(r.id)+"')\"><img src=\""+esc(r.cover)+"\"><div class=\"card-body\"><h4 style=\"font-size:15px; margin-bottom:4px;\">"+esc(r.name)+"</h4><div style=\"color:var(--muted); font-size:13px;\">"+esc(r.category)+"</div><div class=\"rate\">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>"; }).join("")+"</div></div>";
 }
+
 function buildInquiryForm(p){
   return "<div class=\"inquiry-block\"><h3>Send us an Email</h3><form id=\"inqForm\" onsubmit=\"return doInquiry(event)\"><div class=\"inq-grid\"><div class=\"inq-field\"><label>Name <span class=\"req\">*</span></label><input type=\"text\" name=\"name\" required></div><div class=\"inq-field\"><label>Email <span class=\"req\">*</span></label><input type=\"email\" name=\"email\" required></div><div class=\"inq-field\"><label>Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"phone\" required></div><div class=\"inq-field\"><label>Country / Region <span class=\"req\">*</span></label><input type=\"text\" name=\"country\" required></div><div class=\"inq-field\"><label>Company Website <span class=\"req\">*</span></label><input type=\"text\" name=\"website\" required></div><div class=\"inq-field\"><label>Your Company <span class=\"req\">*</span></label><input type=\"text\" name=\"company\" required></div><div class=\"inq-field\"><label>Mobile Phone <span class=\"req\">*</span></label><input type=\"text\" name=\"mobile\" required></div><div class=\"inq-field\"><label>Products <span class=\"req\">*</span></label><input type=\"text\" name=\"products\" value=\""+esc(p.name)+"\" required></div></div><div class=\"inq-field\"><label>Message <span class=\"req\">*</span></label><textarea name=\"message\" rows=\"5\" required></textarea></div><button type=\"submit\" class=\"btn\">Send Inquiry</button><div class=\"inq-msg\" id=\"inqMsg\"></div></form></div>";
 }
+
 function doSidebarSubscribe(e){
   e.preventDefault();
   var v=document.getElementById("sidebarSubEmail").value;
@@ -313,6 +347,7 @@ function doSidebarSubscribe(e){
   document.getElementById("sidebarSubEmail").value="";
   return false;
 }
+
 function doInquiry(e){
   e.preventDefault();
   var fd=new FormData(e.target);
@@ -322,6 +357,7 @@ function doInquiry(e){
   document.getElementById("inqMsg").textContent="Opening your email app... please send.";
   return false;
 }
+
 function switchTab(name, btn){ document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");}); document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active");}); btn.classList.add("active"); document.getElementById("tab-"+name).classList.add("active"); }
 function switchImg(t,src){ document.querySelectorAll(".detail-thumb").forEach(function(x){x.classList.remove("active");}); t.classList.add("active"); document.getElementById("ps-main-img").src=src; currentZoom=1; applyZoom(); }
 function toggleZoom(img){ if(currentZoom>1){currentZoom=1;}else{currentZoom=2;} applyZoom(); img.classList.toggle("zoomed",currentZoom>1); }

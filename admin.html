@@ -14,16 +14,18 @@ header{background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;display
 .btn{padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:14px;font-weight:500;margin-right:10px}
 .btn-primary{background:#e11d48;color:#fff}.btn-secondary{background:#f3f4f6;color:#374151}.btn-success{background:#10b981;color:#fff}.btn-danger{background:#fee2e2;color:#991b1b}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-weight:600;margin-bottom:6px}
 .form-group input,.form-group textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:4px}
 .product-list{display:grid;gap:16px}
 .product-item{border:1px solid #e5e7eb;border-radius:8px;padding:16px;display:flex;gap:16px;align-items:flex-start}
-.product-item img{width:80px;height:80px;object-fit:cover;border-radius:4px}
+.product-item img{width:80px;height:80px;object-fit:cover;border-radius:4px;background:#f9fafb}
 .product-item-info{flex:1}
 .status{margin-top:16px;padding:12px;border-radius:4px;display:none}
 .status.ok{display:block;background:#d1fae5;color:#065f46}
 .status.err{display:block;background:#fee2e2;color:#991b1b}
+.status.info{display:block;background:#dbeafe;color:#1e40af}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;padding:40px 20px;overflow-y:auto}
 .modal.open{display:flex;justify-content:center}
 .modal-content{background:#fff;border-radius:8px;max-width:800px;width:100%;padding:30px}
@@ -34,37 +36,187 @@ header{background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;display
 </head>
 <body>
 <div class="container">
-<header><h1>🎨 产品管理</h1><button class="btn btn-secondary" onclick="loadData()">🔄 加载数据</button></header>
-<div class="section"><h2>⚙️ GitHub 设置</h2><div class="grid3"><div class="form-group"><label>Token</label><input type="password" id="token"></div><div class="form-group"><label>用户名</label><input type="text" id="owner" value="vincentting"></div><div class="form-group"><label>仓库</label><input type="text" id="repo" value="yingmukweb"></div></div><button class="btn btn-primary" onclick="saveSettings()">保存</button><button class="btn btn-secondary" onclick="testConnection()">测试</button><div class="status" id="status"></div></div>
-<div class="section"><h2>📦 产品列表</h2><button class="btn btn-primary" onclick="openModal()">+ 添加产品</button><button class="btn btn-success" onclick="sync()">🚀 同步</button><div class="product-list" id="list" style="margin-top:20px"></div></div>
+<header><h1>🎨 产品管理 (阿里风格版)</h1><button class="btn btn-secondary" onclick="loadData()">🔄 加载数据</button></header>
+
+<div class="section">
+<h2>⚙️ GitHub 设置</h2>
+<div class="grid3">
+<div class="form-group"><label>Token</label><input type="password" id="token"></div>
+<div class="form-group"><label>用户名</label><input type="text" id="owner" value="vincentting"></div>
+<div class="form-group"><label>仓库</label><input type="text" id="repo" value="yingmukweb"></div>
 </div>
-<div class="modal" id="modal"><div class="modal-content"><button class="close-btn" onclick="closeModal()">×</button><h3 style="margin-bottom:20px">编辑产品</h3><input type="hidden" id="pId"><div class="grid3"><div class="form-group"><label>名称 *</label><input type="text" id="pName"></div><div class="form-group"><label>分类 *</label><input type="text" id="pCat"></div><div class="form-group"><label>SKU</label><input type="text" id="pSku"></div></div><div class="form-group"><label>主图</label><input type="text" id="pCover"><button class="btn btn-secondary" onclick="uploadMain()" style="margin-top:5px">上传</button></div><div class="form-group"><label>描述</label><textarea id="pSummary" rows="2"></textarea></div><div class="grid3"><div class="form-group"><label>价格</label><input type="text" id="pPrice"></div><div class="form-group"><label>MOQ</label><input type="text" id="pMoq"></div><div class="form-group"><label>优先级</label><input type="number" id="pSort" value="999"></div></div><div class="form-group"><label><input type="checkbox" id="pLatest"> 设为首页推荐</label></div><div class="form-group"><label>相册</label><div id="gallery"></div><button class="btn btn-secondary" onclick="addGallery()" style="margin-top:5px">+ 添加</button><button class="btn btn-secondary" onclick="uploadGallery()" style="margin-top:5px">📤 批量上传</button><input type="file" id="galUpload" multiple style="display:none" onchange="handleGalUpload(this)"></div><div class="form-group"><label>详细描述</label><textarea id="pDesc" rows="4"></textarea></div><button class="btn btn-primary" onclick="save()">保存</button></div></div>
-<input type="file" id="mainUpload" style="display:none">
+<button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+<button class="btn btn-secondary" onclick="testConnection()">测试连接</button>
+<div class="status" id="status"></div>
+</div>
+
+<div class="section">
+<h2>📦 产品列表</h2>
+<button class="btn btn-primary" onclick="openModal()">+ 添加产品</button>
+<button class="btn btn-success" onclick="sync()">🚀 同步到网站</button>
+<div class="status" id="syncStatus"></div>
+<div class="product-list" id="list" style="margin-top:20px"></div>
+</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close-btn" onclick="closeModal()">×</button>
+<h3 style="margin-bottom:20px" id="modalTitle">编辑产品</h3>
+<input type="hidden" id="pId">
+
+<!-- 1. 基础信息 -->
+<h4 style="margin:10px 0;color:#e11d48">1. 基础信息</h4>
+<div class="grid2">
+<div class="form-group"><label>产品名称 *</label><input type="text" id="pName"></div>
+<div class="form-group"><label>分类 * (要和 CMS 分类名一致)</label><input type="text" id="pCat"></div>
+</div>
+<div class="form-group"><label>SKU</label><input type="text" id="pSku"></div>
+<div class="form-group"><label>短描述 (列表页显示)</label><textarea id="pSummary" rows="2"></textarea></div>
+
+<!-- 2. 关键交易信息 (阿里风格顶部显示) -->
+<h4 style="margin:20px 0 10px;color:#e11d48">2. 关键交易信息 (显示在详情页顶部)</h4>
+<div class="grid3">
+<div class="form-group"><label>Price (价格)</label><input type="text" id="pPrice" placeholder="CN¥0.50 - CN¥0.80"></div>
+<div class="form-group"><label>MOQ (起订量)</label><input type="text" id="pMoq" placeholder="100 pieces"></div>
+<div class="form-group"><label>Lead Time (交货期)</label><input type="text" id="pLeadTime" placeholder="7-15 days"></div>
+</div>
+<div class="grid2">
+<div class="form-group"><label>Supply Ability (产能)</label><input type="text" id="pSupply" placeholder="50000 pieces/month"></div>
+<div class="form-group"><label>Priority (优先级，越小越前)</label><input type="number" id="pSort" value="999"></div>
+</div>
+<div class="form-group"><label><input type="checkbox" id="pLatest"> 设为首页推荐 (Latest Products)</label></div>
+
+<!-- 3. 图片 (支持批量) -->
+<h4 style="margin:20px 0 10px;color:#e11d48">3. 图片 (主图 + 相册)</h4>
+<div class="form-group">
+<label>主图 (Cover) - 选多张时第一张为主图</label>
+<div style="display:flex;gap:10px">
+<input type="text" id="pCover" placeholder="/images/xxx.jpg">
+<button class="btn btn-secondary" onclick="uploadMain(true)">📤 批量上传 (多选)</button>
+</div>
+</div>
+<div class="form-group">
+<label>相册图 (Gallery)</label>
+<div id="gallery"></div>
+<button class="btn btn-secondary" onclick="addGallery()">+ 手动加链接</button>
+<button class="btn btn-secondary" onclick="uploadGallery()">📤 批量上传到相册</button>
+<input type="file" id="galUpload" multiple accept="image/*" style="display:none" onchange="handleGalUpload(this)">
+</div>
+
+<!-- 4. 详细参数 (Specifications 表格用) -->
+<h4 style="margin:20px 0 10px;color:#e11d48">4. 详细参数 (Specifications)</h4>
+<div id="attrList"></div>
+<button class="btn btn-secondary" onclick="addAttrRow()">+ 添加参数 (如 Material: PVC)</button>
+
+<!-- 5. 包装与详细描述 -->
+<h4 style="margin:20px 0 10px;color:#e11d48">5. 包装与详细描述</h4>
+<div class="form-group"><label>Packaging Details (包装)</label><input type="text" id="pPackage" placeholder="100pcs/box"></div>
+<div class="form-group"><label>Detailed Description (详细描述)</label><textarea id="pDesc" rows="6"></textarea></div>
+
+<div style="margin-top:30px;display:flex;gap:10px;justify-content:flex-end">
+<button class="btn btn-primary" onclick="save()">保存产品</button>
+</div>
+<div class="status" id="modalStatus"></div>
+</div>
+</div>
+<input type="file" id="mainUpload" multiple accept="image/*" style="display:none">
+
 <script>
-var products=[],API="https://api.github.com",gal=[];
-function S(){return{token:document.getElementById("token").value,owner:document.getElementById("owner").value,repo:document.getElementById("repo").value}}
-function saveSettings(){localStorage.setItem("adm",JSON.stringify(S()));show("✓ 已保存","ok")}
-function loadSettings(){var r=localStorage.getItem("adm");if(r){var s=JSON.parse(r);document.getElementById("token").value=s.token||"";document.getElementById("owner").value=s.owner||"vincentting";document.getElementById("repo").value=s.repo||"yingmukweb"}}
+var products=[],API="https://api.github.com",gal=[],loadedOnce=false;
+function S(){return{token:document.getElementById("token").value.trim(),owner:document.getElementById("owner").value.trim(),repo:document.getElementById("repo").value.trim(),branch:"main"}}
+function saveSettings(){localStorage.setItem("adm",JSON.stringify(S()));show("status","ok","✓ 设置已保存")}
+function loadSettings(){var r=localStorage.getItem("adm");if(r){try{var s=JSON.parse(r);document.getElementById("token").value=s.token||"";document.getElementById("owner").value=s.owner||"vincentting";document.getElementById("repo").value=s.repo||"yingmukweb"}catch(e){}}}
 function H(){return{"Authorization":"token "+S().token,"Accept":"application/vnd.github+json"}}
-function show(m,c){var e=document.getElementById("status");e.className="status "+c;e.textContent=m}
-async function sha(p){var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p+"?ref=main",{headers:H()});return r.ok?(await r.json()).sha:null}
-async function put(p,c,m){var b={message:m,content:btoa(unescape(encodeURIComponent(c))),branch:"main"};var s=await sha(p);if(s)b.sha=s;var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p,{method:"PUT",headers:H(),body:JSON.stringify(b)});if(!r.ok)throw new Error("HTTP "+r.status)}
-async function putBin(p,b64,m){var b={message:m,content:b64,branch:"main"};var s=await sha(p);if(s)b.sha=s;var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p,{method:"PUT",headers:H(),body:JSON.stringify(b)});if(!r.ok)throw new Error("HTTP "+r.status)}
-async function testConnection(){try{show("测试中...","");var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo,{headers:H()});show(r.ok?"✓ 成功":"✗ 失败",r.ok?"ok":"err")}catch(e){show("✗ "+e.message,"err")}}
-async function loadData(){try{show("加载中...","");var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/data.json?ref=main",{headers:H()});if(!r.ok)throw new Error("HTTP "+r.status);var j=await r.json();var t=decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));var d=JSON.parse(t);products=(d.products||[]).map(p=>({id:p.id||Date.now().toString(),name:p.name,category_name:p.category_name||"General",cover:p.cover||"",gallery:p.gallery||[],summary:p.summary||"",sku:p.sku||"",sort_order:p.sort_order||999,is_latest:!!p.is_latest,price:p.price||"",moq:p.moq||"",package_info:p.package_info||"",attributes:p.attributes||[],description:p.description||""}));render();show("✓ 加载 "+products.length+" 个","ok")}catch(e){show("✗ "+e.message,"err")}}
-function render(){var l=document.getElementById("list");if(!products.length){l.innerHTML="<p style='text-align:center;color:#6b7280;padding:20px'>暂无产品</p>";return}l.innerHTML=products.map((p,i)=>"<div class='product-item'><img src='"+p.cover+"' onerror='this.style.visibility=hidden'><div class='product-item-info'><h3>"+p.name+" <span style='background:#eef2f7;padding:2px 8px;border-radius:12px;font-size:12px'>"+p.category_name+"</span>"+(p.is_latest?" <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:12px;font-size:12px'>首页</span>":"")+"</h3><p style='color:#6b7280;font-size:13px'>"+p.summary+"</p></div><div><button class='btn btn-secondary' onclick='edit("+i+")'>编辑</button> <button class='btn btn-danger' onclick='del("+i+")'>删除</button></div></div>").join("")}
-function openModal(p){document.getElementById("pId").value=p?products.indexOf(p):"";document.getElementById("pName").value=p?p.name:"";document.getElementById("pCat").value=p?p.category_name:"";document.getElementById("pCover").value=p?p.cover:"";document.getElementById("pSummary").value=p?p.summary:"";document.getElementById("pPrice").value=p?p.price:"";document.getElementById("pMoq").value=p?p.moq:"";document.getElementById("pSku").value=p?p.sku:"";document.getElementById("pSort").value=p?p.sort_order:999;document.getElementById("pLatest").checked=p?!!p.is_latest:false;document.getElementById("pDesc").value=p?p.description:"";gal=p?(p.gallery||[]):[];renderGal();document.getElementById("modal").classList.add("open")}
+function show(id,cls,msg){var e=document.getElementById(id);e.className="status "+cls;e.textContent=msg}
+function b64(str){return btoa(unescape(encodeURIComponent(str)))}
+async function sha(p){var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p+"?ref="+S().branch,{headers:H(),cache:"no-store"});if(r.ok){var j=await r.json();return j.sha}return null}
+async function put(p,contentStr,m){var url=API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p;for(var i=0;i<3;i++){var s=await sha(p);var body={message:m,content:b64(contentStr),branch:S().branch};if(s)body.sha=s;var r=await fetch(url,{method:"PUT",headers:H(),body:JSON.stringify(body)});if(r.ok)return true;if(r.status===409)continue;var t=await r.text();throw new Error("HTTP "+r.status+" "+t.slice(0,120))}throw new Error("写入冲突 (409)，请先点【加载数据】")}
+async function putBin(p,b64str,m){var url=API+"/repos/"+S().owner+"/"+S().repo+"/contents/"+p;for(var i=0;i<3;i++){var s=await sha(p);var body={message:m,content:b64str,branch:S().branch};if(s)body.sha=s;var r=await fetch(url,{method:"PUT",headers:H(),body:JSON.stringify(body)});if(r.ok)return true;if(r.status===409)continue;throw new Error("上传 HTTP "+r.status)}throw new Error("上传冲突")}
+async function testConnection(){if(!S().token){show("status","err","先填 Token");return}try{show("status","info","测试中...");var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo,{headers:H(),cache:"no-store"});show("status",r.ok?"ok":"err",r.ok?"✓ 连接成功":"✗ 失败 HTTP "+r.status)}catch(e){show("status","err","✗ "+e.message)}}
+async function loadData(){if(!S().token){show("syncStatus","err","先填 Token");return}try{show("syncStatus","info","加载中...");var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/data.json?ref="+S().branch,{headers:H(),cache:"no-store"});if(!r.ok)throw new Error("读取失败");var j=await r.json();var t=decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));var d=JSON.parse(t);products=(d.products||[]).map(function(p){return{id:p.id||("prod_"+Date.now()),name:p.name,category_name:p.category_name||"General",cover:p.cover||"",gallery:p.gallery||[],summary:p.summary||"",sku:p.sku||"",sort_order:(p.sort_order!=null?p.sort_order:999),is_latest:!!(p.is_latest||p.pinned),price:p.price||"",moq:p.moq||"",lead_time:p.lead_time||"",supply_ability:p.supply_ability||"",package_info:p.package_info||"",attributes:p.attributes||[],description:p.description||""}});loadedOnce=true;render();show("syncStatus","ok","✓ 加载了 "+products.length+" 个产品")}catch(e){show("syncStatus","err","✗ "+e.message)}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function render(){var l=document.getElementById("list");if(!products.length){l.innerHTML="<p style='text-align:center;color:#6b7280;padding:20px'>暂无产品</p>";return}l.innerHTML=products.map(function(p,i){return "<div class='product-item'><img src='"+p.cover+"' onerror='this.style.visibility=hidden'><div class='product-item-info'><h3>"+esc(p.name)+" <span style='background:#eef2f7;padding:2px 8px;border-radius:12px;font-size:12px'>"+esc(p.category_name)+"</span>"+(p.is_latest?" <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:12px;font-size:12px'>首页</span>":"")+"</h3><p style='color:#6b7280;font-size:13px'>"+esc(p.price)+" | MOQ: "+esc(p.moq)+"</p></div><div><button class='btn btn-secondary' onclick='edit("+i+")'>编辑</button> <button class='btn btn-danger' onclick='del("+i+")'>删除</button></div></div>"}).join("")}
+function openModal(p){
+  document.getElementById("modalTitle").textContent=p?"编辑产品":"添加产品";
+  document.getElementById("pId").value=p?String(products.indexOf(p)):"";
+  document.getElementById("pName").value=p?p.name:"";
+  document.getElementById("pCat").value=p?p.category_name:"";
+  document.getElementById("pSku").value=p?p.sku:"";
+  document.getElementById("pCover").value=p?p.cover:"";
+  document.getElementById("pSummary").value=p?p.summary:"";
+  document.getElementById("pPrice").value=p?p.price:"";
+  document.getElementById("pMoq").value=p?p.moq:"";
+  document.getElementById("pLeadTime").value=p?p.lead_time:"";
+  document.getElementById("pSupply").value=p?p.supply_ability:"";
+  document.getElementById("pSort").value=p?p.sort_order:999;
+  document.getElementById("pPackage").value=p?p.package_info:"";
+  document.getElementById("pLatest").checked=p?!!p.is_latest:false;
+  document.getElementById("pDesc").value=p?p.description:"";
+  gal=p?(p.gallery||[]).slice():[];renderGal();
+  renderAttr(p?(p.attributes||[]):[]);
+  document.getElementById("modalStatus").className="status";
+  document.getElementById("modal").classList.add("open");
+}
 function closeModal(){document.getElementById("modal").classList.remove("open")}
 function edit(i){openModal(products[i])}
-function del(i){if(confirm("删除?")){products.splice(i,1);render()}}
-function renderGal(){document.getElementById("gallery").innerHTML=gal.map((u,i)=>"<div class='dynamic-row'><input value='"+u+"' onchange='gal["+i+"]=this.value'><button class='btn btn-danger' onclick='gal.splice("+i+",1);renderGal()' style='padding:5px 10px'>×</button></div>").join("")}
+function del(i){if(confirm("删除？")){products.splice(i,1);render()}}
+function renderGal(){document.getElementById("gallery").innerHTML=gal.map(function(u,i){return "<div class='dynamic-row'><input value='"+esc(u)+"' onchange='gal["+i+"]=this.value'><button class='btn btn-danger' onclick='gal.splice("+i+",1);renderGal()' style='padding:5px 10px'>×</button></div>"}).join("")}
 function addGallery(){gal.push("");renderGal()}
+// 批量上传逻辑：第一张做主图，其余做相册
+function uploadMain(isBatch){
+  document.getElementById("mainUpload").onchange=function(e){
+    var fs=e.target.files;if(!fs.length)return;
+    show("modalStatus","info","上传中...");
+    var idx=0;
+    function next(){
+      if(idx>=fs.length){show("modalStatus","ok","✓ 上传完成！第一张已设为主图，其余加入相册");return}
+      var f=fs[idx];
+      var r=new FileReader();
+      r.onload=async function(){
+        try{
+          var b=r.result.split(",")[1];
+          var n="img_"+Date.now()+"_"+idx+"_"+f.name.replace(/[^a-zA-Z0-9.]/g,"_");
+          await putBin("images/"+n,b,"upload");
+          var path="/images/"+n;
+          if(idx===0){document.getElementById("pCover").value=path;} // 第一张做主图
+          else{gal.push(path);renderGal();} // 其余做相册
+          idx++;next();
+        }catch(err){show("modalStatus","err","✗ "+f.name+" 失败");idx++;next()}
+      };
+      r.readAsDataURL(f);
+    }
+    next();
+  };
+  document.getElementById("mainUpload").click();
+}
 function uploadGallery(){document.getElementById("galUpload").click()}
-function handleGalUpload(inp){var fs=inp.files;if(!fs.length)return;var i=0;show("上传中...","");function next(){if(i>=fs.length){show("✓ 完成","ok");inp.value="";return}var f=fs[i];var r=new FileReader();r.onload=async function(){try{var b64=r.result.split(",")[1];var n="img_"+Date.now()+"_"+i+"_"+f.name.replace(/[^a-zA-Z0-9.]/g,"_");await putBin("images/"+n,b64,"upload");gal.push("/images/"+n);renderGal();i++;next()}catch(e){show("✗ "+f.name,"err");i++;next()}};r.readAsDataURL(f)}next()}
-function uploadMain(){document.getElementById("mainUpload").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=async function(){try{var b64=r.result.split(",")[1];var n="main_"+Date.now()+"_"+f.name.replace(/[^a-zA-Z0-9.]/g,"_");await putBin("images/"+n,b64,"upload");document.getElementById("pCover").value="/images/"+n;show("✓ 上传成功","ok")}catch(e){show("✗ "+e.message,"err")}};r.readAsDataURL(f)};document.getElementById("mainUpload").click()}
-function save(){var n=document.getElementById("pName").value.trim(),c=document.getElementById("pCat").value.trim();if(!n||!c){show("名称和分类必填","err");return}var p={id:document.getElementById("pId").value||("prod_"+Date.now()),name:n,category_name:c,cover:document.getElementById("pCover").value,summary:document.getElementById("pSummary").value,price:document.getElementById("pPrice").value,moq:document.getElementById("pMoq").value,sku:document.getElementById("pSku").value,sort_order:parseInt(document.getElementById("pSort").value)||999,is_latest:document.getElementById("pLatest").checked,gallery:gal.filter(x=>x.trim()),description:document.getElementById("pDesc").value};var idx=document.getElementById("pId").value;if(idx!=="")products[parseInt(idx)]=p;else products.push(p);render();closeModal();show("✓ 已暂存，记得点同步","ok")}
-async function sync(){if(!S().token){show("先填 Token","err");return}if(!products.length){if(!confirm("列表为空，确定清空？"))return}try{show("同步中...","");var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/data.json?ref=main",{headers:H()});if(!r.ok)throw new Error("读取失败");var j=await r.json();var t=decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));var d=JSON.parse(t);d.products=products.map(p=>({name:p.name,category_name:p.category_name,cover:p.cover,gallery:p.gallery,summary:p.summary,sku:p.sku,sort_order:p.sort_order,is_latest:p.is_latest,price:p.price,moq:p.moq,package_info:p.package_info,attributes:p.attributes,description:p.description}));await put("data.json",JSON.stringify(d,null,2),"Update products");show("✓ 同步成功","ok")}catch(e){show("✗ "+e.message,"err")}}
-loadSettings();
+function handleGalUpload(inp){var fs=inp.files;if(!fs.length)return;var i=0;show("modalStatus","info","上传相册...");function next(){if(i>=fs.length){show("modalStatus","ok","✓ 相册上传完成");inp.value="";return}var f=fs[i];var r=new FileReader();r.onload=async function(){try{var b=r.result.split(",")[1];var n="gal_"+Date.now()+"_"+i+"_"+f.name.replace(/[^a-zA-Z0-9.]/g,"_");await putBin("images/"+n,b,"upload");gal.push("/images/"+n);renderGal();i++;next()}catch(e){show("modalStatus","err","✗ "+f.name);i++;next()}};r.readAsDataURL(f)}next()}
+function renderAttr(list){document.getElementById("attrList").innerHTML=(list||[]).map(function(a){return "<div class='dynamic-row'><input placeholder='Key (如 Material)' value='"+esc(a.k)+"'><input placeholder='Value (如 PVC)' value='"+esc(a.v)+"'><button class='btn btn-danger' onclick='this.parentElement.remove()' style='padding:5px 10px'>×</button></div>"}).join("")}
+function addAttrRow(){var d=document.createElement("div");d.className="dynamic-row";d.innerHTML="<input placeholder='Key'><input placeholder='Value'><button class='btn btn-danger' onclick='this.parentElement.remove()' style='padding:5px 10px'>×</button>";document.getElementById("attrList").appendChild(d)}
+function save(){
+  var n=document.getElementById("pName").value.trim(),c=document.getElementById("pCat").value.trim();
+  if(!n||!c){show("modalStatus","err","名称和分类必填");return}
+  var attrs=[];document.querySelectorAll("#attrList .dynamic-row").forEach(function(row){var ins=row.querySelectorAll("input");if(ins[0].value.trim())attrs.push({k:ins[0].value.trim(),v:ins[1].value.trim()})});
+  var g=[];document.querySelectorAll("#gallery input").forEach(function(inp){if(inp.value.trim())g.push(inp.value.trim())});
+  var p={id:document.getElementById("pId").value||("prod_"+Date.now()),name:n,category_name:c,cover:document.getElementById("pCover").value.trim(),gallery:g,summary:document.getElementById("pSummary").value.trim(),price:document.getElementById("pPrice").value.trim(),moq:document.getElementById("pMoq").value.trim(),lead_time:document.getElementById("pLeadTime").value.trim(),supply_ability:document.getElementById("pSupply").value.trim(),sku:document.getElementById("pSku").value.trim(),sort_order:parseInt(document.getElementById("pSort").value)||999,is_latest:document.getElementById("pLatest").checked,package_info:document.getElementById("pPackage").value.trim(),attributes:attrs,description:document.getElementById("pDesc").value.trim()};
+  var idx=document.getElementById("pId").value;
+  if(idx!=="")products[parseInt(idx)]=p;else products.push(p);
+  render();closeModal();show("syncStatus","info","✓ 已暂存，记得点【同步到网站】");
+}
+async function sync(){
+  if(!S().token){show("syncStatus","err","先填 Token");return}
+  if(!loadedOnce&&products.length===0){show("syncStatus","err","⚠️ 请先点【加载数据】");return}
+  if(products.length===0){if(!confirm("列表为空，确定清空？"))return}
+  try{show("syncStatus","info","同步中...");
+    var r=await fetch(API+"/repos/"+S().owner+"/"+S().repo+"/contents/data.json?ref="+S().branch,{headers:H(),cache:"no-store"});
+    var d={};if(r.ok){var j=await r.json();d=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
+    d.products=products.map(function(p){return{id:p.id,name:p.name,category_name:p.category_name,cover:p.cover,gallery:p.gallery,summary:p.summary,sku:p.sku,sort_order:p.sort_order,is_latest:p.is_latest,price:p.price,moq:p.moq,lead_time:p.lead_time,supply_ability:p.supply_ability,package_info:p.package_info,attributes:p.attributes,description:p.description}});
+    await put("data.json",JSON.stringify(d,null,2),"Update products");
+    show("syncStatus","ok","✓ 同步成功！网站约 1 分钟后更新");
+  }catch(e){show("syncStatus","err","✗ "+e.message)}
+}
+loadSettings();render();
 </script>
 </body>
 </html>

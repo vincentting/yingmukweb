@@ -1,24 +1,3 @@
 {
-  "products": [
-    {
-      "name": "100pcs/box cute adoble fashion children rings for present prize",
-      "category_name": "rings",
-      "cover": "",
-      "gallery": [],
-      "summary": "rings",
-      "sku": "",
-      "sort_order": 999,
-      "is_latest": false
-    },
-    {
-      "name": "12pc/box",
-      "category_name": "rings",
-      "cover": "/images/1778441090093--1045264585.jpg",
-      "gallery": [],
-      "summary": "",
-      "sku": "",
-      "sort_order": 3,
-      "is_latest": false
-    }
-  ]
+  "products": []
 }

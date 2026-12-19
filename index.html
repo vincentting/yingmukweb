@@ -330,14 +330,14 @@ function renderSite(site){
     return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
   }).join("");
 
-  var f=site.footer||{};
-  document.getElementById("ft-company").textContent=pick(f,["company","site_name"])||site.site_name||"YINGMUK";
-  document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
-  var email=pick(f,["email"])||"info@yingmuk.com";
-  var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
-  document.getElementById("ft-phone").textContent=pick(f,["phone"])||"+86 000 0000 0000";
-  document.getElementById("ft-whatsapp").textContent=pick(f,["whatsapp","phone"])||"+86 000 0000 0000";
-  document.getElementById("ft-address").textContent=pick(f,["address"])||"Shenzhen, Guangdong, China";
+var f=site.footer_contact||{};
+document.getElementById("ft-company").textContent=pick(f,["company_name"])||site.site_name||"YINGMUK";
+document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
+var email=pick(f,["email"])||"info@yingmuk.com";
+var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
+document.getElementById("ft-phone").textContent=pick(f,["phone"])||"+86 000 0000 0000";
+document.getElementById("ft-whatsapp").textContent=pick(f,["phone"])||"+86 000 0000 0000";
+document.getElementById("ft-address").textContent=pick(f,["address"])||"Shenzhen, Guangdong, China";
   document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform||it.name||"")+"</a>";}).join("");
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }

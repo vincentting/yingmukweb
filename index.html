@@ -218,10 +218,12 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
 </div></footer>
 <script>
 var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1, SITE_INFO={};
+var currentPage = 1;
+var pageSize = 9;
+
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-// 从对象里按候选 key 顺序取第一个非空值
 function pick(obj, names){
   if(!obj) return "";
   for(var i=0;i<names.length;i++){
@@ -230,7 +232,7 @@ function pick(obj, names){
   }
   return "";
 }
-// 智能查找 about 对象：先试常见 key，再扫描所有含 about/关于 的 key
+
 function findAbout(site){
   var direct=[site.about, site.about_us, site.about_section, site.aboutus, site['关于我们'], site['about us']];
   for(var i=0;i<direct.length;i++){
@@ -274,7 +276,6 @@ Promise.all([
 ]).then(function(res){
   var data=res[0]||{}, site=res[1]||{};
   SITE_INFO=site;
-  console.log("site 顶层keys:", Object.keys(site));
   var cmsCats=site.product_shoot_categories||[];
   CATEGORIES=cmsCats.map(function(c){ return {name:c.category_name, desc:c.category_desc||"", cover:fixImg(c.category_image||""), count:0}; });
   ALL_PRODUCTS=(data.products||[]).map(function(p,i){
@@ -285,7 +286,7 @@ Promise.all([
     if(catObj){ catObj.count++; } else { CATEGORIES.push({name:pCat, desc:"", cover:imgs[0]||"", count:1}); }
     return {id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat, cover:imgs[0]||"", images:imgs.length?imgs:[""], price:p.price||"", moq:p.moq||"", sku:p.sku||"", lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month", package_info:p.package_info||"Standard export packing", summary:p.summary||p.description||"", description:p.description||p.summary||"", attributes:p.attributes||[], sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned)};
   });
-  renderSite(site); renderLatest(); renderCategories(); showCategory(-1);
+  renderSite(site); renderLatest(1); renderCategories(); showCategory(-1);
 });
 
 function renderSite(site){
@@ -309,19 +310,13 @@ function renderSite(site){
     startSlideTimer();
   } else { document.getElementById("hero-slider").style.display="none"; }
 
-  // ===== About Us：智能查找 + 多 key 兼容 =====
   var aboutObj=findAbout(site);
-  console.log("About Us 命中对象:", aboutObj);
   var aboutTitle=pick(aboutObj,["title","section_name","栏目名称","name","heading","标题"]);
   var aboutContent=pick(aboutObj,["content","company_intro","公司介绍","desc","description","text","intro","body"]);
-  // 如果 aboutObj 本身是空，但 site 顶层直接有 about 文本，兜底
-  if(!aboutContent){
-    aboutContent=pick(site,["about_text","company_intro","公司介绍"]);
-  }
+  if(!aboutContent){ aboutContent=pick(site,["about_text","company_intro","公司介绍"]); }
   document.getElementById("cms-about-title").textContent=aboutTitle||"About Us";
   document.getElementById("cms-about-content").textContent=aboutContent||"";
 
-  // ===== News：兼容中英文 =====
   var newsList=site.news||site.news_list||site['新闻动态']||site['新闻']||[];
   document.getElementById("cms-news").innerHTML=newsList.map(function(n){
     var date=pick(n,["date","日期","Date"]);
@@ -331,23 +326,56 @@ function renderSite(site){
     return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
   }).join("");
 
-var f=site.footer_contact||{};
-document.getElementById("ft-company").textContent=pick(f,["company_name"])||site.site_name||"YINGMUK";
-document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
-var email=pick(f,["email"])||"info@yingmuk.com";
-var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
-document.getElementById("ft-phone").textContent=pick(f,["phone"])||"+86 000 0000 0000";
-document.getElementById("ft-whatsapp").textContent=pick(f,["phone"])||"+86 000 0000 0000";
-document.getElementById("ft-address").textContent=pick(f,["address"])||"Shenzhen, Guangdong, China";
+  var f=site.footer_contact||{};
+  document.getElementById("ft-company").textContent=pick(f,["company_name"])||site.site_name||"YINGMUK";
+  document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
+  var email=pick(f,["email"])||"info@yingmuk.com";
+  var em=document.getElementById("ft-email"); em.textContent=email; em.href="mailto:"+email;
+  document.getElementById("ft-phone").textContent=pick(f,["phone"])||"+86 000 0000 0000";
+  document.getElementById("ft-whatsapp").textContent=pick(f,["phone"])||"+86 000 0000 0000";
+  document.getElementById("ft-address").textContent=pick(f,["address"])||"Shenzhen, Guangdong, China";
   document.getElementById("ft-social").innerHTML=(site.social_links||[]).map(function(it){return "<a href=\""+esc(it.url||"#")+"\" target=\"_blank\">"+esc(it.platform||it.name||"")+"</a>";}).join("");
-  document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company"])||site.site_name||"YINGMUK")+". All rights reserved.";
+  document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company_name"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
-function renderLatest(){
-  var pool=ALL_PRODUCTS.filter(function(p){return p.is_latest;}).sort(function(a,b){return a.sort_order-b.sort_order;}).slice(0,3);
-  if(pool.length<3){ var used={}; pool.forEach(function(p){used[p.id]=1;}); ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).forEach(function(p){ if(pool.length<3&&!used[p.id]){pool.push(p);used[p.id]=1;} }); }
-  document.getElementById("cms-latest-products").innerHTML=pool.map(function(p,i){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><span class=\"rank-badge\">TOP "+(i+1)+"</span><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><div class=\"cat-tag\">"+esc(p.category)+"</div><h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3><p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p></div></div>";}).join("");
+function renderLatest(page) {
+    if (!page) page = 1;
+    currentPage = page;
+    
+    var allProducts = ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;});
+    var totalPages = Math.ceil(allProducts.length / pageSize);
+    var start = (page - 1) * pageSize;
+    var end = start + pageSize;
+    var pageProducts = allProducts.slice(start, end);
+    
+    var html = pageProducts.map(function(p) {
+        return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\">" +
+               "<img src=\""+esc(p.cover)+"\">" +
+               "<div class=\"card-body\">" +
+               "<div class=\"cat-tag\">"+esc(p.category)+"</div>" +
+               "<h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3>" +
+               "<p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p>" +
+               "</div></div>";
+    }).join("");
+    
+    document.getElementById("cms-latest-products").innerHTML = html;
+    
+    var paginationHtml = "";
+    if (totalPages > 1) {
+        paginationHtml = "<div style='display:flex; justify-content:center; gap:10px; margin-top:30px; flex-wrap:wrap;'>";
+        for (var i = 1; i <= totalPages; i++) {
+            var style = (i === page) ? "background:var(--accent); color:#fff; border:none;" : "background:#fff; color:var(--text); border:1px solid var(--border);";
+            paginationHtml += "<button onclick='renderLatest("+i+")' style='padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; "+style+"'>"+i+"</button>";
+        }
+        paginationHtml += "</div>";
+    }
+    document.getElementById("cms-pagination").innerHTML = paginationHtml;
+    
+    if (page > 1) {
+        document.getElementById("products").scrollIntoView({behavior: "smooth"});
+    }
 }
+
 function renderCategories(){
   document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+")\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
@@ -409,7 +437,7 @@ function doInquiry(e){
   e.preventDefault();
   var fd=new FormData(e.target);
   var body="Name: "+fd.get("name")+"%0D%0AEmail: "+fd.get("email")+"%0D%0APhone: "+fd.get("phone")+"%0D%0ACountry: "+fd.get("country")+"%0D%0AWebsite: "+fd.get("website")+"%0D%0ACompany: "+fd.get("company")+"%0D%0AMobile: "+fd.get("mobile")+"%0D%0AProducts: "+fd.get("products")+"%0D%0AMessage: "+fd.get("message");
-  var to=(SITE_INFO.footer&&SITE_INFO.footer.email)||"info@yingmuk.com";
+  var to=(SITE_INFO.footer_contact&&SITE_INFO.footer_contact.email)||"info@yingmuk.com";
   window.location.href="mailto:"+to+"?subject=Inquiry for "+encodeURIComponent(fd.get("products"))+"&body="+body;
   document.getElementById("inqMsg").textContent="Opening your email app... please send.";
   return false;

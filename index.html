@@ -43,6 +43,28 @@ section.block { padding:56px 0; }
 .grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; }
 @media (max-width:900px){ .grid-3{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:600px){ .grid-3{ grid-template-columns:1fr; } }
+
+/* 新增：强制卡片等高，解决 News 长短不一 */
+.grid-3 .card { display: flex; flex-direction: column; height: 100%; }
+.grid-3 .card-body { flex: 1; display: flex; flex-direction: column; }
+#cms-news .card-body p { 
+    display: -webkit-box; 
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical; 
+    overflow: hidden; 
+    margin-bottom: 10px;
+    flex-grow: 1; 
+}
+.show-more-link { 
+    color: var(--accent); 
+    font-weight: 600; 
+    font-size: 13px; 
+    margin-top: auto; 
+    display: inline-block; 
+    text-decoration: none;
+}
+.show-more-link:hover { text-decoration: underline; }
+
 .card { background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; position:relative; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; }
 .card:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.06); }
 .card img { width:100%; height:220px; object-fit:cover; background:#fff; }
@@ -146,16 +168,18 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
   <button type="button" class="slider-btn next" onclick="moveSlide(1)">&#8250;</button>
   <div class="slider-dots" id="cms-dots"></div>
 </section>
+
+<!-- Latest Products: 固定显示前3个 -->
 <section class="block" id="products"><div class="container">
   <div class="block-title">Latest Products</div>
   <div class="grid-3" id="cms-latest-products"></div>
-<div id="cms-pagination" style="text-align:center; margin-top:30px;"></div>
 </div></section>
+
 <section class="block" id="product-shoot" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);"><div class="container">
   <div class="block-title">Product Show</div>
   <div class="ps-layout">
     <aside class="ps-sidebar">
-      <button type="button" class="ps-cat-btn" onclick="showCategory(-1)" id="btn-all" style="background:#e5e7eb; margin-bottom:6px;">&#8592; All Products</button>
+      <button type="button" class="ps-cat-btn" onclick="showCategory(-1, 1)" id="btn-all" style="background:#e5e7eb; margin-bottom:6px;">&#8592; All Products</button>
       <div class="ps-sidebar-title">Categories</div>
       <ul class="ps-cat-list" id="ps-sidebar-list"></ul>
       <div class="sidebar-subscribe">
@@ -174,6 +198,9 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
         <span id="ps-current-cat-count" style="font-size:13px; color:var(--muted);"></span>
       </div>
       <div class="ps-grid" id="ps-catalog-grid"></div>
+      <!-- 新增：Product Show 的分页按钮容器 -->
+      <div id="ps-pagination" style="text-align:center; margin-top:30px;"></div>
+      
       <div id="ps-detail-view" style="display:none;">
         <button type="button" class="btn" style="background:#f3f4f6; color:var(--text); margin-bottom:20px;" onclick="backToList()">&#8592; Back to List</button>
         <div id="detail-content-area"></div>
@@ -216,10 +243,11 @@ footer.site-footer { background:#111827; color:#e5e7eb; padding:60px 0 30px; }
   </div>
   <div class="footer-bottom" id="ft-copy">© 2026 YINGMUK. All rights reserved.</div>
 </div></footer>
+
 <script>
 var ALL_PRODUCTS=[], CATEGORIES=[], slideIndex=0, slideTimer=null, currentZoom=1, SITE_INFO={};
-var currentPage = 1;
-var pageSize = 9;
+var psPage = 1; 
+var psPageSize = 9; 
 
 function fixImg(u){ if(!u) return ""; return String(u).trim().replace(/^\.\//,"/"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -286,8 +314,16 @@ Promise.all([
     if(catObj){ catObj.count++; } else { CATEGORIES.push({name:pCat, desc:"", cover:imgs[0]||"", count:1}); }
     return {id:String(p.id||("prod_"+i)), name:p.name||p.product_title||"", category:pCat, cover:imgs[0]||"", images:imgs.length?imgs:[""], price:p.price||"", moq:p.moq||"", sku:p.sku||"", lead_time:p.lead_time||"7-15 days", supply_ability:p.supply_ability||"50000 pieces/month", package_info:p.package_info||"Standard export packing", summary:p.summary||p.description||"", description:p.description||p.summary||"", attributes:p.attributes||[], sort_order:(p.sort_order!=null?p.sort_order:999), is_latest:!!(p.is_latest||p.pinned)};
   });
-  renderSite(site); renderLatest(1); renderCategories(); showCategory(-1);
+  renderSite(site); renderLatest(); renderCategories(); showCategory(-1, 1); 
 });
+
+// 1. Latest Products: 只取前3个，顺序按 sort_order
+function renderLatest(){
+  var pool=ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).slice(0, 3);
+  document.getElementById("cms-latest-products").innerHTML=pool.map(function(p){
+    return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><div class=\"cat-tag\">"+esc(p.category)+"</div><h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3><p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p></div></div>";
+  }).join("");
+}
 
 function renderSite(site){
   document.title=site.site_name||"YINGMUK";
@@ -317,15 +353,17 @@ function renderSite(site){
   document.getElementById("cms-about-title").textContent=aboutTitle||"About Us";
   document.getElementById("cms-about-content").textContent=aboutContent||"";
 
+  // News: 加了 Show More 链接
   var newsList=site.news||site.news_list||site['新闻动态']||site['新闻']||[];
   document.getElementById("cms-news").innerHTML=newsList.map(function(n){
     var date=pick(n,["date","日期","Date"]);
     var title=pick(n,["title","新闻标题","Title","headline"]);
     var image=pick(n,["image","配图","img","cover","Image"]);
     var summary=pick(n,["summary","摘要","desc","description","Summary"]);
-    return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p></div></div>";
+    return "<div class=\"card\"><img src=\""+fixImg(image)+"\"><div class=\"card-body\"><div class=\"news-date\">"+esc(date)+"</div><h3 style=\"font-size:17px; margin-bottom:8px;\">"+esc(title)+"</h3><p style=\"font-size:14px; color:var(--muted);\">"+esc(summary)+"</p><a href=\"#contact\" class=\"show-more-link\">Show More &rarr;</a></div></div>";
   }).join("");
 
+  // Footer: 修复读取 footer_contact
   var f=site.footer_contact||{};
   document.getElementById("ft-company").textContent=pick(f,["company_name"])||site.site_name||"YINGMUK";
   document.getElementById("ft-tagline").textContent=pick(f,["tagline"])||"Professional manufacturer of cute fashion accessories.";
@@ -338,63 +376,55 @@ function renderSite(site){
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company_name"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
-function renderLatest(page) {
-    if (!page) page = 1;
-    currentPage = page;
-    
-    var allProducts = ALL_PRODUCTS.slice().sort(function(a,b){return a.sort_order-b.sort_order;});
-    var totalPages = Math.ceil(allProducts.length / pageSize);
-    var start = (page - 1) * pageSize;
-    var end = start + pageSize;
-    var pageProducts = allProducts.slice(start, end);
-    
-    var html = pageProducts.map(function(p) {
-        return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\">" +
-               "<img src=\""+esc(p.cover)+"\">" +
-               "<div class=\"card-body\">" +
-               "<div class=\"cat-tag\">"+esc(p.category)+"</div>" +
-               "<h3 style=\"font-size:18px; margin-bottom:6px;\">"+esc(p.name)+"</h3>" +
-               "<p style=\"font-size:13px; color:var(--muted);\">"+esc(p.summary)+"</p>" +
-               "</div></div>";
-    }).join("");
-    
-    document.getElementById("cms-latest-products").innerHTML = html;
-    
-    var paginationHtml = "";
-    if (totalPages > 1) {
-        paginationHtml = "<div style='display:flex; justify-content:center; gap:10px; margin-top:30px; flex-wrap:wrap;'>";
-        for (var i = 1; i <= totalPages; i++) {
-            var style = (i === page) ? "background:var(--accent); color:#fff; border:none;" : "background:#fff; color:var(--text); border:1px solid var(--border);";
-            paginationHtml += "<button onclick='renderLatest("+i+")' style='padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; "+style+"'>"+i+"</button>";
-        }
-        paginationHtml += "</div>";
-    }
-    document.getElementById("cms-pagination").innerHTML = paginationHtml;
-    
-    if (page > 1) {
-        document.getElementById("products").scrollIntoView({behavior: "smooth"});
-    }
+function renderCategories(){
+  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
 
-function renderCategories(){
-  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+")\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
-}
-function showCategory(idx){
+// 2. Product Show: 带分页逻辑 (每页9个)
+function showCategory(idx, page){
+  if (!page) page = 1;
+  psPage = page;
+  
   document.getElementById("ps-detail-view").style.display="none";
   document.getElementById("ps-catalog-grid").style.display="grid";
+  document.getElementById("ps-pagination").style.display="block"; // 显示分页
   document.getElementById("ps-current-cat-title").style.display="block";
   document.querySelectorAll(".ps-cat-btn").forEach(function(b){b.classList.remove("active");});
+  
   var all=document.getElementById("btn-all");
   if(idx<0){ if(all){all.style.background="var(--accent)"; all.style.color="#fff";} }
   else { if(all){all.style.background="#e5e7eb"; all.style.color="var(--text)";} var cur=document.querySelector(".ps-cat-btn[data-idx='"+idx+"']"); if(cur) cur.classList.add("active"); }
+  
   var list=idx<0?ALL_PRODUCTS:ALL_PRODUCTS.filter(function(p){return p.category.toLowerCase()===CATEGORIES[idx].name.toLowerCase();});
+  
+  var totalPages = Math.ceil(list.length / psPageSize);
+  var start = (page - 1) * psPageSize;
+  var end = start + psPageSize;
+  var pageList = list.slice(start, end);
+  
   document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":CATEGORIES[idx].name;
   document.getElementById("ps-current-cat-count").textContent=list.length+" items";
-  document.getElementById("ps-catalog-grid").innerHTML=list.map(function(p){return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><h3 style=\"font-size:16px; margin-bottom:4px;\">"+esc(p.name)+"</h3><p style=\"color:var(--accent); font-weight:600;\">"+esc(p.price)+"</p></div></div>";}).join("");
+  
+  document.getElementById("ps-catalog-grid").innerHTML=pageList.map(function(p){
+    return "<div class=\"card\" onclick=\"showDetail('"+esc(p.id)+"')\"><img src=\""+esc(p.cover)+"\"><div class=\"card-body\"><h3 style=\"font-size:16px; margin-bottom:4px;\">"+esc(p.name)+"</h3><p style=\"color:var(--accent); font-weight:600;\">"+esc(p.price)+"</p></div></div>";
+  }).join("");
+  
+  var pagHtml = "";
+  if (totalPages > 1) {
+      pagHtml = "<div style='display:flex; justify-content:center; gap:10px; margin-top:20px; flex-wrap:wrap;'>";
+      for(var i=1; i<=totalPages; i++) {
+          var style = (i===page) ? "background:var(--accent); color:#fff; border:none;" : "background:#fff; color:var(--text); border:1px solid var(--border);";
+          pagHtml += "<button onclick='showCategory("+idx+", "+i+")' style='padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; "+style+"'>"+i+"</button>";
+      }
+      pagHtml += "</div>";
+  }
+  document.getElementById("ps-pagination").innerHTML = pagHtml;
 }
+
 function showDetail(id){
   var p=ALL_PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
   document.getElementById("ps-catalog-grid").style.display="none";
+  document.getElementById("ps-pagination").style.display="none"; // 隐藏分页
   document.getElementById("ps-current-cat-title").style.display="none";
   document.getElementById("ps-current-cat-count").textContent="";
   document.getElementById("ps-detail-view").style.display="block";
@@ -447,7 +477,7 @@ function switchImg(t,src){ document.querySelectorAll(".detail-thumb").forEach(fu
 function toggleZoom(img){ if(currentZoom>1){currentZoom=1;}else{currentZoom=2;} applyZoom(); img.classList.toggle("zoomed",currentZoom>1); }
 function doZoom(delta){ if(delta===0)currentZoom=1; else currentZoom=Math.max(0.5,Math.min(3,currentZoom+delta)); applyZoom(); document.getElementById("ps-main-img").classList.toggle("zoomed",currentZoom>1); }
 function applyZoom(){ var img=document.getElementById("ps-main-img"); if(img) img.style.transform="scale("+currentZoom+")"; }
-function backToList(){ document.getElementById("ps-detail-view").style.display="none"; document.getElementById("ps-catalog-grid").style.display="grid"; document.getElementById("ps-current-cat-title").style.display="block"; }
+function backToList(){ document.getElementById("ps-detail-view").style.display="none"; document.getElementById("ps-catalog-grid").style.display="grid"; document.getElementById("ps-pagination").style.display="block"; document.getElementById("ps-current-cat-title").style.display="block"; }
 function showSlide(n){ var s=document.querySelectorAll(".slide"); var d=document.querySelectorAll(".slider-dots button"); if(!s.length) return; slideIndex=(n+s.length)%s.length; s.forEach(function(el,i){el.classList.toggle("active",i===slideIndex);}); d.forEach(function(el,i){el.classList.toggle("active",i===slideIndex);}); }
 function moveSlide(st){ showSlide(slideIndex+st); startSlideTimer(); }
 function goSlide(i){ showSlide(i); startSlideTimer(); }

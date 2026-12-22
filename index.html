@@ -419,6 +419,8 @@ function showCategory(idx, page){
       pagHtml += "</div>";
   }
   document.getElementById("ps-pagination").innerHTML = pagHtml;
+    var listTitle = document.getElementById("ps-current-cat-title");
+    if (listTitle && listTitle.getBoundingClientRect().top < 150) listTitle.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 function showDetail(id){

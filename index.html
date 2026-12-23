@@ -410,13 +410,16 @@ function showCategory(idx, page){
   }).join("");
   
   var pagHtml = "";
-  if (totalPages > 1) {
-      pagHtml = "<div style='display:flex; justify-content:center; gap:10px; margin-top:20px; flex-wrap:wrap;'>";
-      for(var i=1; i<=totalPages; i++) {
-          var style = (i===page) ? "background:var(--accent); color:#fff; border:none;" : "background:#fff; color:var(--text); border:1px solid var(--border);";
-          pagHtml += "<button onclick='showCategory("+idx+", "+i+")' style='padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; "+style+"'>"+i+"</button>";
-      }
-      pagHtml += "</div>";
+if (totalPages > 1) {
+  var small = window.innerWidth < 600, span = small ? 1 : 2, pages = [1], prevP = 0;
+  for (var j = Math.max(2, page - span); j <= Math.min(totalPages - 1, page + span); j++) pages.push(j);
+  pages.push(totalPages);
+  var pagBtn = function(p, label, dis) { var st = (p === page && !label) ? "background:var(--accent); color:#fff; border:1px solid var(--accent);" : "background:#fff; color:var(--text); border:1px solid var(--border);"; return "<button type='button' data-page='" + p + "'" + (dis ? " disabled" : "") + " onclick='showCategory(" + idx + ", " + p + ")' style='min-width:" + (small ? "30px" : "38px") + "; padding:7px " + (small ? "6px" : "10px") + "; border-radius:6px; cursor:" + (dis ? "default" : "pointer") + "; font-weight:600; font-size:14px; opacity:" + (dis ? "0.45" : "1") + "; " + st + "'>" + (label || p) + "</button>"; };
+  pagHtml = "<div style='display:flex; justify-content:center; align-items:center; gap:" + (small ? "4px" : "8px") + "; margin-top:20px; flex-wrap:nowrap; white-space:nowrap;'>";
+  pagHtml += pagBtn(Math.max(1, page - 1), "‹", page <= 1);
+  pages.forEach(function(p) { if (prevP && p - prevP > 1) pagHtml += "<span style='padding:7px 2px; color:var(--muted); font-weight:600;'>…</span>"; pagHtml += pagBtn(p); prevP = p; });
+  pagHtml += pagBtn(Math.min(totalPages, page + 1), "›", page >= totalPages);
+  pagHtml += "</div>";
   }
   document.getElementById("ps-pagination").innerHTML = pagHtml;
     var listTitle = document.getElementById("ps-current-cat-title");
@@ -526,7 +529,7 @@ if(!results.length){
 document.getElementById("ps-catalog-grid").innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);"><div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">No products found</div><div>Please check the Item No. / SKU / product name, or click All Products to view everything.</div></div>';
 }
 document.querySelectorAll("#ps-pagination button").forEach(function(b,i){
-b.onclick=function(){ renderSearch(i+1); };
+b.onclick=function(){ renderSearch(parseInt(b.getAttribute("data-page"), 10) || 1); };
 });
 }
 function clearSearch(){ active=false; query=""; input.value=""; }

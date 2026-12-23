@@ -485,5 +485,79 @@ function moveSlide(st){ showSlide(slideIndex+st); startSlideTimer(); }
 function goSlide(i){ showSlide(i); startSlideTimer(); }
 function startSlideTimer(){ if(slideTimer) clearInterval(slideTimer); slideTimer=setInterval(function(){ showSlide(slideIndex+1); },5000); }
 </script>
+<!-- Product search: Item No. / SKU / Product Name -->
+<script>
+(function(){
+var titleEl=document.getElementById("ps-current-cat-title");
+var countEl=document.getElementById("ps-current-cat-count");
+if(!titleEl||typeof showCategory!=="function") return;
+var row=titleEl.parentNode;
+row.style.flexWrap="wrap";
+row.style.alignItems="center";
+row.style.gap="10px 14px";
+var form=document.createElement("form");
+form.id="ps-search-form";
+form.setAttribute("role","search");
+form.style.cssText="display:flex;flex:1 1 300px;max-width:480px;margin-left:auto;";
+form.innerHTML='<input id="ps-search-input" type="search" placeholder="Enter Item No. / SKU / Product Name..." aria-label="Search products by Item No., SKU or product name" style="flex:1;min-width:0;padding:10px 12px;border:1px solid #d1d5db;border-right:none;border-radius:6px 0 0 6px;font-size:14px;outline:none;">'
++'<button type="submit" style="padding:10px 20px;border:none;border-radius:0 6px 6px 0;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Search</button>';
+row.appendChild(form);
+var input=form.querySelector("input");
+var query="", active=false, internal=false, savedCount="";
+var origShowCategory=showCategory, origShowDetail=showDetail, origBackToList=backToList;
+function norm(s){ return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,""); }
+function matches(p,tokens){
+var fields=[p.name,p.sku,p.item_no,p.itemNo,p.item_number,p.model,p.code,p.id];
+try{ fields.push(JSON.stringify(p.attributes||[])); }catch(e){}
+var hay=fields.map(norm).join(" ");
+return tokens.every(function(t){ return hay.indexOf(t)>-1; });
+}
+function renderSearch(page){
+var tokens=query.split(/\s+/).map(norm).filter(Boolean);
+var results=ALL_PRODUCTS.filter(function(p){ return matches(p,tokens); });
+var all=ALL_PRODUCTS;
+internal=true;
+try{ ALL_PRODUCTS=results; origShowCategory(-1,page||1); }
+finally{ ALL_PRODUCTS=all; internal=false; }
+titleEl.textContent="Search Results";
+if(countEl) countEl.textContent=results.length+" items";
+form.style.display="flex";
+if(!results.length){
+document.getElementById("ps-catalog-grid").innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);"><div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">No products found</div><div>Please check the Item No. / SKU / product name, or click All Products to view everything.</div></div>';
+}
+document.querySelectorAll("#ps-pagination button").forEach(function(b,i){
+b.onclick=function(){ renderSearch(i+1); };
+});
+}
+function clearSearch(){ active=false; query=""; input.value=""; }
+form.addEventListener("submit",function(e){
+e.preventDefault();
+query=input.value.trim();
+if(!query){ clearSearch(); origShowCategory(-1,1); return; }
+active=true;
+renderSearch(1);
+titleEl.scrollIntoView({behavior:"smooth",block:"start"});
+});
+input.addEventListener("input",function(){
+if(active && !input.value.trim()){ clearSearch(); origShowCategory(-1,1); }
+});
+showCategory=function(idx,page){
+if(!internal){ clearSearch(); form.style.display="flex"; }
+return origShowCategory(idx,page);
+};
+showDetail=function(id){
+if(countEl) savedCount=countEl.textContent;
+form.style.display="none";
+return origShowDetail(id);
+};
+backToList=function(){
+var r=origBackToList();
+form.style.display="flex";
+if(active) titleEl.textContent="Search Results";
+if(countEl && savedCount) countEl.textContent=savedCount;
+return r;
+};
+})();
+</script>
 </body>
 </html>

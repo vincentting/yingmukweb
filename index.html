@@ -536,7 +536,7 @@ query=input.value.trim();
 if(!query){ clearSearch(); origShowCategory(-1,1); return; }
 active=true;
 renderSearch(1);
-titleEl.scrollIntoView({behavior:"smooth",block:"start"});
+row.style.scrollMarginTop="175px"; row.scrollIntoView({behavior:"smooth",block:"start"});
 });
 input.addEventListener("input",function(){
 if(active && !input.value.trim()){ clearSearch(); origShowCategory(-1,1); }

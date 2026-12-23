@@ -376,8 +376,8 @@ function renderSite(site){
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company_name"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
-function renderCategories(){
-  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(c.name)+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
+function displayCatName(n){return String(n||"").split("/").map(function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}).join("/");} function renderCategories(){ CATEGORIES.sort(function(a,b){return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());});(){
+  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(displayCatName(c.name))+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
 
 // 2. Product Show: 带分页逻辑 (每页9个)
@@ -402,7 +402,7 @@ function showCategory(idx, page){
   var end = start + psPageSize;
   var pageList = list.slice(start, end);
   
-  document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":CATEGORIES[idx].name;
+  document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":displayCatName(CATEGORIES[idx].name);
   document.getElementById("ps-current-cat-count").textContent=list.length+" items";
   
   document.getElementById("ps-catalog-grid").innerHTML=pageList.map(function(p){

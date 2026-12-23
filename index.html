@@ -576,7 +576,7 @@ style.textContent="#cms-latest-products.ps-latest-wave{display:grid;grid-templat
 document.head.appendChild(style);
 box.classList.add("ps-latest-wave");
 renderLatest=function(){
-var pool=ALL_PRODUCTS.slice(0,6);
+var pool=ALL_PRODUCTS.slice(-6).reverse();
 var title=document.querySelector("#products .block-title");
 if(title){
 var count=title.querySelector(".ps-latest-count");

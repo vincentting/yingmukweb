@@ -376,7 +376,7 @@ function renderSite(site){
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company_name"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
-function displayCatName(n){return String(n||"").split("/").map(function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}).join("/");} function renderCategories(){ CATEGORIES.sort(function(a,b){return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());});(){
+function displayCatName(n){return String(n||"").split("/").map(function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}).join("/");} function renderCategories(){ CATEGORIES.sort(function(a,b){return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());});
   document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(displayCatName(c.name))+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
 }
 

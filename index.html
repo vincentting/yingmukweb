@@ -559,5 +559,38 @@ return r;
 };
 })();
 </script>
+<!-- Latest Products: newest 6, wave layout -->
+<script>
+(function(){
+var box=document.getElementById("cms-latest-products");
+if(!box) return;
+var style=document.createElement("style");
+style.textContent="#cms-latest-products.ps-latest-wave{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:start;}"
++".ps-latest-wave .card:nth-child(even){margin-top:30px;}"
++".ps-latest-wave .card img{height:150px;}"
++".ps-latest-wave .card-body{padding:12px;}"
++".ps-latest-wave .card-body h3{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}"
++"@media(max-width:1100px){#cms-latest-products.ps-latest-wave{grid-template-columns:repeat(3,minmax(0,1fr));}.ps-latest-wave .card:nth-child(even){margin-top:18px;}}"
++"@media(max-width:700px){#cms-latest-products.ps-latest-wave{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.ps-latest-wave .card:nth-child(even){margin-top:14px;}.ps-latest-wave .card img{height:130px;}}"
++"@media(max-width:440px){#cms-latest-products.ps-latest-wave{grid-template-columns:1fr;}.ps-latest-wave .card:nth-child(even){margin-top:0;}}";
+document.head.appendChild(style);
+box.classList.add("ps-latest-wave");
+renderLatest=function(){
+var pool=ALL_PRODUCTS.slice(0,6);
+var title=document.querySelector("#products .block-title");
+if(title){
+var count=title.querySelector(".ps-latest-count");
+if(!count){ count=document.createElement("span"); count.className="ps-latest-count"; count.style.cssText="font-size:14px;font-weight:400;color:var(--muted);margin-left:12px;"; title.appendChild(count); }
+count.textContent=pool.length+" items";
+}
+box.innerHTML=pool.map(function(p){
+var sku=p.sku?'<div style="font-size:12px;color:var(--muted);margin-top:4px;">Item No.: '+esc(p.sku)+'</div>':"";
+return '<div class="card" onclick="showDetail(\''+esc(p.id)+'\')"><img src="'+esc(p.cover)+'" alt="'+esc(p.name)+'">'
++'<div class="card-body"><div class="cat-tag">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3>'
++'<div style="color:var(--accent);font-weight:700;margin-top:6px;">'+esc(p.price||"")+'</div>'+sku+'</div></div>';
+}).join("");
+};
+})();
+</script>
 </body>
 </html>

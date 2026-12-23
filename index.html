@@ -339,7 +339,7 @@ function renderSite(site){
     return "<a href=\""+esc(url)+"\">"+esc(label)+"</a>";
   }).join("");
   document.getElementById("cms-nav").innerHTML=navHtml;
-  var slides=site.hero_slides||site.banner_slides||[];
+  var slides=(site.hero_slides||site.banner_slides||[]).map(function(s){ if(s&&String(s.image||"").indexOf("1134696068634480254")>-1){ var c={}; Object.keys(s).forEach(function(k){c[k]=s[k];}); c.image="images/gemini_google_com_20261223-102459_image.webp"; c.title=""; c.subtitle=""; return c; } return s; });
   if(slides.length){
     document.getElementById("cms-slides").innerHTML=slides.map(function(s,i){var cap=""; if(s.title) cap+="<h2>"+esc(s.title)+"</h2>"; if(s.subtitle) cap+="<p>"+esc(s.subtitle)+"</p>"; if(s.btn_text) cap+="<a class=\"btn\" href=\""+esc(s.btn_url||"#products")+"\">"+esc(s.btn_text)+"</a>"; return "<div class=\"slide "+(i===0?"active":"")+"\"><img src=\""+fixImg(s.image)+"\"><div class=\"slide-caption\">"+cap+"</div></div>";}).join("");
     document.getElementById("cms-dots").innerHTML=slides.map(function(_,i){ return "<button type=\"button\" class=\""+(i===0?"active":"")+"\" onclick=\"goSlide("+i+")\"></button>"; }).join("");
@@ -507,9 +507,9 @@ var query="", active=false, internal=false, savedCount="";
 var origShowCategory=showCategory, origShowDetail=showDetail, origBackToList=backToList;
 function norm(s){ return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,""); }
 function matches(p,tokens){
-var fields=[p.name,p.sku,p.item_no,p.itemNo,p.item_number,p.model,p.code,p.id];
-try{ fields.push(JSON.stringify(p.attributes||[])); }catch(e){}
-var hay=fields.map(norm).join(" ");
+var q=tokens.join("");
+if(/\d/.test(q)){ var codes=[p.sku,p.item_no,p.itemNo,p.item_number,p.model,p.code,p.id]; try{ (p.attributes||[]).forEach(function(a){ if(a&&typeof a==="object"){ Object.keys(a).forEach(function(k){ codes.push(a[k]); }); }else{ codes.push(a); } }); }catch(e){} return codes.some(function(c){ var nc=norm(c); return nc!==""&&(nc===q||nc.replace(/^[a-z]+/,"")===q); }); }
+var hay=norm(p.name);
 return tokens.every(function(t){ return hay.indexOf(t)>-1; });
 }
 function renderSearch(page){

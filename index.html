@@ -80,6 +80,7 @@ section.block { padding:56px 0; }
 .ps-cat-btn { width:100%; text-align:left; padding:9px 12px; border-radius:7px; border:none; background:transparent; color:var(--text); font-size:14px; cursor:pointer; display:flex; justify-content:space-between; }
 .ps-cat-btn:hover { background:#eef2f7; }
 .ps-cat-btn.active { background:var(--accent); color:#fff; font-weight:600; }
+.ps-subcat-btn { padding-left:30px; font-size:13px; }
 .ps-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
 @media (max-width:960px){ .ps-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:580px){ .ps-grid{ grid-template-columns:1fr; } }
@@ -376,12 +377,13 @@ function renderSite(site){
   document.getElementById("ft-copy").textContent="© "+new Date().getFullYear()+" "+(pick(f,["company_name"])||site.site_name||"YINGMUK")+". All rights reserved.";
 }
 
-function displayCatName(n){return String(n||"").split("/").map(function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}).join("/");} function renderCategories(){ CATEGORIES.sort(function(a,b){return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());});
-  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){return "<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(displayCatName(c.name))+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button></li>";}).join("");
+function displayCatName(n){return String(n||"").split("/").map(function(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}).join("/");} function isFocalBead(p){ return /focal beads|beadable pen/i.test((p.name || "") + " " + (p.summary || "") + " " + (p.description || "")); }
+function renderCategories(){ CATEGORIES.sort(function(a,b){return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());});
+  document.getElementById("ps-sidebar-list").innerHTML=CATEGORIES.map(function(c,i){var h="<li><button type=\"button\" class=\"ps-cat-btn\" data-idx=\""+i+"\" onclick=\"showCategory("+i+", 1)\">"+esc(displayCatName(c.name))+"<span style=\"font-size:12px; color:var(--muted);\">"+c.count+"</span></button>"; if(String(c.name).toLowerCase()==="charms/decoration"){var f=ALL_PRODUCTS.filter(function(p){return String(p.category||"").toLowerCase()==="charms/decoration"&&isFocalBead(p);}).length; h+="<button type=\"button\" class=\"ps-cat-btn ps-subcat-btn\" data-sub=\"shoe\" onclick=\"showCategory("+i+", 1, 'shoe')\">Shoe Charms<span style=\"font-size:12px; color:var(--muted);\">"+(c.count-f)+"</span></button><button type=\"button\" class=\"ps-cat-btn ps-subcat-btn\" data-sub=\"focal\" onclick=\"showCategory("+i+", 1, 'focal')\">Focal Beads<span style=\"font-size:12px; color:var(--muted);\">"+f+"</span></button>";} return h+"</li>";}).join("");
 }
 
 // 2. Product Show: 带分页逻辑 (每页9个)
-function showCategory(idx, page){
+function showCategory(idx, page, sub){
   if (!page) page = 1;
   psPage = page;
   
@@ -393,16 +395,17 @@ function showCategory(idx, page){
   
   var all=document.getElementById("btn-all");
   if(idx<0){ if(all){all.style.background="var(--accent)"; all.style.color="#fff";} }
-  else { if(all){all.style.background="#e5e7eb"; all.style.color="var(--text)";} var cur=document.querySelector(".ps-cat-btn[data-idx='"+idx+"']"); if(cur) cur.classList.add("active"); }
+  else { if(all){all.style.background="#e5e7eb"; all.style.color="var(--text)";} var cur=document.querySelector(".ps-cat-btn[data-idx='"+idx+"']"); if(cur) cur.classList.add("active"); if(sub){var sb=document.querySelector('.ps-subcat-btn[data-sub="'+sub+'"]'); if(sb)sb.classList.add("active");} }
   
   var list=idx<0?ALL_PRODUCTS:ALL_PRODUCTS.filter(function(p){return p.category.toLowerCase()===CATEGORIES[idx].name.toLowerCase();});
+  if(sub){ list=list.filter(function(p){return sub==="focal"?isFocalBead(p):!isFocalBead(p);}); }
   
   var totalPages = Math.ceil(list.length / psPageSize);
   var start = (page - 1) * psPageSize;
   var end = start + psPageSize;
   var pageList = list.slice(start, end);
   
-  document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":displayCatName(CATEGORIES[idx].name);
+  document.getElementById("ps-current-cat-title").textContent=idx<0?"All Products":displayCatName(CATEGORIES[idx].name)+(sub==="focal"?" / Focal Beads":sub==="shoe"?" / Shoe Charms":"");
   document.getElementById("ps-current-cat-count").textContent=list.length+" items";
   
   document.getElementById("ps-catalog-grid").innerHTML=pageList.map(function(p){
@@ -414,7 +417,7 @@ if (totalPages > 1) {
   var small = window.innerWidth < 600, span = small ? 1 : 2, pages = [1], prevP = 0;
   for (var j = Math.max(2, page - span); j <= Math.min(totalPages - 1, page + span); j++) pages.push(j);
   pages.push(totalPages);
-  var pagBtn = function(p, label, dis) { var st = (p === page && !label) ? "background:var(--accent); color:#fff; border:1px solid var(--accent);" : "background:#fff; color:var(--text); border:1px solid var(--border);"; return "<button type='button' data-page='" + p + "'" + (dis ? " disabled" : "") + " onclick='showCategory(" + idx + ", " + p + ")' style='min-width:" + (small ? "30px" : "38px") + "; padding:7px " + (small ? "6px" : "10px") + "; border-radius:6px; cursor:" + (dis ? "default" : "pointer") + "; font-weight:600; font-size:14px; opacity:" + (dis ? "0.45" : "1") + "; " + st + "'>" + (label || p) + "</button>"; };
+  var pagBtn = function(p, label, dis) { var st = (p === page && !label) ? "background:var(--accent); color:#fff; border:1px solid var(--accent);" : "background:#fff; color:var(--text); border:1px solid var(--border);"; return "<button type='button' data-page='" + p + "'" + (dis ? " disabled" : "") + " onclick='showCategory(" + idx + ", " + p + ", \"" + (sub || "") + "\")' style='min-width:" + (small ? "30px" : "38px") + "; padding:7px " + (small ? "6px" : "10px") + "; border-radius:6px; cursor:" + (dis ? "default" : "pointer") + "; font-weight:600; font-size:14px; opacity:" + (dis ? "0.45" : "1") + "; " + st + "'>" + (label || p) + "</button>"; };
   pagHtml = "<div style='display:flex; justify-content:center; align-items:center; gap:" + (small ? "4px" : "8px") + "; margin-top:20px; flex-wrap:nowrap; white-space:nowrap;'>";
   pagHtml += pagBtn(Math.max(1, page - 1), "‹", page <= 1);
   pages.forEach(function(p) { if (prevP && p - prevP > 1) pagHtml += "<span style='padding:7px 2px; color:var(--muted); font-weight:600;'>…</span>"; pagHtml += pagBtn(p); prevP = p; });

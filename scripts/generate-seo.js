@@ -64,3 +64,7 @@ let idx2=fs.readFileSync('index.html','utf8');
 const fixed=idx2.replace(/showCategory=function\(idx,page\)\{([\s\S]*?)origShowCategory\(idx,page\);/, 'showCategory=function(idx,page,sub){$1origShowCategory(idx,page,sub);');
 console.log('wrapper regex changed', fixed!==idx2);
 if(fixed!==idx2)fs.writeFileSync('index.html',fixed);
+let idx3=fs.readFileSync('index.html','utf8');
+const fixed3=idx3.split('return origShowCategory(idx,page);').join('return origShowCategory(idx,page,arguments[2]);');
+console.log('arguments fix changed',fixed3!==idx3);
+if(fixed3!==idx3)fs.writeFileSync('index.html',fixed3);

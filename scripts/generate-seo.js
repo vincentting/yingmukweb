@@ -60,3 +60,7 @@ else if(idx.includes(newWrap)){console.log('subcategory wrapper already fixed');
 else{console.log('WARNING wrapper pattern not found');}
 if(idx!==before)fs.writeFileSync('index.html',idx);
 console.log('done');
+let idx2=fs.readFileSync('index.html','utf8');
+const fixed=idx2.replace(/showCategory=function\(idx,page\)\{([\s\S]*?)origShowCategory\(idx,page\);/, 'showCategory=function(idx,page,sub){$1origShowCategory(idx,page,sub);');
+console.log('wrapper regex changed', fixed!==idx2);
+if(fixed!==idx2)fs.writeFileSync('index.html',fixed);

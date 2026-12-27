@@ -68,3 +68,7 @@ let idx3=fs.readFileSync('index.html','utf8');
 const fixed3=idx3.split('return origShowCategory(idx,page);').join('return origShowCategory(idx,page,arguments[2]);');
 console.log('arguments fix changed',fixed3!==idx3);
 if(fixed3!==idx3)fs.writeFileSync('index.html',fixed3);
+let idx4=fs.readFileSync('index.html','utf8');
+const fixed4=idx4.split('document.title=site.site_name||"YINGMUK";').join("document.title='"+TITLE+"';");
+console.log('title fix changed',fixed4!==idx4);
+if(fixed4!==idx4)fs.writeFileSync('index.html',fixed4);
